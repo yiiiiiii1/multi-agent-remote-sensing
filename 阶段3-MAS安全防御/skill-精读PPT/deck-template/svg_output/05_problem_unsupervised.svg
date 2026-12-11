@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p04-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D" />
+  </g>
+
+  <g id="p04-title" data-pptx-bounds="72 60 1136 96">
+    <text x="72" y="118" font-size="52" font-weight="bold" fill="#16202A">假设错配</text>
+    <text x="72" y="152" font-size="17" fill="#5A6672">DOMINANT / PREM / TAM 原用于社交网络与欺诈检测，依赖结构偏离假设。</text>
+  </g>
+
+  <g id="p04-gap-1" data-pptx-bounds="72 176 540 232">
+    <rect x="72" y="176" width="540" height="228" fill="#F2F5F6" />
+    <rect x="72" y="176" width="540" height="4" fill="#C2410C" />
+    <text x="100" y="214" font-size="15" font-weight="bold" fill="#8A96A0">GAP 1</text>
+    <text x="100" y="250" font-size="24" font-weight="bold" fill="#16202A">仅局部聚合，缺系统级视角</text>
+    <text x="100" y="290" font-size="17" fill="#2E3A44">现有 GAD 主要基于局部邻居聚合，<tspan x="100" dy="28">抓不到跨跳的协同与间接影响。</tspan></text>
+    <text x="100" y="386" font-size="17" font-weight="bold" fill="#C2410C">→ 需要多层级表征</text>
+  </g>
+
+  <g id="p04-gap-2" data-pptx-bounds="668 176 540 232">
+    <rect x="668" y="176" width="540" height="228" fill="#F2F5F6" />
+    <rect x="668" y="176" width="540" height="4" fill="#C2410C" />
+    <text x="696" y="214" font-size="15" font-weight="bold" fill="#8A96A0">GAP 2</text>
+    <text x="696" y="250" font-size="24" font-weight="bold" fill="#16202A">异常假设错配：结构 vs 语义</text>
+    <text x="696" y="290" font-size="17" fill="#2E3A44">它们假设异常体现在同质性低、<tspan x="696" dy="28">连接罕见；而被注入的 agent</tspan><tspan x="696" dy="28">连接全正常，只是话变了。</tspan></text>
+    <text x="696" y="386" font-size="17" font-weight="bold" fill="#C2410C">→ 异常信号须来自语义</text>
+  </g>
+
+  <g id="p04-table" data-pptx-bounds="72 428 1136 172">
+    <rect x="72" y="428" width="1136" height="44" fill="#16202A" />
+    <text x="96" y="457" font-size="17" font-weight="bold" fill="#FFFFFF">对比项</text>
+    <text x="372" y="457" font-size="17" font-weight="bold" fill="#FFFFFF">GAD 原始</text>
+    <text x="828" y="457" font-size="17" font-weight="bold" fill="#FFFFFF">MAS</text>
+    <rect x="72" y="472" width="1136" height="42" fill="#F2F5F6" />
+    <text x="96" y="501" font-size="17" fill="#5A6672">图的结构</text>
+    <text x="372" y="501" font-size="17" fill="#2E3A44">一张大图，几万节点</text>
+    <text x="828" y="501" font-size="17" font-weight="bold" fill="#16202A">每轮一张小图，4–10 个节点</text>
+    <text x="96" y="543" font-size="17" fill="#5A6672">异常比例</text>
+    <text x="372" y="543" font-size="17" fill="#2E3A44">1–5%</text>
+    <text x="828" y="543" font-size="17" font-weight="bold" fill="#16202A">3 / 8 约 37%</text>
+    <rect x="72" y="556" width="1136" height="42" fill="#F2F5F6" />
+    <text x="96" y="585" font-size="17" fill="#5A6672">节点属性</text>
+    <text x="372" y="585" font-size="17" fill="#2E3A44">预先算好的向量</text>
+    <text x="828" y="585" font-size="17" font-weight="bold" fill="#16202A">一段自然语言，要现算</text>
+  </g>
+
+  <g id="p04-foot" data-pptx-bounds="72 664 1136 28" font-size="15" fill="#8A96A0">
+    <text x="72" y="684">一、无监督图异常检测</text>
+    <text x="1208" y="684" text-anchor="end">05 / 14</text>
+  </g>
+</svg>

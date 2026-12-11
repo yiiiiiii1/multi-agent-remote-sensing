@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="cover">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="cover-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D" />
+  </g>
+
+  <g id="cover-meta" data-pptx-bounds="72 84 1136 30" font-size="16" fill="#8A96A0">
+    <text x="72" y="106">ACL 2026 · Long Papers · pp. 39215–39234</text>
+  </g>
+
+  <g id="cover-title" data-pptx-bounds="72 146 1136 208" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="196">BlindGuard: Safeguarding<tspan x="72" dy="64">LLM-based Multi-Agent Systems</tspan><tspan x="72" dy="64">under Unknown Attacks</tspan></text>
+  </g>
+
+  <g id="cover-rule" data-pptx-bounds="72 372 64 5">
+    <rect x="72" y="372" width="64" height="5" fill="#C2410C" />
+  </g>
+
+  <g id="cover-claim" data-pptx-bounds="72 384 1136 44" font-size="24" fill="#2E3A44">
+    <text x="72" y="412">LLM 多智能体系统安全　·　无监督图异常检测　·　未知攻击</text>
+  </g>
+
+  <g id="cover-authors" data-pptx-bounds="72 470 1136 76" font-size="16">
+    <text x="72" y="496" fill="#2E3A44">Rui Miao, Yixin Liu, Yili Wang, Xu Shen, Yue Tan, Yiwei Dai, Shirui Pan, Xin Wang</text>
+    <text x="72" y="526" fill="#8A96A0">吉林大学人工智能学院 · Griffith University</text>
+  </g>
+
+  <g id="cover-foot" data-pptx-bounds="72 650 1136 30" font-size="15" fill="#8A96A0">
+    <text x="72" y="672">单篇精读</text>
+    <text x="1208" y="672" text-anchor="end">01 / 14</text>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="ending">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p13-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D"/>
+  </g>
+
+  <g id="p13-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">局限与前提</text>
+  </g>
+
+  <g id="p13-col1-label" data-pptx-bounds="72 150 540 32" font-size="16" font-weight="bold" fill="#8A96A0">
+    <text x="72" y="172">一 · 论文自己在 Limitations 里点名的</text>
+  </g>
+
+  <g id="p13-their-1" data-pptx-bounds="72 190 540 96">
+    <rect x="72" y="190" width="540" height="92" fill="#F2F5F6"/>
+    <rect x="72" y="190" width="4" height="92" fill="#C2410C"/>
+    <text x="100" y="224" font-size="20" font-weight="bold" fill="#16202A">只做了模拟环境</text>
+    <text x="100" y="258" font-size="17" fill="#2E3A44">未在开放世界场景验证</text>
+  </g>
+
+  <g id="p13-their-2" data-pptx-bounds="72 298 540 96">
+    <rect x="72" y="298" width="540" height="92" fill="#F2F5F6"/>
+    <rect x="72" y="298" width="4" height="92" fill="#C2410C"/>
+    <text x="100" y="332" font-size="20" font-weight="bold" fill="#16202A">只能事后补救</text>
+    <text x="100" y="366" font-size="17" fill="#2E3A44">不能阻止渗透，仅减轻扩散</text>
+  </g>
+
+  <g id="p13-quote" data-pptx-bounds="72 410 540 74">
+    <text x="72" y="436" font-size="17" fill="#5A6672">作者原话：它是防御策略里的一层补充，不是替代，</text>
+    <text x="72" y="464" font-size="17" fill="#5A6672">跑在「第一次生成之后、下一次传播之前」这个边界上。</text>
+    
+  </g>
+
+  <g id="p13-col2-label" data-pptx-bounds="660 150 548 32" font-size="16" font-weight="bold" fill="#8A96A0">
+    <text x="660" y="172">二 · 读的时候自己看出来的（带依据）</text>
+  </g>
+
+  <g id="p13-our-1" data-pptx-bounds="660 190 548 40">
+    <text x="660" y="216" font-size="17" font-weight="bold" fill="#16202A">仅覆盖大幅偏移</text>
+    <text x="946" y="216" font-size="16" fill="#5A6672">公式 5，α = 0.8</text>
+  </g>
+
+  <g id="p13-our-2" data-pptx-bounds="660 232 548 40">
+    <text x="660" y="258" font-size="17" font-weight="bold" fill="#16202A">表征无时间维</text>
+    <text x="946" y="258" font-size="16" fill="#5A6672">公式 3 里没有 t</text>
+  </g>
+
+  <g id="p13-our-3" data-pptx-bounds="660 274 548 40">
+    <text x="660" y="300" font-size="17" font-weight="bold" fill="#16202A">协同攻击相互稀释</text>
+    <text x="946" y="300" font-size="16" fill="#5A6672">公式 7 会互相抬高分数</text>
+  </g>
+
+  <g id="p13-our-4" data-pptx-bounds="660 316 548 40">
+    <text x="660" y="342" font-size="17" font-weight="bold" fill="#16202A">中心节点误判代价不对等</text>
+    <text x="946" y="342" font-size="16" fill="#5A6672">公式 7 不知谁是中心</text>
+  </g>
+
+  <g id="p13-our-5" data-pptx-bounds="660 358 548 40">
+    <text x="660" y="384" font-size="17" font-weight="bold" fill="#16202A">无法清除记忆中的污染</text>
+    <text x="946" y="384" font-size="16" fill="#5A6672">公式 9 管不到记忆</text>
+  </g>
+
+  <g id="p13-our-6" data-pptx-bounds="660 400 548 40">
+    <text x="660" y="426" font-size="17" font-weight="bold" fill="#16202A">需预先已知恶意数量</text>
+    <text x="946" y="426" font-size="16" fill="#5A6672">§4.1 写死 K = 3</text>
+  </g>
+
+  <g id="p13-rule" data-pptx-bounds="72 494 1136 2">
+    <rect x="72" y="494" width="1136" height="1" fill="#DDE3E6"/>
+  </g>
+
+  <g id="p13-claim" data-pptx-bounds="72 512 1136 72">
+    <text x="72" y="544" font-size="21" font-weight="bold" fill="#0E8A7D">前提：需一批确认未被污染的正常交互数据。</text>
+    <text x="72" y="576" font-size="17" fill="#5A6672">该数据即「正常」的基准；实际部署中历史交互的洁净性无法保证，被污染的数据会把异常学成正常。</text>
+  </g>
+
+  <g id="p13-foot" data-pptx-bounds="72 664 1136 28" font-size="15">
+    <text x="72" y="684" fill="#8A96A0">四、局限与前提</text>
+    <text x="1208" y="684" fill="#8A96A0" text-anchor="end">14 / 14</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p06-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D" />
+  </g>
+
+  <g id="p06-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">腐蚀引导的伪异常构造</text>
+  </g>
+
+  <g id="p06-eq5" data-pptx-bounds="72 152 588 128">
+    <rect x="72" y="152" width="588" height="124" fill="#FFFFFF" stroke="#DDE3E6" stroke-width="1" />
+    <rect x="72" y="152" width="588" height="4" fill="#0E8A7D" />
+    <image href="../images/eq_train_noise.png" x="96" y="176" width="500" height="46" preserveAspectRatio="xMidYMid meet" />
+    <text x="96" y="256" font-size="17" fill="#2E3A44">在嵌入空间注入方向性噪声，合成伪异常样本</text>
+  </g>
+
+  <g id="p06-eq6" data-pptx-bounds="72 292 588 156">
+    <rect x="72" y="292" width="588" height="152" fill="#FFFFFF" stroke="#DDE3E6" stroke-width="1" />
+    <rect x="72" y="292" width="588" height="4" fill="#0E8A7D" />
+    <image href="../images/eq_train_loss.png" x="96" y="316" width="500" height="87" preserveAspectRatio="xMidYMid meet" />
+    <text x="96" y="430" font-size="17" fill="#2E3A44">同类聚合、异类分离（伪标签）</text>
+  </g>
+
+  <g id="p06-strength" data-pptx-bounds="684 152 524 128">
+    <text x="684" y="182" font-size="17" font-weight="bold" fill="#8A96A0">偏移强度</text>
+    <text x="684" y="228" font-size="27" font-weight="bold" fill="#C2410C">α = 0.8 → 偏 39° → 余弦 0.78</text>
+    <text x="684" y="262" font-size="17" fill="#5A6672">768 维里随机方向几乎与 x 正交</text>
+  </g>
+
+  <g id="p06-why" data-pptx-bounds="684 292 524 156">
+    <text x="684" y="322" font-size="17" font-weight="bold" fill="#8A96A0">不用二分类器的原因</text>
+    <text x="684" y="360" font-size="22" font-weight="bold" fill="#16202A">余弦对模长不变，迫使模型学方向</text>
+    <text x="684" y="396" font-size="17" fill="#5A6672">腐蚀后模长恒定放大，<tspan x="684" dy="26">二分类器会偷学「长度大=坏」。</tspan></text>
+  </g>
+
+  <g id="p06-one-line" data-pptx-bounds="72 488 1136 72">
+    <text x="72" y="516" font-size="21" font-weight="bold" fill="#0E8A7D">训练只覆盖约 39° 的偏移；真实攻击偏移 5° 时仍落在正常簇内。</text>
+    <text x="72" y="548" font-size="17" fill="#5A6672">训练用合成伪异常，部署面对真实攻击；两者仅以「偏离正常」这一抽象相连。</text>
+  </g>
+
+  <g id="p06-foot" data-pptx-bounds="72 664 1136 28" font-size="15" fill="#8A96A0">
+    <text x="72" y="684">二、方法</text>
+    <text x="1208" y="684" text-anchor="end">08 / 14</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p12-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D"/>
+  </g>
+
+  <g id="p12-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">跨攻击泛化</text>
+  </g>
+
+  <g id="p12-t2" data-pptx-bounds="72 152 528 252">
+    <text x="72" y="176" font-size="16" fill="#5A6672">论文 Table 2 ｜ PI 训练、MA 测试</text>
+    <image href="../images/tbl_cross.png" x="72" y="192" width="520" height="206" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <g id="p12-fig3" data-pptx-bounds="644 152 564 264">
+    <text x="644" y="176" font-size="16" fill="#5A6672">论文 Fig. 3 ｜ 轮次推进，无防御掉最快</text>
+    <image href="../images/fig_per_turn.png" x="644" y="192" width="540" height="217" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <g id="p12-reading" data-pptx-bounds="72 424 1136 96">
+    <text x="72" y="456" font-size="19" fill="#2E3A44">监督方法 AUC 由 100 降至 60 附近，接近随机。</text>
+    <text x="72" y="490" font-size="19" fill="#2E3A44">无监督方法由 74–86 降至 73–78，基本不变 —— 训练不含攻击先验，不存在被特定攻击废掉的部分。</text>
+  </g>
+
+  <g id="p12-claim" data-pptx-bounds="72 536 1136 36" font-size="21" font-weight="bold" fill="#0E8A7D">
+    <text x="72" y="562">这是「为何采用无监督」的直接证据。</text>
+  </g>
+
+  <g id="p12-foot" data-pptx-bounds="72 664 1136 28" font-size="15">
+    <text x="72" y="684" fill="#8A96A0">三、实验</text>
+    <text x="1208" y="684" fill="#8A96A0" text-anchor="end">12 / 14</text>
+  </g>
+</svg>

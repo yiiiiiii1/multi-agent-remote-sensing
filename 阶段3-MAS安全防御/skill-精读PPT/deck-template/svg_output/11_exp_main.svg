@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p09-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D" />
+  </g>
+
+  <g id="p09-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">主结果：检测与防御</text>
+  </g>
+
+  <g id="p09-table" data-pptx-bounds="72 156 320 486">
+    <text x="72" y="180" font-size="17" fill="#5A6672">论文 Table 1 ｜ PI (CSQA) 两列</text>
+    <image href="../images/tbl_main.png" x="72" y="194" width="300" height="410" preserveAspectRatio="xMidYMid meet" />
+    <text x="72" y="628" font-size="15" fill="#8A96A0">结构类基线 AUC 47–55，接近随机</text>
+  </g>
+
+  <g id="p09-figure" data-pptx-bounds="424 156 516 306">
+    <text x="424" y="180" font-size="17" fill="#5A6672">论文 Fig. 3 ｜ 随轮次推进，无防御下降最快</text>
+    <image href="../images/fig_per_turn.png" x="424" y="194" width="500" height="201" preserveAspectRatio="xMidYMid meet" />
+    <text x="424" y="424" font-size="17" fill="#2E3A44">无防御 ASR 42.33，G-Safeguard 19.33<tspan x="424" dy="26">—— 剩 46%。</tspan></text>
+  </g>
+
+  <g id="p09-hero" data-pptx-bounds="972 156 236 260">
+    <text x="972" y="258" font-size="64" font-weight="bold" fill="#C2410C">46%</text>
+    <text x="972" y="300" font-size="17" fill="#2E3A44">即使全部检出，<tspan x="972" dy="26">也有一半攻击成功。</tspan></text>
+  </g>
+
+  <g id="p09-one-line" data-pptx-bounds="424 468 784 72">
+    <text x="424" y="496" font-size="21" font-weight="bold" fill="#0E8A7D">这是 detect-then-prune 范式的上限，不是检测器精度问题。</text>
+    <text x="424" y="528" font-size="17" fill="#5A6672">论文未设「随机剪 3 个」对照，检测的贡献无法拆分。</text>
+  </g>
+
+  <g id="p09-foot" data-pptx-bounds="72 664 1136 28" font-size="15" fill="#8A96A0">
+    <text x="72" y="684">三、实验</text>
+    <text x="1208" y="684" text-anchor="end">11 / 14</text>
+  </g>
+</svg>

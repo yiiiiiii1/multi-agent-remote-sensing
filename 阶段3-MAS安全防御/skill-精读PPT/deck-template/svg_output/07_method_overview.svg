@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p05-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D" />
+  </g>
+
+  <g id="p05-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">BlindGuard 总体框架</text>
+  </g>
+
+  <g id="p05-figure" data-pptx-bounds="88 142 1104 462">
+    <image href="../images/fig_method_overview.png" x="95" y="142" width="1090" height="434" preserveAspectRatio="xMidYMid meet" />
+    <text x="95" y="596" font-size="15" fill="#8A96A0">论文 Fig. 2 ｜ 上：训练，腐蚀生成的模拟 agent；下：部署，真实被攻击的 agent</text>
+  </g>
+
+  <g id="p05-one-line" data-pptx-bounds="72 620 1136 34" font-size="21" font-weight="bold" fill="#0E8A7D">
+    <text x="72" y="644">节点、邻居、系统三路特征拼接后经 MLP 得到表征 z；其余环节无可训练参数。</text>
+  </g>
+
+  <g id="p05-foot" data-pptx-bounds="72 664 1136 28" font-size="15" fill="#8A96A0">
+    <text x="72" y="684">二、方法</text>
+    <text x="1208" y="684" text-anchor="end">07 / 14</text>
+  </g>
+</svg>

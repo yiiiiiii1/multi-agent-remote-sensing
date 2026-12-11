@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="toc">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p02-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D"/>
+  </g>
+
+  <g id="p02-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">论文结构与论证顺序</text>
+  </g>
+
+  <g id="p02-question" data-pptx-bounds="72 168 1136 92">
+    <rect x="72" y="168" width="1136" height="88" fill="#F2F5F6"/>
+    <rect x="72" y="168" width="4" height="88" fill="#C2410C"/>
+    <text x="104" y="196" font-size="15" fill="#8A96A0">核心研究问题</text>
+    <text x="104" y="234" font-size="24" font-weight="bold" fill="#16202A">完全拿不到攻击标注，还能认出 MAS 里的恶意 agent 吗？</text>
+  </g>
+
+  <g id="p02-block-1" data-pptx-bounds="72 284 266 208">
+    <rect x="72" y="284" width="266" height="204" fill="#F2F5F6"/>
+    <rect x="72" y="284" width="266" height="4" fill="#0E8A7D"/>
+    <text x="96" y="332" font-size="22" font-weight="bold" fill="#0E8A7D">01</text>
+    <text x="96" y="370" font-size="24" font-weight="bold" fill="#16202A">无监督图异常检测</text>
+    <text x="96" y="402" font-size="15" fill="#2E3A44">监督式 GAD 缺标注<tspan x="96" dy="24">无监督 GAD 假设错位</tspan></text>
+    <text x="96" y="470" font-size="15" fill="#8A96A0">P03–P05</text>
+  </g>
+
+  <g id="p02-block-2" data-pptx-bounds="362 284 266 208">
+    <rect x="362" y="284" width="266" height="204" fill="#F2F5F6"/>
+    <rect x="362" y="284" width="266" height="4" fill="#0E8A7D"/>
+    <text x="386" y="332" font-size="22" font-weight="bold" fill="#0E8A7D">02</text>
+    <text x="386" y="370" font-size="24" font-weight="bold" fill="#16202A">方法</text>
+    <text x="386" y="402" font-size="15" fill="#2E3A44">层级编码 → 腐蚀检测 → 剪枝<tspan x="386" dy="24">假设异常是结构怪</tspan></text>
+    <text x="386" y="470" font-size="15" fill="#8A96A0">P06–P09</text>
+  </g>
+
+  <g id="p02-block-3" data-pptx-bounds="652 284 266 208">
+    <rect x="652" y="284" width="266" height="204" fill="#F2F5F6"/>
+    <rect x="652" y="284" width="266" height="4" fill="#0E8A7D"/>
+    <text x="676" y="332" font-size="22" font-weight="bold" fill="#0E8A7D">03</text>
+    <text x="676" y="370" font-size="24" font-weight="bold" fill="#16202A">实验</text>
+    <text x="676" y="402" font-size="15" fill="#2E3A44">主表 / 跨攻击 / 消融<tspan x="676" dy="24">+ 无攻击评估</tspan></text>
+    <text x="676" y="470" font-size="15" fill="#8A96A0">P10–P13</text>
+  </g>
+
+  <g id="p02-block-4" data-pptx-bounds="942 284 266 208">
+    <rect x="942" y="284" width="266" height="204" fill="#F2F5F6"/>
+    <rect x="942" y="284" width="266" height="4" fill="#0E8A7D"/>
+    <text x="966" y="332" font-size="22" font-weight="bold" fill="#0E8A7D">04</text>
+    <text x="966" y="370" font-size="24" font-weight="bold" fill="#16202A">局限与前提</text>
+    <text x="966" y="402" font-size="15" fill="#2E3A44">论文自陈 + 自观察<tspan x="966" dy="24">+ 自观察六条</tspan></text>
+    <text x="966" y="470" font-size="15" fill="#8A96A0">P14</text>
+  </g>
+
+  <g id="p02-evidence" data-pptx-bounds="72 516 1136 76">
+    <rect x="72" y="516" width="1136" height="72" fill="#F2F5F6"/>
+    <rect x="72" y="516" width="4" height="72" fill="#C2410C"/>
+    <text x="104" y="546" font-size="20" font-weight="bold" fill="#16202A">证据与边界</text>
+    <text x="104" y="572" font-size="15" fill="#2E3A44">两个缺口　·　方法三段　·　实验三页</text>
+    <text x="1120" y="572" font-size="15" fill="#8A96A0">三段结构</text>
+  </g>
+
+  <g id="p02-foot" data-pptx-bounds="72 664 1136 28" font-size="15">
+    <text x="72" y="684" fill="#8A96A0">目录</text>
+    <text x="1208" y="684" fill="#8A96A0" text-anchor="end">02 / 14</text>
+  </g>
+</svg>

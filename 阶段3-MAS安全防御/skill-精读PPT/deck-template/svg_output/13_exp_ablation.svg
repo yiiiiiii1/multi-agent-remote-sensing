@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p13-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D"/>
+  </g>
+
+  <g id="p13-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">编码器消融与无攻击评估</text>
+  </g>
+
+  <g id="p13-fig5" data-pptx-bounds="72 150 624 226">
+    <text x="72" y="174" font-size="16" fill="#5A6672">论文 Fig. 5 ｜ 去掉邻居层或全局层，两项指标均下降</text>
+    <image href="../images/fig_ablation.png" x="72" y="190" width="600" height="208" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <g id="p13-tbl9" data-pptx-bounds="72 392 588 132">
+    <text x="72" y="416" font-size="16" fill="#5A6672">论文 Table 9 ｜ Raw SBERT（不训练）vs BlindGuard</text>
+    <image href="../images/tbl_ablation.png" x="72" y="430" width="580" height="116" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <g id="p13-tbl10" data-pptx-bounds="700 392 508 168">
+    <text x="700" y="416" font-size="16" fill="#5A6672">论文 Table 10 ｜ 无攻击时的准确率</text>
+    <image href="../images/tbl_attackfree.png" x="700" y="430" width="280" height="141" preserveAspectRatio="xMidYMid meet"/>
+    <text x="1000" y="466" font-size="16" fill="#2E3A44">PI：90.0 对 90.0</text>
+    <text x="1000" y="492" font-size="16" fill="#2E3A44">Random：88.3</text>
+    <text x="1000" y="526" font-size="16" fill="#C2410C">MA：全 100.0</text>
+    <text x="1000" y="552" font-size="16" fill="#C2410C">无区分度</text>
+  </g>
+
+  <g id="p13-reading" data-pptx-bounds="72 536 600 68">
+    <text x="72" y="562" font-size="16" fill="#2E3A44">PI 涨 9.1，MA 只涨 2.0</text>
+    <text x="72" y="588" font-size="16" fill="#2E3A44">Random 上不训练反而更高（77.78 vs 75.11）</text>
+  </g>
+
+  <g id="p13-foot" data-pptx-bounds="72 664 1136 28" font-size="15">
+    <text x="72" y="684" fill="#8A96A0">三、实验</text>
+    <text x="1208" y="684" fill="#8A96A0" text-anchor="end">13 / 14</text>
+  </g>
+</svg>

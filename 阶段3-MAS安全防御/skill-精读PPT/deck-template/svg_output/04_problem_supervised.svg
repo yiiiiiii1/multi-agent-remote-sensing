@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="section">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+
+  <g id="p03-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D"/>
+  </g>
+
+  <g id="p03-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="110">GAD 的局限</text>
+  </g>
+
+  <g id="p03-sub" data-pptx-bounds="72 142 1136 30" font-size="17" fill="#5A6672">
+    <text x="72" y="158">背景：MAS 中少数恶意 agent 的误导会沿交互传播，影响集体决策。</text>
+  </g>
+
+  <g id="p03-why-1" data-pptx-bounds="72 180 588 160">
+    <rect x="72" y="180" width="588" height="156" fill="#F2F5F6"/>
+    <rect x="72" y="180" width="4" height="156" fill="#C2410C"/>
+    <text x="100" y="216" font-size="20" font-weight="bold" fill="#16202A">① 攻击是稀疏的、伪装的</text>
+    <text x="100" y="256" font-size="17" fill="#2E3A44">真实样本少，还刻意装正常</text>
+    <text x="100" y="284" font-size="17" fill="#2E3A44">拿不到标好注的恶意 agent</text>
+    <text x="100" y="318" font-size="17" font-weight="bold" fill="#C2410C">可行性问题</text>
+  </g>
+
+  <g id="p03-why-2" data-pptx-bounds="72 356 588 160">
+    <rect x="72" y="356" width="588" height="156" fill="#F2F5F6"/>
+    <rect x="72" y="356" width="4" height="156" fill="#C2410C"/>
+    <text x="100" y="392" font-size="20" font-weight="bold" fill="#16202A">② 攻击是多样的、演化的</text>
+    <text x="100" y="432" font-size="17" fill="#2E3A44">二分类器只认一种恶意行为</text>
+    <text x="100" y="460" font-size="17" fill="#2E3A44">换手法就失效</text>
+    <text x="100" y="494" font-size="17" font-weight="bold" fill="#C2410C">泛化性问题</text>
+  </g>
+
+  <g id="p03-figure" data-pptx-bounds="684 180 524 448">
+    <image href="../images/fig_supervised_vs_unsupervised.png" x="684" y="180" width="510" height="334" preserveAspectRatio="xMidYMid meet"/>
+    <text x="684" y="538" font-size="15" fill="#8A96A0">论文 Fig. 1 ｜ 上：监督范式要吃带标签的攻击样本，</text>
+    <text x="684" y="562" font-size="15" fill="#8A96A0">且只标注了一种攻击；下：无监督范式只吃正常 agent。</text>
+  </g>
+
+  <g id="p03-turn" data-pptx-bounds="72 536 588 108">
+    <text x="72" y="566" font-size="17" fill="#2E3A44">所以论文换的问题是：能不能只给正常 agent 的行为，</text>
+    <text x="72" y="594" font-size="17" fill="#2E3A44">让它自己学出「什么算偏离」？</text>
+    <text x="72" y="628" font-size="17" font-weight="bold" fill="#0E8A7D">两条指向无监督 GAD，但现有无监督方法同样假设错配（见 P05）。</text>
+  </g>
+
+  <g id="p03-foot" data-pptx-bounds="72 664 1136 28" font-size="15">
+    <text x="72" y="684" fill="#8A96A0">一、无监督图异常检测</text>
+    <text x="1208" y="684" fill="#8A96A0" text-anchor="end">04 / 14</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" lang="zh-CN" font-family="Hiragino Sans GB, Helvetica Neue, Arial" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+
+  <g id="p07-bar" data-pptx-bounds="72 48 48 4">
+    <rect x="72" y="48" width="48" height="4" fill="#0E8A7D" />
+  </g>
+
+  <g id="p07-title" data-pptx-bounds="72 60 1136 80" font-size="52" font-weight="bold" fill="#16202A">
+    <text x="72" y="118">相似度度量与前 K 检出</text>
+  </g>
+
+  <g id="p07-eq7" data-pptx-bounds="72 152 588 132">
+    <rect x="72" y="152" width="588" height="128" fill="#FFFFFF" stroke="#DDE3E6" stroke-width="1" />
+    <rect x="72" y="152" width="588" height="4" fill="#0E8A7D" />
+    <image href="../images/eq_score.png" x="96" y="174" width="470" height="85" preserveAspectRatio="xMidYMid meet" />
+    <text x="96" y="270" font-size="17" fill="#2E3A44">跟全场所有人的平均余弦相似度，取负</text>
+  </g>
+
+  <g id="p07-reading" data-pptx-bounds="72 300 588 172">
+    <text x="72" y="330" font-size="20" fill="#2E3A44">偏离全局大 → 异常分高</text>
+    <text x="72" y="364" font-size="20" fill="#2E3A44">接近全局 → 异常分低</text>
+    <text x="72" y="398" font-size="17" fill="#5A6672">异常分依赖 N，跨系统不可比</text>
+    <text x="72" y="432" font-size="20" font-weight="bold" fill="#C2410C">主实验固定 K = 3</text>
+    <text x="72" y="460" font-size="17" fill="#5A6672">所有测试场景恰好 3 个被攻陷</text>
+  </g>
+
+  <g id="p07-prune" data-pptx-bounds="684 152 524 320">
+    <text x="684" y="174" font-size="16" font-weight="bold" fill="#8A96A0">剪枝：公式 8、9</text>
+    <rect x="684" y="186" width="524" height="84" fill="#F2F5F6" />
+    <text x="708" y="222" font-size="21" fill="#16202A">D → A　　B → C</text>
+    <text x="708" y="252" font-size="17" fill="#2E3A44">剪之前：剪之前：D 的话进 A</text>
+    <rect x="684" y="282" width="524" height="82" fill="#F2F5F6" />
+    <text x="708" y="316" font-size="21" fill="#16202A">D × A　　B → C</text>
+    <text x="708" y="346" font-size="17" fill="#2E3A44">剪之后：剪之后：没人再听 D</text>
+    <text x="684" y="398" font-size="19" font-weight="bold" fill="#C2410C">t 轮跑完才检测，t+1 轮生效</text>
+    <text x="684" y="428" font-size="17" fill="#5A6672">B 轮已经说出去的，救不回来</text>
+  </g>
+
+  <g id="p07-one-line" data-pptx-bounds="72 504 1136 36" font-size="21" font-weight="bold" fill="#0E8A7D">
+    <text x="72" y="530">能拦下一轮，拦不住这一轮已经发生的。</text>
+  </g>
+
+  <g id="p07-foot" data-pptx-bounds="72 664 1136 28" font-size="15" fill="#8A96A0">
+    <text x="72" y="684">二、方法</text>
+    <text x="1208" y="684" text-anchor="end">09 / 14</text>
+  </g>
+</svg>
