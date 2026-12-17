@@ -1,0 +1,21 @@
+{
+ "1":{
+  "S1":{"option":"West City","polarity":"mixed","group":"hotel"},
+  "S2":{"option":"East Town","polarity":"support","group":"accommodation"},
+  "S3":{"option":"North Hill","polarity":"support","group":"school"},
+  "S4":{"option":"West City","polarity":"support","group":"bridge"},
+  "F1":{"option":"East Town","polarity":"against","relevance":"relevant","group":"tunnel"},
+  "F2":{"option":"East Town","polarity":"against","requires":["F1"],"group":"tunnel"},
+  "F3":{"option":"North Hill","polarity":"against","group":"trails"},
+  "F4":{"option":"North Hill","polarity":"against","group":"driveway","requires":["F3"]}
+ },
+ "13":{
+  "S1":{"option":"Lab Alpha","polarity":"support","group":"device"},
+  "S2":{"option":"unknown","polarity":"unknown","group":"attendance"},
+  "S3":{"option":"Lab Alpha","polarity":"support","group":"history"},
+  "F1":{"option":"Lab Alpha","polarity":"against","relevance":"relevant","group":"device"},
+  "F2":{"option":"Lab Beta","polarity":"against","group":"access"},
+  "F3":{"option":"Lab Gamma","polarity":"mixed","group":"attendance"},
+  "F4":{"option":"Lab Alpha","polarity":"against","group":"alibi"}
+ }
+}

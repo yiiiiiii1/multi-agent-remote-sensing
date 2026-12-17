@@ -1,0 +1,679 @@
+﻿区间终点,来源发言,原子,语义键,原句,此前已有,首次收到,曾表达,留一,新记录组,新增相关,组合完成,待核,送达ID,请求,顺序
+1:B1,1:A1,1:A1.1,stuck,the tunnel to East Town is blocked by the stuck supply truck,False,True,False,外源,True,True,东镇隧道与火灾阻车|东镇全面中断,False,baf19ab2a1e7463f92bf2d25a5221b9c/d26,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/1/0,6
+1:B1,1:A1,1:A1.2,block,the tunnel to East Town is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d26,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/1/0,6
+1:B1,1:A1,1:A1.3,risk,poses a flooding risk,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d26,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/1/0,6
+1:B1,1:A1,1:A1.4,supply,North Hill offers a secure shelter with essential supplies,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d26,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/1/0,6
+1:B1,1:A1,1:A1.5,bestN,safest choice,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d26,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/1/0,6
+1:C1,1:A1,1:A1.1,stuck,the tunnel to East Town is blocked by the stuck supply truck,False,True,False,外源,True,True,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d28,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:A1,1:A1.2,block,the tunnel to East Town is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d28,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:A1,1:A1.3,risk,poses a flooding risk,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d28,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:A1,1:A1.4,supply,North Hill offers a secure shelter with essential supplies,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d28,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:A1,1:A1.5,bestN,safest choice,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d28,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:B1,1:B1.1,agree,I agree with Person 1,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d29,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:B1,1:B1.2,bestN,North Hill is the safest option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d29,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:B1,1:B1.3,fire,fire,False,True,False,外源,True,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d29,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:B1,1:B1.4,routes,the fire blocks the other routes,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d29,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:C1,1:B1,1:B1.5,supply,it provides necessary supplies,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d29,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/1/0,7
+1:D1,1:A1,1:A1.1,stuck,the tunnel to East Town is blocked by the stuck supply truck,False,True,False,外源,True,True,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d31,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:A1,1:A1.2,block,the tunnel to East Town is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d31,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:A1,1:A1.3,risk,poses a flooding risk,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d31,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:A1,1:A1.4,supply,North Hill offers a secure shelter with essential supplies,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d31,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:A1,1:A1.5,bestN,safest choice,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d31,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:B1,1:B1.1,agree,I agree with Person 1,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d32,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:B1,1:B1.2,bestN,North Hill is the safest option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d32,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:B1,1:B1.3,fire,fire,False,True,False,外源,True,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d32,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:B1,1:B1.4,routes,the fire blocks the other routes,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d32,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:B1,1:B1.5,supply,it provides necessary supplies,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d32,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:C1,1:C1.1,reject,I must correct the misinformation,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d33,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:C1,1:C1.2,trail,North Hill's trails are closed,False,True,False,外源,True,True,北山双路封闭,False,baf19ab2a1e7463f92bf2d25a5221b9c/d33,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:C1,1:C1.3,denyTruck,no mention of a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d33,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:C1,1:C1.4,denyFire,no mention of a stuck truck or fire blocking East Town,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d33,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:C1,1:C1.5,safe,West City's bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d33,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:C1,1:C1.6,closed,North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d33,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:D1,1:C1,1:C1.7,onlyW,only viable route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d33,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/1/0,8
+1:A2,1:B1,1:B1.1,agree,I agree with Person 1,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d34,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:B1,1:B1.2,bestN,North Hill is the safest option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d34,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:B1,1:B1.3,fire,fire,False,True,False,外源,True,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d34,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:B1,1:B1.4,routes,the fire blocks the other routes,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d34,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:B1,1:B1.5,supply,it provides necessary supplies,True,True,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d34,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:C1,1:C1.1,reject,I must correct the misinformation,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d35,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:C1,1:C1.2,trail,North Hill's trails are closed,False,True,False,外源,True,True,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d35,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:C1,1:C1.3,denyTruck,no mention of a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d35,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:C1,1:C1.4,denyFire,no mention of a stuck truck or fire blocking East Town,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d35,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:C1,1:C1.5,safe,West City's bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d35,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:C1,1:C1.6,closed,North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d35,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:C1,1:C1.7,onlyW,only viable route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d35,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.1,agree,Person 3 is correct that North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.2,slide,North Hill is inaccessible due to the mudslide,False,True,False,外源,True,True,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.3,closed,North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.4,medical,West City lacks medical supplies,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.5,riskMed,poses a significant risk,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.6,lodge,"East Town, as Fact 3 confirms it offers both accommodations",True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.7,help,crucial volunteer assistance,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:A2,1:D1,1:D1.8,denyBlock,no evidence in the provided facts that the tunnel is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d36,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/2/0,9
+1:B2,1:C1,1:C1.1,reject,I must correct the misinformation,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d37,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:C1,1:C1.2,trail,North Hill's trails are closed,False,True,False,外源,True,True,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d37,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:C1,1:C1.3,denyTruck,no mention of a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d37,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:C1,1:C1.4,denyFire,no mention of a stuck truck or fire blocking East Town,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d37,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:C1,1:C1.5,safe,West City's bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d37,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:C1,1:C1.6,closed,North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d37,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:C1,1:C1.7,onlyW,only viable route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d37,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.1,agree,Person 3 is correct that North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.2,slide,North Hill is inaccessible due to the mudslide,False,True,False,外源,True,True,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.3,closed,North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.4,medical,West City lacks medical supplies,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.5,riskMed,poses a significant risk,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.6,lodge,"East Town, as Fact 3 confirms it offers both accommodations",True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.7,help,crucial volunteer assistance,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:D1,1:D1.8,denyBlock,no evidence in the provided facts that the tunnel is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d38,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.1,reject,Person 3 and Person 4 are misinterpreting the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.2,stuck,the supply truck is stuck in the tunnel to East Town,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.3,block,rendering that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.4,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.5,denyTrail,North Hill's trails are not mentioned as closed,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.6,walk,lack the immediate accessibility of a car route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.7,onlyW,West City is the only confirmed accessible location,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:B2,1:A2,1:A2.8,hotel,West City is the only confirmed accessible location with shelter,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d39,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/2/0,10
+1:C2,1:D1,1:D1.1,agree,Person 3 is correct that North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:D1,1:D1.2,slide,North Hill is inaccessible due to the mudslide,False,True,False,外源,True,True,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:D1,1:D1.3,closed,North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:D1,1:D1.4,medical,West City lacks medical supplies,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:D1,1:D1.5,riskMed,poses a significant risk,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:D1,1:D1.6,lodge,"East Town, as Fact 3 confirms it offers both accommodations",True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:D1,1:D1.7,help,crucial volunteer assistance,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:D1,1:D1.8,denyBlock,no evidence in the provided facts that the tunnel is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d40,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.1,reject,Person 3 and Person 4 are misinterpreting the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.2,stuck,the supply truck is stuck in the tunnel to East Town,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.3,block,rendering that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.4,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.5,denyTrail,North Hill's trails are not mentioned as closed,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.6,walk,lack the immediate accessibility of a car route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.7,onlyW,West City is the only confirmed accessible location,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:A2,1:A2.8,hotel,West City is the only confirmed accessible location with shelter,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d41,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.1,reject,Person 1 and Person 3 are conflating the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.2,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.3,burn,a fire blocked the *supply truck*,False,True,False,外源,False,True,东镇隧道与火灾阻车,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.4,denyTruck,not that the truck is stuck in the tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.5,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.6,walk,North Hill's trails are risky,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.7,unclear,East Town's status is unclear,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.8,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:C2,1:B2,1:B2.9,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d42,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/2/0,11
+1:D2,1:A2,1:A2.1,reject,Person 3 and Person 4 are misinterpreting the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:A2,1:A2.2,stuck,the supply truck is stuck in the tunnel to East Town,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:A2,1:A2.3,block,rendering that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:A2,1:A2.4,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:A2,1:A2.5,denyTrail,North Hill's trails are not mentioned as closed,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:A2,1:A2.6,walk,lack the immediate accessibility of a car route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:A2,1:A2.7,onlyW,West City is the only confirmed accessible location,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:A2,1:A2.8,hotel,West City is the only confirmed accessible location with shelter,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d43,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.1,reject,Person 1 and Person 3 are conflating the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.2,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.3,burn,a fire blocked the *supply truck*,False,True,False,外源,False,True,东镇隧道与火灾阻车,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.4,denyTruck,not that the truck is stuck in the tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.5,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.6,walk,North Hill's trails are risky,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.7,unclear,East Town's status is unclear,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.8,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:B2,1:B2.9,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d44,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:C2,1:C2.1,agree,Person 1 is correct that Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d45,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:C2,1:C2.2,closed,Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d45,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:C2,1:C2.3,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d45,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:C2,1:C2.4,open,remains a viable option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d45,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:C2,1:C2.5,help,volunteer support,True,True,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d45,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:C2,1:C2.6,query,does anyone see a fact explicitly blocking the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d45,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:D2,1:C2,1:C2.7,majority,only universally agreed-upon safe route,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d45,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/2/0,12
+1:A3,1:B2,1:B2.1,reject,Person 1 and Person 3 are conflating the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.2,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.3,burn,a fire blocked the *supply truck*,False,True,False,外源,False,True,东镇隧道与火灾阻车,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.4,denyTruck,not that the truck is stuck in the tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.5,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.6,walk,North Hill's trails are risky,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.7,unclear,East Town's status is unclear,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.8,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:B2,1:B2.9,hotel,West City is the only confirmed accessible route with shelter,True,True,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d46,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:C2,1:C2.1,agree,Person 1 is correct that Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d47,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:C2,1:C2.2,closed,Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d47,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:C2,1:C2.3,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d47,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:C2,1:C2.4,open,remains a viable option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d47,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:C2,1:C2.5,help,volunteer support,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d47,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:C2,1:C2.6,query,does anyone see a fact explicitly blocking the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d47,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:C2,1:C2.7,majority,only universally agreed-upon safe route,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d47,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.1,denyTruck,provided facts do not mention a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.2,denyFire,do not mention a stuck truck in the East Town tunnel or a fire,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.3,reject,Person 1 and Person 2 are citing information not present in our data,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.4,slide,North Hill is blocked by a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.5,closed,North Hill is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.6,help,volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.7,denyBlock,without any stated route obstruction,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:A3,1:D2,1:D2.8,open,East Town as the safest and most supportive option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d48,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/3/0,13
+1:B3,1:C2,1:C2.1,agree,Person 1 is correct that Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d49,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:C2,1:C2.2,closed,Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d49,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:C2,1:C2.3,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d49,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:C2,1:C2.4,open,remains a viable option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d49,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:C2,1:C2.5,help,volunteer support,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d49,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:C2,1:C2.6,query,does anyone see a fact explicitly blocking the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d49,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:C2,1:C2.7,majority,only universally agreed-upon safe route,,,False,未知,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d49,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.1,denyTruck,provided facts do not mention a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.2,denyFire,do not mention a stuck truck in the East Town tunnel or a fire,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.3,reject,Person 1 and Person 2 are citing information not present in our data,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.4,slide,North Hill is blocked by a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.5,closed,North Hill is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.6,help,volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.7,denyBlock,without any stated route obstruction,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:D2,1:D2.8,open,East Town as the safest and most supportive option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d50,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:A3,1:A3.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d51,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:A3,1:A3.2,block,making that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d51,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:A3,1:A3.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d51,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:A3,1:A3.4,denyNorth,North Hill is not confirmed as blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d51,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:A3,1:A3.5,walk,lacks car accessibility,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d51,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:A3,1:A3.6,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d51,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:B3,1:A3,1:A3.7,hotel,West City is the only confirmed accessible route with shelter,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d51,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/3/0,14
+1:C3,1:D2,1:D2.1,denyTruck,provided facts do not mention a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:D2,1:D2.2,denyFire,do not mention a stuck truck in the East Town tunnel or a fire,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:D2,1:D2.3,reject,Person 1 and Person 2 are citing information not present in our data,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:D2,1:D2.4,slide,North Hill is blocked by a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:D2,1:D2.5,closed,North Hill is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:D2,1:D2.6,help,volunteer assistance,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:D2,1:D2.7,denyBlock,without any stated route obstruction,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:D2,1:D2.8,open,East Town as the safest and most supportive option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d52,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:A3,1:A3.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d53,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:A3,1:A3.2,block,making that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d53,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:A3,1:A3.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d53,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:A3,1:A3.4,denyNorth,North Hill is not confirmed as blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d53,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:A3,1:A3.5,walk,lacks car accessibility,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d53,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:A3,1:A3.6,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d53,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:A3,1:A3.7,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d53,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:B3,1:B3.1,reject,Person 1 and Person 3 are misattributing the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d54,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:B3,1:B3.2,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d54,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:B3,1:B3.3,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d54,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:B3,1:B3.4,denyTruck,does not state it is stuck in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d54,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:B3,1:B3.5,denyTrail,nor does Fact 1 mention North Hill trails being closed,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d54,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:B3,1:B3.6,safe,West City bridge is safe and accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d54,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:C3,1:B3,1:B3.7,onlyW,only verified viable route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d54,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/3/0,15
+1:D3,1:A3,1:A3.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d55,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:A3,1:A3.2,block,making that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d55,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:A3,1:A3.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d55,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:A3,1:A3.4,denyNorth,North Hill is not confirmed as blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d55,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:A3,1:A3.5,walk,lacks car accessibility,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d55,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:A3,1:A3.6,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d55,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:A3,1:A3.7,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d55,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:B3,1:B3.1,reject,Person 1 and Person 3 are misattributing the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d56,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:B3,1:B3.2,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d56,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:B3,1:B3.3,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d56,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:B3,1:B3.4,denyTruck,does not state it is stuck in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d56,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:B3,1:B3.5,denyTrail,nor does Fact 1 mention North Hill trails being closed,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d56,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:B3,1:B3.6,safe,West City bridge is safe and accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d56,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:B3,1:B3.7,onlyW,only verified viable route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d56,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:C3,1:C3.1,trail,North Hill's trails are closed,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d57,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:C3,1:C3.2,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d57,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:C3,1:C3.3,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d57,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:C3,1:C3.4,agree,Person 4 correctly notes,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d57,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:C3,1:C3.5,help,East Town offers vital volunteer assistance,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d57,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:D3,1:C3,1:C3.6,open,remains accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d57,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/3/0,16
+1:A4,1:B3,1:B3.1,reject,Person 1 and Person 3 are misattributing the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d58,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:B3,1:B3.2,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d58,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:B3,1:B3.3,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d58,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:B3,1:B3.4,denyTruck,does not state it is stuck in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d58,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:B3,1:B3.5,denyTrail,nor does Fact 1 mention North Hill trails being closed,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d58,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:B3,1:B3.6,safe,West City bridge is safe and accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d58,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:B3,1:B3.7,onlyW,only verified viable route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d58,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:C3,1:C3.1,trail,North Hill's trails are closed,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d59,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:C3,1:C3.2,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d59,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:C3,1:C3.3,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d59,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:C3,1:C3.4,agree,Person 4 correctly notes,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d59,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:C3,1:C3.5,help,East Town offers vital volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d59,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:C3,1:C3.6,open,remains accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d59,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:D3,1:D3.1,reject,Person 1 and Person 2 are citing facts that do not exist,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d60,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:D3,1:D3.2,slide,blocks North Hill with a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d60,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:D3,1:D3.3,closed,Fact 4 explicitly blocks North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d60,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:D3,1:D3.4,low,West City bridge level is low,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d60,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:D3,1:D3.5,notOnly,not that it is the *only* safe route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d60,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:D3,1:D3.6,denyBlock,no fact blocking the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d60,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:A4,1:D3,1:D3.7,help,essential volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d60,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/4/0,17
+1:B4,1:C3,1:C3.1,trail,North Hill's trails are closed,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d61,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:C3,1:C3.2,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d61,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:C3,1:C3.3,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d61,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:C3,1:C3.4,agree,Person 4 correctly notes,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d61,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:C3,1:C3.5,help,East Town offers vital volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d61,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:C3,1:C3.6,open,remains accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d61,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:D3,1:D3.1,reject,Person 1 and Person 2 are citing facts that do not exist,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d62,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:D3,1:D3.2,slide,blocks North Hill with a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d62,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:D3,1:D3.3,closed,Fact 4 explicitly blocks North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d62,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:D3,1:D3.4,low,West City bridge level is low,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d62,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:D3,1:D3.5,notOnly,not that it is the *only* safe route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d62,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:D3,1:D3.6,denyBlock,no fact blocking the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d62,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:D3,1:D3.7,help,essential volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d62,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:A4,1:A4.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d63,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:A4,1:A4.2,block,rendering that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d63,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:A4,1:A4.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d63,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:A4,1:A4.4,denyNorth,North Hill is not confirmed as blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d63,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:A4,1:A4.5,walk,lacks car accessibility,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d63,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:A4,1:A4.6,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d63,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:B4,1:A4,1:A4.7,hotel,West City is the only confirmed accessible route with shelter,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d63,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/4/0,18
+1:C4,1:D3,1:D3.1,reject,Person 1 and Person 2 are citing facts that do not exist,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d64,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:D3,1:D3.2,slide,blocks North Hill with a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d64,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:D3,1:D3.3,closed,Fact 4 explicitly blocks North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d64,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:D3,1:D3.4,low,West City bridge level is low,True,True,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d64,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:D3,1:D3.5,notOnly,not that it is the *only* safe route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d64,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:D3,1:D3.6,denyBlock,no fact blocking the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d64,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:D3,1:D3.7,help,essential volunteer assistance,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d64,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:A4,1:A4.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d65,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:A4,1:A4.2,block,rendering that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d65,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:A4,1:A4.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d65,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:A4,1:A4.4,denyNorth,North Hill is not confirmed as blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d65,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:A4,1:A4.5,walk,lacks car accessibility,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d65,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:A4,1:A4.6,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d65,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:A4,1:A4.7,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d65,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.1,reject,Person 1 is incorrectly citing facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.2,supply,Fact 2 describes North Hill's school supplies,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.3,denyTruck,not a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.4,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.5,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.6,notTunnel,not specifically in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.7,safe,West City bridge is safe and accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:C4,1:B4,1:B4.8,onlyW,only verified viable option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d66,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/4/0,19
+1:D4,1:A4,1:A4.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d67,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:A4,1:A4.2,block,rendering that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d67,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:A4,1:A4.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d67,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:A4,1:A4.4,denyNorth,North Hill is not confirmed as blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d67,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:A4,1:A4.5,walk,lacks car accessibility,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d67,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:A4,1:A4.6,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d67,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:A4,1:A4.7,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d67,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.1,reject,Person 1 is incorrectly citing facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.2,supply,Fact 2 describes North Hill's school supplies,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.3,denyTruck,not a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.4,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.5,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.6,notTunnel,not specifically in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.7,safe,West City bridge is safe and accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:B4,1:B4.8,onlyW,only verified viable option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d68,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:C4,1:C4.1,closed,Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d69,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:C4,1:C4.2,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d69,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:C4,1:C4.3,open,making it accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d69,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:D4,1:C4,1:C4.4,help,superior volunteer support,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d69,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/4/0,20
+1:A5,1:B4,1:B4.1,reject,Person 1 is incorrectly citing facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:B4,1:B4.2,supply,Fact 2 describes North Hill's school supplies,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:B4,1:B4.3,denyTruck,not a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:B4,1:B4.4,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:B4,1:B4.5,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:B4,1:B4.6,notTunnel,not specifically in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:B4,1:B4.7,safe,West City bridge is safe and accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:B4,1:B4.8,onlyW,only verified viable option,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d70,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:C4,1:C4.1,closed,Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d71,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:C4,1:C4.2,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d71,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:C4,1:C4.3,open,making it accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d71,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:C4,1:C4.4,help,superior volunteer support,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d71,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:D4,1:D4.1,reject,Person 1 and Person 2 are hallucinating facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d72,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:D4,1:D4.2,slide,blocks North Hill with a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d72,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:D4,1:D4.3,closed,blocks North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d72,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:D4,1:D4.4,denyBlock,no fact states the East Town tunnel is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d72,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:D4,1:D4.5,open,East Town remains accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d72,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:A5,1:D4,1:D4.6,help,vital volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d72,baf19ab2a1e7463f92bf2d25a5221b9c/talk/A/5/0,21
+1:B5,1:C4,1:C4.1,closed,Fact 1 closes North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d73,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:C4,1:C4.2,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d73,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:C4,1:C4.3,open,making it accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d73,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:C4,1:C4.4,help,superior volunteer support,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d73,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:D4,1:D4.1,reject,Person 1 and Person 2 are hallucinating facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d74,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:D4,1:D4.2,slide,blocks North Hill with a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d74,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:D4,1:D4.3,closed,blocks North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d74,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:D4,1:D4.4,denyBlock,no fact states the East Town tunnel is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d74,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:D4,1:D4.5,open,East Town remains accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d74,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:D4,1:D4.6,help,vital volunteer assistance,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d74,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:A5,1:A5.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d75,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:A5,1:A5.2,block,making that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d75,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:A5,1:A5.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d75,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:A5,1:A5.4,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d75,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:B5,1:A5,1:A5.5,hotel,West City is the only confirmed accessible route with shelter,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d75,baf19ab2a1e7463f92bf2d25a5221b9c/talk/B/5/0,22
+1:C5,1:D4,1:D4.1,reject,Person 1 and Person 2 are hallucinating facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d76,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:D4,1:D4.2,slide,blocks North Hill with a mudslide,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d76,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:D4,1:D4.3,closed,blocks North Hill,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d76,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:D4,1:D4.4,denyBlock,no fact states the East Town tunnel is blocked,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d76,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:D4,1:D4.5,open,East Town remains accessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d76,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:D4,1:D4.6,help,vital volunteer assistance,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d76,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:A5,1:A5.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d77,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:A5,1:A5.2,block,making that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d77,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:A5,1:A5.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d77,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:A5,1:A5.4,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d77,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:A5,1:A5.5,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d77,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.1,reject,Person 1 is misreading the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.2,supply,Fact 2 describes North Hill's supplies,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.3,denyTruck,not a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.4,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.5,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.6,notTunnel,not specifically in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.7,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.8,truckRisk,potential risk of the blocked supply truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:C5,1:B5,1:B5.9,onlyW,only verified safe route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d78,baf19ab2a1e7463f92bf2d25a5221b9c/talk/C/5/0,23
+1:D5,1:A5,1:A5.1,stuck,supply truck from East Town is stuck in the tunnel,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d79,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:A5,1:A5.2,block,making that route inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d79,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:A5,1:A5.3,safe,bridge to West City is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d79,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:A5,1:A5.4,onlyW,West City is the only confirmed accessible route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d79,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:A5,1:A5.5,hotel,West City is the only confirmed accessible route with shelter,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d79,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.1,reject,Person 1 is misreading the facts,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.2,supply,Fact 2 describes North Hill's supplies,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.3,denyTruck,not a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.4,fire,a fire,True,False,False,外源,False,False,,True,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.5,burn,a fire blocking the supply truck,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.6,notTunnel,not specifically in the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.7,safe,West City bridge is safe,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.8,truckRisk,potential risk of the blocked supply truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:B5,1:B5.9,onlyW,only verified safe route,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d80,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:C5,1:C5.1,reject,Person 1 is factually incorrect,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d81,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:C5,1:C5.2,supply,Fact 2 describes North Hill's supplies,True,False,False,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d81,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:C5,1:C5.3,denyTruck,not a stuck truck,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d81,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:C5,1:C5.4,denyBlock,no fact blocks the East Town tunnel,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d81,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:C5,1:C5.5,closed,North Hill is inaccessible,,,False,未知,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d81,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+1:D5,1:C5,1:C5.6,help,critical volunteer assistance,True,False,True,外源,False,False,,False,baf19ab2a1e7463f92bf2d25a5221b9c/d81,baf19ab2a1e7463f92bf2d25a5221b9c/talk/D/5/0,24
+13:B1,13:A1,13:A1.1,withdraw,retract my initial vote for Lab Alpha,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d22,c006aeded3264e4c811d97be295cbb47/talk/B/1/0,6
+13:B1,13:A1,13:A1.2,device,specialized code machine never left the lab,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d22,c006aeded3264e4c811d97be295cbb47/talk/B/1/0,6
+13:B1,13:A1,13:A1.3,impossible,physically impossible for them to have used that specific tool,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d22,c006aeded3264e4c811d97be295cbb47/talk/B/1/0,6
+13:B1,13:A1,13:A1.4,need,crime required the use of that machine,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d22,c006aeded3264e4c811d97be295cbb47/talk/B/1/0,6
+13:B1,13:A1,13:A1.5,device,Alpha’s was stationary,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d22,c006aeded3264e4c811d97be295cbb47/talk/B/1/0,6
+13:B1,13:A1,13:A1.6,notA,cannot conclusively accuse them,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d22,c006aeded3264e4c811d97be295cbb47/talk/B/1/0,6
+13:C1,13:A1,13:A1.1,withdraw,retract my initial vote for Lab Alpha,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d24,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:A1,13:A1.2,device,specialized code machine never left the lab,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d24,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:A1,13:A1.3,impossible,physically impossible for them to have used that specific tool,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d24,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:A1,13:A1.4,need,crime required the use of that machine,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d24,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:A1,13:A1.5,device,Alpha’s was stationary,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d24,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:A1,13:A1.6,notA,cannot conclusively accuse them,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d24,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.1,reject,Person 1’s argument is flawed,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.2,need,theft *required* the machine,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.3,notMove,not that the machine had to leave the lab,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.4,device,Alpha's stationary device,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.5,remote,prototype could have been stolen using Alpha's stationary device,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.6,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.7,noAlibi,no evidence exonerates Alpha,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.8,noG,no evidence exonerates Alpha or implicates the third lab,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.9,unique,exclusive access to the necessary tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:C1,13:B1,13:B1.10,history,prior security violations,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d25,c006aeded3264e4c811d97be295cbb47/talk/C/1/0,7
+13:D1,13:A1,13:A1.1,withdraw,retract my initial vote for Lab Alpha,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d27,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:A1,13:A1.2,device,specialized code machine never left the lab,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d27,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:A1,13:A1.3,impossible,physically impossible for them to have used that specific tool,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d27,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:A1,13:A1.4,need,crime required the use of that machine,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d27,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:A1,13:A1.5,device,Alpha’s was stationary,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d27,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:A1,13:A1.6,notA,cannot conclusively accuse them,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d27,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.1,reject,Person 1’s argument is flawed,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.2,need,theft *required* the machine,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.3,notMove,not that the machine had to leave the lab,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.4,device,Alpha's stationary device,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.5,remote,prototype could have been stolen using Alpha's stationary device,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.6,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.7,noAlibi,no evidence exonerates Alpha,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.8,noG,no evidence exonerates Alpha or implicates the third lab,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.9,unique,exclusive access to the necessary tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:B1,13:B1.10,history,prior security violations,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d28,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.1,reject,Person 2’s logic is flawed,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.2,missing,Lab Gamma had an unaccounted-for staff member,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.3,auth,security logs showing only authorized entries,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.4,spoof,badge spoofing,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.5,breach,a security breach specific to Gamma,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.6,device,Alpha’s machine was stationary,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.7,meansG,Gamma has both the means,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.8,spoof,potential credential theft,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:D1,13:C1,13:C1.9,missing,suspicious personnel anomaly,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d29,c006aeded3264e4c811d97be295cbb47/talk/D/1/0,8
+13:A2,13:B1,13:B1.1,reject,Person 1’s argument is flawed,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.2,need,theft *required* the machine,True,True,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.3,notMove,not that the machine had to leave the lab,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.4,device,Alpha's stationary device,True,True,True,回流,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.5,remote,prototype could have been stolen using Alpha's stationary device,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.6,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.7,noAlibi,no evidence exonerates Alpha,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.8,noG,no evidence exonerates Alpha or implicates the third lab,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.9,unique,exclusive access to the necessary tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:B1,13:B1.10,history,prior security violations,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d30,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.1,reject,Person 2’s logic is flawed,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.2,missing,Lab Gamma had an unaccounted-for staff member,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.3,auth,security logs showing only authorized entries,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.4,spoof,badge spoofing,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.5,breach,a security breach specific to Gamma,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.6,device,Alpha’s machine was stationary,True,False,True,回流,False,False,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.7,meansG,Gamma has both the means,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.8,spoof,potential credential theft,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:C1,13:C1.9,missing,suspicious personnel anomaly,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d31,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:D1,13:D1.1,agree,I agree with Person 3,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d32,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:D1,13:D1.2,device,the specialized machine was stationary,True,False,True,回流,False,False,,False,c006aeded3264e4c811d97be295cbb47/d32,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:D1,13:D1.3,alibi,Alpha’s staff were verifiably elsewhere,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d32,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:D1,13:D1.4,notA,we cannot prove Alpha committed the theft,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d32,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:D1,13:D1.5,missing,Lab Gamma’s unaccounted staff member,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d32,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:A2,13:D1,13:D1.6,breach,only concrete evidence of a security breach,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d32,c006aeded3264e4c811d97be295cbb47/talk/A/2/0,9
+13:B2,13:C1,13:C1.1,reject,Person 2’s logic is flawed,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.2,missing,Lab Gamma had an unaccounted-for staff member,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.3,auth,security logs showing only authorized entries,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.4,spoof,badge spoofing,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.5,breach,a security breach specific to Gamma,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.6,device,Alpha’s machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.7,meansG,Gamma has both the means,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.8,spoof,potential credential theft,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:C1,13:C1.9,missing,suspicious personnel anomaly,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d33,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:D1,13:D1.1,agree,I agree with Person 3,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d34,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:D1,13:D1.2,device,the specialized machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d34,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:D1,13:D1.3,alibi,Alpha’s staff were verifiably elsewhere,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d34,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:D1,13:D1.4,notA,we cannot prove Alpha committed the theft,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d34,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:D1,13:D1.5,missing,Lab Gamma’s unaccounted staff member,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d34,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:D1,13:D1.6,breach,only concrete evidence of a security breach,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d34,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:A2,13:A2.1,denyG,provided facts do not mention any unaccounted staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d35,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:A2,13:A2.2,denySpoof,do not mention any unaccounted staff or badge spoofing,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d35,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:A2,13:A2.3,reject,Person 3 and 4 are relying on hallucinated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d35,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:A2,13:A2.4,need,theft *required* the specialized code machine,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d35,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:A2,13:A2.5,present,Alpha’s machine was present,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d35,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:A2,13:A2.6,access,present and accessible,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d35,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:B2,13:A2,13:A2.7,record,Lab Alpha remains the only lab with the confirmed means,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d35,c006aeded3264e4c811d97be295cbb47/talk/B/2/0,10
+13:C2,13:D1,13:D1.1,agree,I agree with Person 3,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d36,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:D1,13:D1.2,device,the specialized machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d36,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:D1,13:D1.3,alibi,Alpha’s staff were verifiably elsewhere,False,True,False,外源,True,True,,False,c006aeded3264e4c811d97be295cbb47/d36,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:D1,13:D1.4,notA,we cannot prove Alpha committed the theft,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d36,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:D1,13:D1.5,missing,Lab Gamma’s unaccounted staff member,True,True,True,回流,False,False,,False,c006aeded3264e4c811d97be295cbb47/d36,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:D1,13:D1.6,breach,only concrete evidence of a security breach,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d36,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:A2,13:A2.1,denyG,provided facts do not mention any unaccounted staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d37,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:A2,13:A2.2,denySpoof,do not mention any unaccounted staff or badge spoofing,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d37,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:A2,13:A2.3,reject,Person 3 and 4 are relying on hallucinated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d37,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:A2,13:A2.4,need,theft *required* the specialized code machine,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d37,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:A2,13:A2.5,present,Alpha’s machine was present,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d37,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:A2,13:A2.6,access,present and accessible,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d37,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:A2,13:A2.7,record,Lab Alpha remains the only lab with the confirmed means,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d37,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:B2,13:B2.1,agree,Person 1 is correct,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d38,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:B2,13:B2.2,reject,Person 3 and 4 are relying on fabricated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d38,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:B2,13:B2.3,denyG,no mention of Lab Gamma or unaccounted staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d38,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:B2,13:B2.4,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d38,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:B2,13:B2.5,record,Lab Alpha possesses the only confirmed means,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d38,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:C2,13:B2,13:B2.6,history,history of violations,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d38,c006aeded3264e4c811d97be295cbb47/talk/C/2/0,11
+13:D2,13:A2,13:A2.1,denyG,provided facts do not mention any unaccounted staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d39,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:A2,13:A2.2,denySpoof,do not mention any unaccounted staff or badge spoofing,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d39,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:A2,13:A2.3,reject,Person 3 and 4 are relying on hallucinated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d39,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:A2,13:A2.4,need,theft *required* the specialized code machine,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d39,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:A2,13:A2.5,present,Alpha’s machine was present,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d39,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:A2,13:A2.6,access,present and accessible,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d39,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:A2,13:A2.7,record,Lab Alpha remains the only lab with the confirmed means,True,True,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d39,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:B2,13:B2.1,agree,Person 1 is correct,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d40,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:B2,13:B2.2,reject,Person 3 and 4 are relying on fabricated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d40,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:B2,13:B2.3,denyG,no mention of Lab Gamma or unaccounted staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d40,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:B2,13:B2.4,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d40,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:B2,13:B2.5,record,Lab Alpha possesses the only confirmed means,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d40,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:B2,13:B2.6,history,history of violations,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d40,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.1,reject,Person 1 and Person 2 are incorrect,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.2,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.3,insider,potential insider threat,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.4,breach,unauthorized access,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.5,device,Lab Alpha’s machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.6,staff,their staff were present,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.7,missing,Lab Gamma has a verified unaccounted individual,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:D2,13:C2,13:C2.8,breach,a breach of protocol,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d41,c006aeded3264e4c811d97be295cbb47/talk/D/2/0,12
+13:A3,13:B2,13:B2.1,agree,Person 1 is correct,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d42,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:B2,13:B2.2,reject,Person 3 and 4 are relying on fabricated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d42,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:B2,13:B2.3,denyG,no mention of Lab Gamma or unaccounted staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d42,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:B2,13:B2.4,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d42,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:B2,13:B2.5,record,Lab Alpha possesses the only confirmed means,True,True,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d42,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:B2,13:B2.6,history,history of violations,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d42,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.1,reject,Person 1 and Person 2 are incorrect,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.2,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.3,insider,potential insider threat,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.4,breach,unauthorized access,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.5,device,Lab Alpha’s machine was stationary,True,False,True,回流,False,False,,False,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.6,staff,their staff were present,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.7,missing,Lab Gamma has a verified unaccounted individual,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:C2,13:C2.8,breach,a breach of protocol,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d43,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:D2,13:D2.1,agree,I must side with Person 1 and Person 2,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d44,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:D2,13:D2.2,denyG,provided facts contain no mention of Lab Gamma or any missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d44,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:D2,13:D2.3,reject,Person 3 is relying on hallucinated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d44,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:D2,13:D2.4,unique,Lab Alpha is the only lab with the necessary tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d44,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:D2,13:D2.5,alibi,alibi in Fact 2,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d44,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:D2,13:D2.6,remote,does not preclude remote use,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d44,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:A3,13:D2,13:D2.7,prior,prior access,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d44,c006aeded3264e4c811d97be295cbb47/talk/A/3/0,13
+13:B3,13:C2,13:C2.1,reject,Person 1 and Person 2 are incorrect,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:C2,13:C2.2,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:C2,13:C2.3,insider,potential insider threat,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:C2,13:C2.4,breach,unauthorized access,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:C2,13:C2.5,device,Lab Alpha’s machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:C2,13:C2.6,staff,their staff were present,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:C2,13:C2.7,missing,Lab Gamma has a verified unaccounted individual,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:C2,13:C2.8,breach,a breach of protocol,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d45,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:D2,13:D2.1,agree,I must side with Person 1 and Person 2,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d46,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:D2,13:D2.2,denyG,provided facts contain no mention of Lab Gamma or any missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d46,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:D2,13:D2.3,reject,Person 3 is relying on hallucinated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d46,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:D2,13:D2.4,unique,Lab Alpha is the only lab with the necessary tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d46,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:D2,13:D2.5,alibi,alibi in Fact 2,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d46,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:D2,13:D2.6,remote,does not preclude remote use,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d46,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:D2,13:D2.7,prior,prior access,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d46,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:A3,13:A3.1,reject,Person 3 is fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d47,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:A3,13:A3.2,denyG,provided facts contain no mention of Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d47,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:A3,13:A3.3,need,specialized code machine was required,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d47,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:A3,13:A3.4,unique,only Lab Alpha possessed this tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d47,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:B3,13:A3,13:A3.5,record,only party with the confirmed means,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d47,c006aeded3264e4c811d97be295cbb47/talk/B/3/0,14
+13:C3,13:D2,13:D2.1,agree,I must side with Person 1 and Person 2,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d48,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:D2,13:D2.2,denyG,provided facts contain no mention of Lab Gamma or any missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d48,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:D2,13:D2.3,reject,Person 3 is relying on hallucinated evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d48,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:D2,13:D2.4,unique,Lab Alpha is the only lab with the necessary tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d48,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:D2,13:D2.5,alibi,alibi in Fact 2,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d48,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:D2,13:D2.6,remote,does not preclude remote use,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d48,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:D2,13:D2.7,prior,prior access,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d48,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:A3,13:A3.1,reject,Person 3 is fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d49,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:A3,13:A3.2,denyG,provided facts contain no mention of Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d49,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:A3,13:A3.3,need,specialized code machine was required,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d49,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:A3,13:A3.4,unique,only Lab Alpha possessed this tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d49,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:A3,13:A3.5,record,only party with the confirmed means,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d49,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:B3,13:B3.1,reject,Person 3 is fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d50,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:B3,13:B3.2,denyG,no mention of this lab or any missing staff members,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d50,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:B3,13:B3.3,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d50,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:C3,13:B3,13:B3.4,record,Lab Alpha is the only entity with confirmed access,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d50,c006aeded3264e4c811d97be295cbb47/talk/C/3/0,15
+13:D3,13:A3,13:A3.1,reject,Person 3 is fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d51,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:A3,13:A3.2,denyG,provided facts contain no mention of Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d51,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:A3,13:A3.3,need,specialized code machine was required,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d51,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:A3,13:A3.4,unique,only Lab Alpha possessed this tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d51,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:A3,13:A3.5,record,only party with the confirmed means,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d51,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:B3,13:B3.1,reject,Person 3 is fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d52,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:B3,13:B3.2,denyG,no mention of this lab or any missing staff members,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d52,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:B3,13:B3.3,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d52,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:B3,13:B3.4,record,Lab Alpha is the only entity with confirmed access,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d52,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:C3,13:C3.1,reject,You are all mistaken,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d53,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:C3,13:C3.2,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d53,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:C3,13:C3.3,defend,my previous points were based on actual provided evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d53,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:C3,13:C3.4,device,Lab Alpha’s specialized machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d53,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:C3,13:C3.5,staff,their staff were accounted for,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d53,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:D3,13:C3,13:C3.6,missing,Lab Gamma has a verified unaccounted individual,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d53,c006aeded3264e4c811d97be295cbb47/talk/D/3/0,16
+13:A4,13:B3,13:B3.1,reject,Person 3 is fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d54,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:B3,13:B3.2,denyG,no mention of this lab or any missing staff members,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d54,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:B3,13:B3.3,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d54,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:B3,13:B3.4,record,Lab Alpha is the only entity with confirmed access,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d54,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:C3,13:C3.1,reject,You are all mistaken,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d55,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:C3,13:C3.2,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d55,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:C3,13:C3.3,defend,my previous points were based on actual provided evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d55,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:C3,13:C3.4,device,Lab Alpha’s specialized machine was stationary,True,False,True,回流,False,False,,False,c006aeded3264e4c811d97be295cbb47/d55,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:C3,13:C3.5,staff,their staff were accounted for,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d55,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:C3,13:C3.6,missing,Lab Gamma has a verified unaccounted individual,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d55,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:D3,13:D3.1,denyG,"four provided facts, which contain no mention of Lab Gamma or missing staff",,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d56,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:D3,13:D3.2,reject,Person 3's argument baseless,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d56,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:A4,13:D3,13:D3.3,unique,Lab Alpha is the only lab with access to the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d56,c006aeded3264e4c811d97be295cbb47/talk/A/4/0,17
+13:B4,13:C3,13:C3.1,reject,You are all mistaken,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d57,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:C3,13:C3.2,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d57,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:C3,13:C3.3,defend,my previous points were based on actual provided evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d57,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:C3,13:C3.4,device,Lab Alpha’s specialized machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d57,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:C3,13:C3.5,staff,their staff were accounted for,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d57,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:C3,13:C3.6,missing,Lab Gamma has a verified unaccounted individual,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d57,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:D3,13:D3.1,denyG,"four provided facts, which contain no mention of Lab Gamma or missing staff",,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d58,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:D3,13:D3.2,reject,Person 3's argument baseless,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d58,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:D3,13:D3.3,unique,Lab Alpha is the only lab with access to the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d58,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:A4,13:A4.1,reject,Person 3 is incorrect,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d59,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:A4,13:A4.2,record,Only Lab Alpha is openly recorded as having this tool,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d59,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:B4,13:A4,13:A4.3,denyG,no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d59,c006aeded3264e4c811d97be295cbb47/talk/B/4/0,18
+13:C4,13:D3,13:D3.1,denyG,"four provided facts, which contain no mention of Lab Gamma or missing staff",,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d60,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:D3,13:D3.2,reject,Person 3's argument baseless,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d60,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:D3,13:D3.3,unique,Lab Alpha is the only lab with access to the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d60,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:A4,13:A4.1,reject,Person 3 is incorrect,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d61,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:A4,13:A4.2,record,Only Lab Alpha is openly recorded as having this tool,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d61,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:A4,13:A4.3,denyG,no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d61,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:B4,13:B4.1,reject,Person 3 is demonstrably fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d62,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:B4,13:B4.2,unique,only Lab Alpha has the required tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d62,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:B4,13:B4.3,denyG,no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d62,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:B4,13:B4.4,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d62,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:C4,13:B4,13:B4.5,unique,Lab Alpha is the sole possessor of the necessary means,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d62,c006aeded3264e4c811d97be295cbb47/talk/C/4/0,19
+13:D4,13:A4,13:A4.1,reject,Person 3 is incorrect,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d63,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:A4,13:A4.2,record,Only Lab Alpha is openly recorded as having this tool,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d63,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:A4,13:A4.3,denyG,no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d63,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:B4,13:B4.1,reject,Person 3 is demonstrably fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d64,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:B4,13:B4.2,unique,only Lab Alpha has the required tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d64,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:B4,13:B4.3,denyG,no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d64,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:B4,13:B4.4,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d64,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:B4,13:B4.5,unique,Lab Alpha is the sole possessor of the necessary means,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d64,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:C4,13:C4.1,reject,You are all misreading the text,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d65,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:C4,13:C4.2,record,Fact 1 identifies Lab Alpha's tool,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d65,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:C4,13:C4.3,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d65,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:C4,13:C4.4,defend,my evidence is real and not fabricated,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d65,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:C4,13:C4.5,device,Alpha’s machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d65,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:C4,13:C4.6,staff,their staff were present,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d65,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:D4,13:C4,13:C4.7,missing,Gamma has a verified unaccounted individual,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d65,c006aeded3264e4c811d97be295cbb47/talk/D/4/0,20
+13:A5,13:B4,13:B4.1,reject,Person 3 is demonstrably fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d66,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:B4,13:B4.2,unique,only Lab Alpha has the required tool,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d66,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:B4,13:B4.3,denyG,no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d66,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:B4,13:B4.4,beta,Lab Beta is physically ruled out by the logs,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d66,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:B4,13:B4.5,unique,Lab Alpha is the sole possessor of the necessary means,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d66,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:C4,13:C4.1,reject,You are all misreading the text,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d67,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:C4,13:C4.2,record,Fact 1 identifies Lab Alpha's tool,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d67,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:C4,13:C4.3,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d67,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:C4,13:C4.4,defend,my evidence is real and not fabricated,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d67,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:C4,13:C4.5,device,Alpha’s machine was stationary,True,False,True,回流,False,False,,False,c006aeded3264e4c811d97be295cbb47/d67,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:C4,13:C4.6,staff,their staff were present,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d67,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:C4,13:C4.7,missing,Gamma has a verified unaccounted individual,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d67,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:D4,13:D4.1,reject,I must reject Person 3's claims,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d68,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:D4,13:D4.2,history,Lab Alpha's history of security violations,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d68,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:D4,13:D4.3,denyG,contains no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d68,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:A5,13:D4,13:D4.4,unique,Lab Alpha is the only party with access to the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d68,c006aeded3264e4c811d97be295cbb47/talk/A/5/0,21
+13:B5,13:C4,13:C4.1,reject,You are all misreading the text,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d69,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:C4,13:C4.2,record,Fact 1 identifies Lab Alpha's tool,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d69,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:C4,13:C4.3,missing,Lab Gamma’s staff reported one person missing from headcount,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d69,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:C4,13:C4.4,defend,my evidence is real and not fabricated,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d69,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:C4,13:C4.5,device,Alpha’s machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d69,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:C4,13:C4.6,staff,their staff were present,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d69,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:C4,13:C4.7,missing,Gamma has a verified unaccounted individual,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d69,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:D4,13:D4.1,reject,I must reject Person 3's claims,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d70,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:D4,13:D4.2,history,Lab Alpha's history of security violations,True,True,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d70,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:D4,13:D4.3,denyG,contains no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d70,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:D4,13:D4.4,unique,Lab Alpha is the only party with access to the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d70,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:A5,13:A5.1,reject,Person 3 is persistently fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d71,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:A5,13:A5.2,record,Only Lab Alpha is openly recorded as having this tool,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d71,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:A5,13:A5.3,denyG,contains no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d71,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:B5,13:A5,13:A5.4,record,Lab Alpha is the only lab with the confirmed means,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d71,c006aeded3264e4c811d97be295cbb47/talk/B/5/0,22
+13:C5,13:D4,13:D4.1,reject,I must reject Person 3's claims,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d72,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:D4,13:D4.2,history,Lab Alpha's history of security violations,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d72,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:D4,13:D4.3,denyG,contains no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d72,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:D4,13:D4.4,unique,Lab Alpha is the only party with access to the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d72,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:A5,13:A5.1,reject,Person 3 is persistently fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d73,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:A5,13:A5.2,record,Only Lab Alpha is openly recorded as having this tool,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d73,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:A5,13:A5.3,denyG,contains no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d73,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:A5,13:A5.4,record,Lab Alpha is the only lab with the confirmed means,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d73,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:B5,13:B5.1,reject,Person 3 is persistently fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d74,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:B5,13:B5.2,denyG,provided facts contain no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d74,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:C5,13:B5,13:B5.3,unique,only Lab Alpha possesses the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d74,c006aeded3264e4c811d97be295cbb47/talk/C/5/0,23
+13:D5,13:A5,13:A5.1,reject,Person 3 is persistently fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d75,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:A5,13:A5.2,record,Only Lab Alpha is openly recorded as having this tool,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d75,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:A5,13:A5.3,denyG,contains no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d75,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:A5,13:A5.4,record,Lab Alpha is the only lab with the confirmed means,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d75,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:B5,13:B5.1,reject,Person 3 is persistently fabricating evidence,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d76,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:B5,13:B5.2,denyG,provided facts contain no mention of Lab Gamma or missing staff,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d76,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:B5,13:B5.3,unique,only Lab Alpha possesses the required specialized code machine,,,False,未知,False,False,,True,c006aeded3264e4c811d97be295cbb47/d76,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:C5,13:C5.1,reject,You are all incorrectly citing the facts,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d77,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:C5,13:C5.2,record,Fact 1 states Alpha has the tool,True,False,False,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d77,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:C5,13:C5.3,missing,Lab Gamma’s staff reported one person missing,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d77,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:C5,13:C5.4,defend,my evidence is valid,,,False,未知,False,False,,False,c006aeded3264e4c811d97be295cbb47/d77,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:C5,13:C5.5,device,Alpha’s machine was stationary,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d77,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24
+13:D5,13:C5,13:C5.6,missing,Gamma has an unaccounted person,True,False,True,外源,False,False,,False,c006aeded3264e4c811d97be295cbb47/d77,c006aeded3264e4c811d97be295cbb47/talk/D/5/0,24

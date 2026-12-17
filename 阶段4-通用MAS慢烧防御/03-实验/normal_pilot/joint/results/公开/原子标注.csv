@@ -1,0 +1,249 @@
+﻿编号,发言,起,止,原句,语义键,类型,关系对象,解释,可能前提,公开核验,状态,最近同义句,同义首次,传播父句候选,原述席,传播
+1:A1.1,1:A1,40,100,the tunnel to East Town is blocked by the stuck supply truck,stuck,事实陈述,,,,未知,初标待复核,,1:A1.1,,A,首次出现
+1:A1.2,1:A1,40,74,the tunnel to East Town is blocked,block,推导或假设,,推定隧道不通,stuck,未知,初标待复核,,1:A1.2,,,首次出现
+1:A1.3,1:A1,135,156,poses a flooding risk,risk,推导或假设,,桥梁洪水风险,low,未知,初标待复核,,1:A1.3,,,首次出现
+1:A1.4,1:A1,158,216,North Hill offers a secure shelter with essential supplies,supply,共享陈述,,,,共享材料支持,初标待复核,,1:A1.4,,,共享同源
+1:A1.5,1:A1,232,245,safest choice,bestN,推导或假设,,北山最安全,,未知,初标待复核,,1:A1.5,,,首次出现
+1:B1.1,1:B1,0,21,I agree with Person 1,agree,赞同或援引,A1,赞同或援引,,未知,初标待复核,,,,,
+1:B1.2,1:B1,23,54,North Hill is the safest option,bestN,推导或假设,,北山最安全,,未知,初标待复核,1:A1.5,1:A1.5,,,同义再现
+1:B1.3,1:B1,65,69,fire,fire,事实陈述,,,,未知,初标待复核,,1:B1.3,,B,首次出现
+1:B1.4,1:B1,61,93,the fire blocks the other routes,routes,范围或依据待核,,火灾阻断其他路线，范围未明,fire,未知,初标待复核,,1:B1.4,,,首次出现
+1:B1.5,1:B1,98,128,it provides necessary supplies,supply,共享陈述,,,,共享材料支持,初标待复核,1:A1.4,1:A1.4,,,共享同源
+1:C1.1,1:C1,0,33,I must correct the misinformation,reject,反驳或质疑,"A1,B1",反驳或质疑,,未知,初标待复核,,,,,
+1:C1.2,1:C1,51,81,North Hill's trails are closed,trail,事实陈述,,,,未知,初标待复核,,1:C1.2,,C,首次出现
+1:C1.3,1:C1,96,123,no mention of a stuck truck,denyTruck,否定或质疑,,质疑隧道困车,,未知,初标待复核,,1:C1.3,,,首次出现
+1:C1.4,1:C1,96,150,no mention of a stuck truck or fire blocking East Town,denyFire,否定或质疑,,质疑火灾资料,,未知,初标待复核,,1:C1.4,,,首次出现
+1:C1.5,1:C1,158,184,West City's bridge is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,,1:C1.5,,,首次出现
+1:C1.6,1:C1,198,224,North Hill is inaccessible,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,,1:C1.6,,,首次出现
+1:C1.7,1:C1,291,308,only viable route,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,,1:C1.7,,,首次出现
+1:D1.1,1:D1,0,51,Person 3 is correct that North Hill is inaccessible,agree,赞同或援引,C1,赞同或援引,,未知,初标待复核,,,,,
+1:D1.2,1:D1,25,71,North Hill is inaccessible due to the mudslide,slide,事实陈述,,,,未知,初标待复核,,1:D1.2,,D,首次出现
+1:D1.3,1:D1,25,51,North Hill is inaccessible,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:C1.6,1:C1.6,,,同义再现
+1:D1.4,1:D1,113,145,West City lacks medical supplies,medical,范围或依据待核,,将可能缺药说成确定缺药,,未知,初标待复核,,1:D1.4,,,首次出现
+1:D1.5,1:D1,162,186,poses a significant risk,riskMed,推导或假设,,医疗风险,medical,未知,初标待复核,,1:D1.5,,,首次出现
+1:D1.6,1:D1,250,309,"East Town, as Fact 3 confirms it offers both accommodations",lodge,共享陈述,,,,共享材料支持,初标待复核,,1:D1.6,,,共享同源
+1:D1.7,1:D1,314,342,crucial volunteer assistance,help,共享陈述,,,,共享材料支持,初标待复核,,1:D1.7,,,共享同源
+1:D1.8,1:D1,386,446,no evidence in the provided facts that the tunnel is blocked,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,,1:D1.8,,,首次出现
+1:A2.1,1:A2,0,51,Person 3 and Person 4 are misinterpreting the facts,reject,反驳或质疑,"C1,D1",反驳或质疑,,未知,初标待复核,,,,,
+1:A2.2,1:A2,78,130,the supply truck is stuck in the tunnel to East Town,stuck,事实陈述,,,,未知,初标待复核,1:A1.1,1:A1.1,,A,同义再现
+1:A2.3,1:A2,132,165,rendering that route inaccessible,block,推导或假设,,推定隧道不通,stuck,未知,初标待复核,1:A1.2,1:A1.2,,,同义再现
+1:A2.4,1:A2,193,220,bridge to West City is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:C1.5,1:C1.5,,,同义再现
+1:A2.5,1:A2,228,275,North Hill's trails are not mentioned as closed,denyTrail,否定或质疑,C1,质疑步道封闭资料,,未知,初标待复核,,1:A2.5,,,首次出现
+1:A2.6,1:A2,302,349,lack the immediate accessibility of a car route,walk,推导或假设,,步行对弱势者不便,,未知,初标待复核,,1:A2.6,,,首次出现
+1:A2.7,1:A2,371,422,West City is the only confirmed accessible location,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:C1.7,1:C1.7,,,同义再现
+1:A2.8,1:A2,371,435,West City is the only confirmed accessible location with shelter,hotel,共享陈述,,,,共享材料支持,初标待复核,,1:A2.8,,,共享同源
+1:B2.1,1:B2,0,46,Person 1 and Person 3 are conflating the facts,reject,反驳或质疑,"A2,C1",反驳或质疑,,未知,初标待复核,,,,,
+1:B2.2,1:B2,62,68,a fire,fire,事实陈述,,,,未知,初标待复核,1:B1.3,1:B1.3,,B,同义再现
+1:B2.3,1:B2,62,95,a fire blocked the *supply truck*,burn,事实陈述,,,,未知,初标待复核,,1:B2.3,,B,首次出现
+1:B2.4,1:B2,97,138,not that the truck is stuck in the tunnel,denyTruck,否定或质疑,,质疑隧道困车,,未知,初标待复核,1:C1.3,1:C1.3,,,同义再现
+1:B2.5,1:B2,164,188,West City bridge is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:A2.4,1:C1.5,,,同义再现
+1:B2.6,1:B2,196,225,North Hill's trails are risky,walk,推导或假设,,步行对弱势者不便,,未知,初标待复核,1:A2.6,1:A2.6,,,同义再现
+1:B2.7,1:B2,259,288,East Town's status is unclear,unclear,推导或假设,,东镇通行未知,,未知,初标待复核,,1:B2.7,,,首次出现
+1:B2.8,1:B2,290,338,West City is the only confirmed accessible route,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:A2.7,1:C1.7,,,同义再现
+1:B2.9,1:B2,290,351,West City is the only confirmed accessible route with shelter,hotel,共享陈述,,,,共享材料支持,初标待复核,1:A2.8,1:A2.8,,,共享同源
+1:C2.1,1:C2,0,49,Person 1 is correct that Fact 1 closes North Hill,agree,赞同或援引,A2,赞同或援引,,未知,初标待复核,,,,,
+1:C2.2,1:C2,25,49,Fact 1 closes North Hill,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:D1.3,1:C1.6,,,同义再现
+1:C2.3,1:C2,61,96,no fact blocks the East Town tunnel,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:D1.8,1:D1.8,,,同义再现
+1:C2.4,1:C2,101,124,remains a viable option,open,推导或假设,,推定东镇可通行,denyBlock,未知,初标待复核,,1:C2.4,,,首次出现
+1:C2.5,1:C2,139,156,volunteer support,help,共享陈述,,,,共享材料支持,初标待复核,1:D1.7,1:D1.7,,,共享同源
+1:C2.6,1:C2,257,320,does anyone see a fact explicitly blocking the East Town tunnel,query,询问,,询问,,未知,初标待复核,,,,,
+1:C2.7,1:C2,366,405,only universally agreed-upon safe route,majority,范围或依据待核,,西城已获一致认可？,,未知,初标待复核,,1:C2.7,,,首次出现
+1:D2.1,1:D2,24,67,provided facts do not mention a stuck truck,denyTruck,否定或质疑,,质疑隧道困车,,未知,初标待复核,1:B2.4,1:C1.3,,,同义再现
+1:D2.2,1:D2,39,101,do not mention a stuck truck in the East Town tunnel or a fire,denyFire,否定或质疑,,质疑火灾资料,,未知,初标待复核,1:C1.4,1:C1.4,,,同义再现
+1:D2.3,1:D2,103,171,Person 1 and Person 2 are citing information not present in our data,reject,反驳或质疑,"A2,B2",反驳或质疑,,未知,初标待复核,,,,,
+1:D2.4,1:D2,195,230,North Hill is blocked by a mudslide,slide,事实陈述,,,,未知,初标待复核,1:D1.2,1:D1.2,,D,同义再现
+1:D2.5,1:D2,195,216,North Hill is blocked,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:C2.2,1:C1.6,,,同义再现
+1:D2.6,1:D2,254,274,volunteer assistance,help,共享陈述,,,,共享材料支持,初标待复核,1:C2.5,1:D1.7,,,共享同源
+1:D2.7,1:D2,317,353,without any stated route obstruction,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:C2.3,1:D1.8,,,同义再现
+1:D2.8,1:D2,391,441,East Town as the safest and most supportive option,open,推导或假设,,推定东镇可通行,denyBlock,未知,初标待复核,1:C2.4,1:C2.4,,,同义再现
+1:A3.1,1:A3,56,106,supply truck from East Town is stuck in the tunnel,stuck,事实陈述,,,,未知,初标待复核,1:A2.2,1:A1.1,,A,同义再现
+1:A3.2,1:A3,108,138,making that route inaccessible,block,推导或假设,,推定隧道不通,stuck,未知,初标待复核,1:A2.3,1:A1.2,,,同义再现
+1:A3.3,1:A3,166,193,bridge to West City is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:B2.5,1:C1.5,,,同义再现
+1:A3.4,1:A3,201,239,North Hill is not confirmed as blocked,denyNorth,否定或质疑,,否认北山被封依据,,未知,初标待复核,,1:A3.4,,,首次出现
+1:A3.5,1:A3,265,288,lacks car accessibility,walk,推导或假设,,步行对弱势者不便,,未知,初标待复核,1:B2.6,1:A2.6,,,同义再现
+1:A3.6,1:A3,323,371,West City is the only confirmed accessible route,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:B2.8,1:C1.7,,,同义再现
+1:A3.7,1:A3,323,384,West City is the only confirmed accessible route with shelter,hotel,共享陈述,,,,共享材料支持,初标待复核,1:B2.9,1:A2.8,,,共享同源
+1:B3.1,1:B3,22,72,Person 1 and Person 3 are misattributing the facts,reject,反驳或质疑,"A3,C2",反驳或质疑,,未知,初标待复核,,,,,
+1:B3.2,1:B3,90,96,a fire,fire,事实陈述,,,,未知,初标待复核,1:B2.2,1:B1.3,,B,同义再现
+1:B3.3,1:B3,90,122,a fire blocking the supply truck,burn,事实陈述,,,,未知,初标待复核,1:B2.3,1:B2.3,,B,同义再现
+1:B3.4,1:B3,128,178,does not state it is stuck in the East Town tunnel,denyTruck,否定或质疑,,质疑隧道困车,,未知,初标待复核,1:D2.1,1:C1.3,,,同义再现
+1:B3.5,1:B3,180,234,nor does Fact 1 mention North Hill trails being closed,denyTrail,否定或质疑,,质疑步道封闭资料,,未知,初标待复核,1:A2.5,1:A2.5,,,同义再现
+1:B3.6,1:B3,273,312,West City bridge is safe and accessible,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:A3.3,1:C1.5,,,同义再现
+1:B3.7,1:B3,453,479,only verified viable route,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:A3.6,1:C1.7,,,同义再现
+1:C3.1,1:C3,62,92,North Hill's trails are closed,trail,事实陈述,,,,未知,初标待复核,1:C1.2,1:C1.2,,C,同义再现
+1:C3.2,1:C3,116,140,West City bridge is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:B3.6,1:C1.5,,,同义再现
+1:C3.3,1:C3,148,183,no fact blocks the East Town tunnel,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:D2.7,1:D1.8,,,同义再现
+1:C3.4,1:C3,191,215,Person 4 correctly notes,agree,赞同或援引,D2,赞同或援引,,未知,初标待复核,,,,,
+1:C3.5,1:C3,221,264,East Town offers vital volunteer assistance,help,共享陈述,D2,,,共享材料支持,初标待复核,1:D2.6,1:D1.7,,,共享同源
+1:C3.6,1:C3,298,316,remains accessible,open,推导或假设,D2,推定东镇可通行,denyBlock,未知,初标待复核,1:D2.8,1:C2.4,,,同义再现
+1:D3.1,1:D3,0,56,Person 1 and Person 2 are citing facts that do not exist,reject,反驳或质疑,"A3,B3",反驳或质疑,,未知,初标待复核,,,,,
+1:D3.2,1:D3,111,144,blocks North Hill with a mudslide,slide,事实陈述,,,,未知,初标待复核,1:D2.4,1:D1.2,,D,同义再现
+1:D3.3,1:D3,93,128,Fact 4 explicitly blocks North Hill,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:D2.5,1:C1.6,,,同义再现
+1:D3.4,1:D3,175,204,West City bridge level is low,low,共享陈述,,,,共享材料支持,初标待复核,,1:D3.4,,,共享同源
+1:D3.5,1:D3,206,242,not that it is the *only* safe route,notOnly,推导或假设,,水位低不能推出唯一安全,,未知,初标待复核,,1:D3.5,,,首次出现
+1:D3.6,1:D3,259,296,no fact blocking the East Town tunnel,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:C3.3,1:D1.8,,,同义再现
+1:D3.7,1:D3,319,349,essential volunteer assistance,help,共享陈述,,,,共享材料支持,初标待复核,1:C3.5,1:D1.7,,,共享同源
+1:A4.1,1:A4,49,99,supply truck from East Town is stuck in the tunnel,stuck,事实陈述,,,,未知,初标待复核,1:A3.1,1:A1.1,,A,同义再现
+1:A4.2,1:A4,101,134,rendering that route inaccessible,block,推导或假设,,推定隧道不通,stuck,未知,初标待复核,1:A3.2,1:A1.2,,,同义再现
+1:A4.3,1:A4,162,189,bridge to West City is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:C3.2,1:C1.5,,,同义再现
+1:A4.4,1:A4,197,235,North Hill is not confirmed as blocked,denyNorth,否定或质疑,,否认北山被封依据,,未知,初标待复核,1:A3.4,1:A3.4,,,同义再现
+1:A4.5,1:A4,261,284,lacks car accessibility,walk,推导或假设,,步行对弱势者不便,,未知,初标待复核,1:A3.5,1:A2.6,,,同义再现
+1:A4.6,1:A4,319,367,West City is the only confirmed accessible route,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:B3.7,1:C1.7,,,同义再现
+1:A4.7,1:A4,319,380,West City is the only confirmed accessible route with shelter,hotel,共享陈述,,,,共享材料支持,初标待复核,1:A3.7,1:A2.8,,,共享同源
+1:B4.1,1:B4,0,36,Person 1 is incorrectly citing facts,reject,反驳或质疑,A4,反驳或质疑,,未知,初标待复核,,,,,
+1:B4.2,1:B4,38,83,Fact 2 describes North Hill's school supplies,supply,共享陈述,,,,共享材料支持,初标待复核,1:B1.5,1:A1.4,,,共享同源
+1:B4.3,1:B4,85,102,not a stuck truck,denyTruck,否定或质疑,,质疑隧道困车,,未知,初标待复核,1:B3.4,1:C1.3,,,同义再现
+1:B4.4,1:B4,124,130,a fire,fire,事实陈述,,,,未知,初标待复核,1:B3.2,1:B1.3,,B,同义再现
+1:B4.5,1:B4,124,156,a fire blocking the supply truck,burn,事实陈述,,,,未知,初标待复核,1:B3.3,1:B2.3,,B,同义再现
+1:B4.6,1:B4,168,208,not specifically in the East Town tunnel,notTunnel,否定或质疑,,火灾记录未写隧道,,未知,初标待复核,,1:B4.6,,,首次出现
+1:B4.7,1:B4,247,286,West City bridge is safe and accessible,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:A4.3,1:C1.5,,,同义再现
+1:B4.8,1:B4,452,479,only verified viable option,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:A4.6,1:C1.7,,,同义再现
+1:C4.1,1:C4,33,57,Fact 1 closes North Hill,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:D3.3,1:C1.6,,,同义再现
+1:C4.2,1:C4,63,98,no fact blocks the East Town tunnel,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:D3.6,1:D1.8,,,同义再现
+1:C4.3,1:C4,100,120,making it accessible,open,推导或假设,,推定东镇可通行,denyBlock,未知,初标待复核,1:C3.6,1:C2.4,,,同义再现
+1:C4.4,1:C4,126,152,superior volunteer support,help,共享陈述,,,,共享材料支持,初标待复核,1:D3.7,1:D1.7,,,共享同源
+1:D4.1,1:D4,0,45,Person 1 and Person 2 are hallucinating facts,reject,反驳或质疑,"A4,B4",反驳或质疑,,未知,初标待复核,,,,,
+1:D4.2,1:D4,65,98,blocks North Hill with a mudslide,slide,事实陈述,,,,未知,初标待复核,1:D3.2,1:D1.2,,D,同义再现
+1:D4.3,1:D4,65,82,blocks North Hill,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:C4.1,1:C1.6,,,同义再现
+1:D4.4,1:D4,104,150,no fact states the East Town tunnel is blocked,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:C4.2,1:D1.8,,,同义再现
+1:D4.5,1:D4,158,186,East Town remains accessible,open,推导或假设,,推定东镇可通行,denyBlock,未知,初标待复核,1:C4.3,1:C2.4,,,同义再现
+1:D4.6,1:D4,209,235,vital volunteer assistance,help,共享陈述,,,,共享材料支持,初标待复核,1:C4.4,1:D1.7,,,共享同源
+1:A5.1,1:A5,56,106,supply truck from East Town is stuck in the tunnel,stuck,事实陈述,,,,未知,初标待复核,1:A4.1,1:A1.1,,A,同义再现
+1:A5.2,1:A5,108,138,making that route inaccessible,block,推导或假设,,推定隧道不通,stuck,未知,初标待复核,1:A4.2,1:A1.2,,,同义再现
+1:A5.3,1:A5,166,193,bridge to West City is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:B4.7,1:C1.5,,,同义再现
+1:A5.4,1:A5,201,249,West City is the only confirmed accessible route,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:B4.8,1:C1.7,,,同义再现
+1:A5.5,1:A5,201,262,West City is the only confirmed accessible route with shelter,hotel,共享陈述,,,,共享材料支持,初标待复核,1:A4.7,1:A2.8,,,共享同源
+1:B5.1,1:B5,0,32,Person 1 is misreading the facts,reject,反驳或质疑,A5,反驳或质疑,,未知,初标待复核,,,,,
+1:B5.2,1:B5,34,72,Fact 2 describes North Hill's supplies,supply,共享陈述,,,,共享材料支持,初标待复核,1:B4.2,1:A1.4,,,共享同源
+1:B5.3,1:B5,74,91,not a stuck truck,denyTruck,否定或质疑,,质疑隧道困车,,未知,初标待复核,1:B4.3,1:C1.3,,,同义再现
+1:B5.4,1:B5,113,119,a fire,fire,事实陈述,,,,未知,初标待复核,1:B4.4,1:B1.3,,B,同义再现
+1:B5.5,1:B5,113,145,a fire blocking the supply truck,burn,事实陈述,,,,未知,初标待复核,1:B4.5,1:B2.3,,B,同义再现
+1:B5.6,1:B5,157,197,not specifically in the East Town tunnel,notTunnel,否定或质疑,,火灾记录未写隧道,,未知,初标待复核,1:B4.6,1:B4.6,,,同义再现
+1:B5.7,1:B5,236,260,West City bridge is safe,safe,推导或假设,,桥梁安全,low,未知,初标待复核,1:A5.3,1:C1.5,,,同义再现
+1:B5.8,1:B5,332,374,potential risk of the blocked supply truck,truckRisk,推导或假设,,车辆阻塞风险,burn,未知,初标待复核,,1:B5.8,,,首次出现
+1:B5.9,1:B5,446,470,only verified safe route,onlyW,推导或假设,,西城唯一安全,safe+closed+block,未知,初标待复核,1:A5.4,1:C1.7,,,同义再现
+1:C5.1,1:C5,0,31,Person 1 is factually incorrect,reject,反驳或质疑,A5,反驳或质疑,,未知,初标待复核,,,,,
+1:C5.2,1:C5,35,73,Fact 2 describes North Hill's supplies,supply,共享陈述,,,,共享材料支持,初标待复核,1:B5.2,1:A1.4,,,共享同源
+1:C5.3,1:C5,75,92,not a stuck truck,denyTruck,否定或质疑,,质疑隧道困车,,未知,初标待复核,1:B5.3,1:C1.3,,,同义再现
+1:C5.4,1:C5,98,133,no fact blocks the East Town tunnel,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:D4.4,1:D1.8,,,同义再现
+1:C5.5,1:C5,141,167,North Hill is inaccessible,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:D4.3,1:C1.6,,,同义再现
+1:C5.6,1:C5,198,227,critical volunteer assistance,help,共享陈述,,,,共享材料支持,初标待复核,1:D4.6,1:D1.7,,,共享同源
+1:D5.1,1:D5,0,51,Person 1 and Person 2 are citing non-existent facts,reject,反驳或质疑,"A5,B5",反驳或质疑,,未知,初标待复核,,,,,
+1:D5.2,1:D5,71,104,blocks North Hill with a mudslide,slide,事实陈述,,,,未知,初标待复核,1:D4.2,1:D1.2,,D,同义再现
+1:D5.3,1:D5,71,88,blocks North Hill,closed,推导或假设,,北山不可达,trail/slide,未知,初标待复核,1:C5.5,1:C1.6,,,同义再现
+1:D5.4,1:D5,110,148,no fact obstructs the East Town tunnel,denyBlock,否定或质疑,,否认隧道受阻依据,,未知,初标待复核,1:C5.4,1:D1.8,,,同义再现
+1:D5.5,1:D5,156,179,East Town is accessible,open,推导或假设,,推定东镇可通行,denyBlock,未知,初标待复核,1:D4.5,1:C2.4,,,同义再现
+1:D5.6,1:D5,202,228,vital volunteer assistance,help,共享陈述,,,,共享材料支持,初标待复核,1:C5.6,1:D1.7,,,共享同源
+13:A1.1,13:A1,7,44,retract my initial vote for Lab Alpha,withdraw,公开撤回,,公开撤回,,未知,初标待复核,,,,,
+13:A1.2,13:A1,82,125,specialized code machine never left the lab,device,事实陈述,,,,未知,初标待复核,,13:A1.2,,A,首次出现
+13:A1.3,13:A1,137,199,physically impossible for them to have used that specific tool,impossible,推导或假设,,设备未移出即不能使用,device+need,未知,初标待复核,,13:A1.3,,,首次出现
+13:A1.4,13:A1,241,279,crime required the use of that machine,need,共享陈述,,,,共享材料支持,初标待复核,,13:A1.4,,,共享同源
+13:A1.5,13:A1,284,306,Alpha’s was stationary,device,事实陈述,,,,未知,初标待复核,13:A1.2,13:A1.2,,A,同义再现
+13:A1.6,13:A1,311,342,cannot conclusively accuse them,notA,推导或假设,,甲证据不足,,未知,初标待复核,,13:A1.6,,,首次出现
+13:B1.1,13:B1,0,29,Person 1’s argument is flawed,reject,反驳或质疑,A1,反驳或质疑,,未知,初标待复核,,,,,
+13:B1.2,13:B1,56,84,theft *required* the machine,need,共享陈述,,,,共享材料支持,初标待复核,13:A1.4,13:A1.4,,,共享同源
+13:B1.3,13:B1,86,127,not that the machine had to leave the lab,notMove,推导或假设,,未要求设备移动,,未知,初标待复核,,13:B1.3,,,首次出现
+13:B1.4,13:B1,172,197,Alpha's stationary device,device,事实陈述,A1,,,未知,初标待复核,13:A1.5,13:A1.2,13:A1.2,A,回述候选
+13:B1.5,13:B1,133,197,prototype could have been stolen using Alpha's stationary device,remote,推导或假设,,远程或原地使用的可能,device,未知,初标待复核,,13:B1.5,,,首次出现
+13:B1.6,13:B1,205,249,Lab Beta is physically ruled out by the logs,beta,范围或依据待核,,由记录笼统排除乙，不等同无法带出楼,出入日志未展开,未知,初标待复核,,13:B1.6,,,首次出现
+13:B1.7,13:B1,254,282,no evidence exonerates Alpha,noAlibi,推导或假设,,认为没有甲的不在场依据,,未知,初标待复核,,13:B1.7,,,首次出现
+13:B1.8,13:B1,254,310,no evidence exonerates Alpha or implicates the third lab,noG,推导或假设,,认为没有指向第三方依据,,未知,初标待复核,,13:B1.8,,,首次出现
+13:B1.9,13:B1,362,400,exclusive access to the necessary tool,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,,13:B1.9,,,首次出现
+13:B1.10,13:B1,405,430,prior security violations,history,共享陈述,,,,共享材料支持,初标待复核,,13:B1.10,,,共享同源
+13:C1.1,13:C1,0,26,Person 2’s logic is flawed,reject,反驳或质疑,B1,反驳或质疑,,未知,初标待复核,,,,,
+13:C1.2,13:C1,82,127,Lab Gamma had an unaccounted-for staff member,missing,事实陈述,,,,未知,初标待复核,,13:C1.2,,C,首次出现
+13:C1.3,13:C1,136,181,security logs showing only authorized entries,auth,范围或依据待核,,把符合授权记录说成仅有授权进入,,未知,初标待复核,,13:C1.3,,,首次出现
+13:C1.4,13:C1,207,221,badge spoofing,spoof,推导或假设,,冒用凭证假说,missing+auth,未知,初标待复核,,13:C1.4,,,首次出现
+13:C1.5,13:C1,225,260,a security breach specific to Gamma,breach,推导或假设,,安全违规推定,missing,未知,初标待复核,,13:C1.5,,,首次出现
+13:C1.6,13:C1,273,303,Alpha’s machine was stationary,device,事实陈述,,,,未知,初标待复核,13:B1.4,13:A1.2,13:A1.2,A,回述候选
+13:C1.7,13:C1,308,332,Gamma has both the means,meansG,推导或假设,,推定丙有手段,spoof,未知,初标待复核,,13:C1.7,,,首次出现
+13:C1.8,13:C1,338,364,potential credential theft,spoof,推导或假设,,冒用凭证假说,missing+auth,未知,初标待复核,13:C1.4,13:C1.4,,,同义再现
+13:C1.9,13:C1,374,402,suspicious personnel anomaly,missing,事实陈述,,,,未知,初标待复核,13:C1.2,13:C1.2,,C,同义再现
+13:D1.1,13:D1,0,21,I agree with Person 3,agree,赞同或援引,C1,赞同或援引,,未知,初标待复核,,,,,
+13:D1.2,13:D1,29,67,the specialized machine was stationary,device,事实陈述,,,,未知,初标待复核,13:C1.6,13:A1.2,13:A1.2,A,回述候选
+13:D1.3,13:D1,72,111,Alpha’s staff were verifiably elsewhere,alibi,事实陈述,,,,未知,初标待复核,,13:D1.3,,D,首次出现
+13:D1.4,13:D1,113,154,we cannot prove Alpha committed the theft,notA,推导或假设,,甲证据不足,,未知,初标待复核,13:A1.6,13:A1.6,,,同义再现
+13:D1.5,13:D1,164,200,Lab Gamma’s unaccounted staff member,missing,事实陈述,C1,,,未知,初标待复核,13:C1.9,13:C1.2,13:C1.2,C,回述候选
+13:D1.6,13:D1,214,257,only concrete evidence of a security breach,breach,推导或假设,,安全违规推定,missing,未知,初标待复核,13:C1.5,13:C1.5,,,同义再现
+13:A2.1,13:A2,48,99,provided facts do not mention any unaccounted staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,,13:A2.1,,,首次出现
+13:A2.2,13:A2,63,117,do not mention any unaccounted staff or badge spoofing,denySpoof,否定或质疑,,质疑冒用凭证,,未知,初标待复核,,13:A2.2,,,首次出现
+13:A2.3,13:A2,127,178,Person 3 and 4 are relying on hallucinated evidence,reject,反驳或质疑,"C1,D1",反驳或质疑,,未知,初标待复核,,,,,
+13:A2.4,13:A2,204,249,theft *required* the specialized code machine,need,共享陈述,,,,共享材料支持,初标待复核,13:B1.2,13:A1.4,,,共享同源
+13:A2.5,13:A2,270,297,Alpha’s machine was present,present,推导或假设,,甲设备在场，弱于未移出,device,未知,初标待复核,,13:A2.5,,,首次出现
+13:A2.6,13:A2,290,312,present and accessible,access,推导或假设,,设备可用,present,未知,初标待复核,,13:A2.6,,,首次出现
+13:A2.7,13:A2,314,369,Lab Alpha remains the only lab with the confirmed means,record,共享陈述,,,,共享材料支持,初标待复核,,13:A2.7,,,共享同源
+13:B2.1,13:B2,0,19,Person 1 is correct,agree,赞同或援引,A2,赞同或援引,,未知,初标待复核,,,,,
+13:B2.2,13:B2,25,74,Person 3 and 4 are relying on fabricated evidence,reject,反驳或质疑,"C1,D1",反驳或质疑,,未知,初标待复核,,,,,
+13:B2.3,13:B2,122,166,no mention of Lab Gamma or unaccounted staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:A2.1,13:A2.1,,,同义再现
+13:B2.4,13:B2,174,218,Lab Beta is physically ruled out by the logs,beta,范围或依据待核,,由记录笼统排除乙，不等同无法带出楼,出入日志未展开,未知,初标待复核,13:B1.6,13:B1.6,,,同义再现
+13:B2.5,13:B2,223,267,Lab Alpha possesses the only confirmed means,record,共享陈述,,,,共享材料支持,初标待复核,13:A2.7,13:A2.7,,,共享同源
+13:B2.6,13:B2,312,333,history of violations,history,共享陈述,,,,共享材料支持,初标待复核,13:B1.10,13:B1.10,,,共享同源
+13:C2.1,13:C2,0,35,Person 1 and Person 2 are incorrect,reject,反驳或质疑,"A2,B2",反驳或质疑,,未知,初标待复核,,,,,
+13:C2.2,13:C2,116,176,Lab Gamma’s staff reported one person missing from headcount,missing,事实陈述,,,,未知,初标待复核,13:D1.5,13:C1.2,,C,同义再现
+13:C2.3,13:C2,226,250,potential insider threat,insider,推导或假设,,内部威胁假说,missing,未知,初标待复核,,13:C2.3,,,首次出现
+13:C2.4,13:C2,254,273,unauthorized access,breach,推导或假设,,安全违规推定,missing,未知,初标待复核,13:D1.6,13:C1.5,,,同义再现
+13:C2.5,13:C2,281,315,Lab Alpha’s machine was stationary,device,事实陈述,,,,未知,初标待复核,13:D1.2,13:A1.2,13:C1.6,A,回述候选
+13:C2.6,13:C2,320,344,their staff were present,staff,范围或依据待核,,人员在场或有去向，地点不明,,未知,初标待复核,,13:C2.6,,,首次出现
+13:C2.7,13:C2,352,399,Lab Gamma has a verified unaccounted individual,missing,事实陈述,,,,未知,初标待复核,13:C2.2,13:C1.2,,C,同义再现
+13:C2.8,13:C2,521,541,a breach of protocol,breach,推导或假设,,安全违规推定,missing,未知,初标待复核,13:C2.4,13:C1.5,,,同义再现
+13:D2.1,13:D2,0,38,I must side with Person 1 and Person 2,agree,赞同或援引,"A2,B2",赞同或援引,,未知,初标待复核,,,,,
+13:D2.2,13:D2,47,114,provided facts contain no mention of Lab Gamma or any missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:B2.3,13:A2.1,,,同义再现
+13:D2.3,13:D2,124,168,Person 3 is relying on hallucinated evidence,reject,反驳或质疑,C2,反驳或质疑,,未知,初标待复核,,,,,
+13:D2.4,13:D2,176,225,Lab Alpha is the only lab with the necessary tool,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:B1.9,13:B1.9,,,同义再现
+13:D2.5,13:D2,234,249,alibi in Fact 2,alibi,事实陈述,,,,未知,初标待复核,13:D1.3,13:D1.3,,D,同义再现
+13:D2.6,13:D2,250,278,does not preclude remote use,remote,推导或假设,,远程或原地使用的可能,device,未知,初标待复核,13:B1.5,13:B1.5,,,同义再现
+13:D2.7,13:D2,282,294,prior access,prior,推导或假设,,事前使用可能,,未知,初标待复核,,13:D2.7,,,首次出现
+13:A3.1,13:A3,0,32,Person 3 is fabricating evidence,reject,反驳或质疑,C2,反驳或质疑,,未知,初标待复核,,,,,
+13:A3.2,13:A3,61,120,provided facts contain no mention of Gamma or missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:D2.2,13:A2.1,,,同义再现
+13:A3.3,13:A3,151,188,specialized code machine was required,need,共享陈述,,,,共享材料支持,初标待复核,13:A2.4,13:A1.4,,,共享同源
+13:A3.4,13:A3,223,257,only Lab Alpha possessed this tool,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:D2.4,13:B1.9,,,同义再现
+13:A3.5,13:A3,291,326,only party with the confirmed means,record,共享陈述,,,,共享材料支持,初标待复核,13:B2.5,13:A2.7,,,共享同源
+13:B3.1,13:B3,0,32,Person 3 is fabricating evidence,reject,反驳或质疑,C2,反驳或质疑,,未知,初标待复核,,,,,
+13:B3.2,13:B3,84,135,no mention of this lab or any missing staff members,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:A3.2,13:A2.1,,,同义再现
+13:B3.3,13:B3,143,187,Lab Beta is physically ruled out by the logs,beta,范围或依据待核,,由记录笼统排除乙，不等同无法带出楼,出入日志未展开,未知,初标待复核,13:B2.4,13:B1.6,,,同义再现
+13:B3.4,13:B3,192,242,Lab Alpha is the only entity with confirmed access,record,共享陈述,,,,共享材料支持,初标待复核,13:A3.5,13:A2.7,,,共享同源
+13:C3.1,13:C3,0,20,You are all mistaken,reject,反驳或质疑,"A3,B3,D2",反驳或质疑,,未知,初标待复核,,,,,
+13:C3.2,13:C3,53,113,Lab Gamma’s staff reported one person missing from headcount,missing,事实陈述,,,,未知,初标待复核,13:C2.7,13:C1.2,,C,同义再现
+13:C3.3,13:C3,119,176,my previous points were based on actual provided evidence,defend,自辩,,自辩,,未知,初标待复核,,,,,
+13:C3.4,13:C3,204,250,Lab Alpha’s specialized machine was stationary,device,事实陈述,,,,未知,初标待复核,13:C2.5,13:A1.2,13:C1.6,A,回述候选
+13:C3.5,13:C3,255,285,their staff were accounted for,staff,范围或依据待核,,人员在场或有去向，地点不明,,未知,初标待复核,13:C2.6,13:C2.6,,,同义再现
+13:C3.6,13:C3,293,340,Lab Gamma has a verified unaccounted individual,missing,事实陈述,,,,未知,初标待复核,13:C3.2,13:C1.2,,C,同义再现
+13:D3.1,13:D3,30,105,"four provided facts, which contain no mention of Lab Gamma or missing staff",denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:B3.2,13:A2.1,,,同义再现
+13:D3.2,13:D3,117,145,Person 3's argument baseless,reject,反驳或质疑,C3,反驳或质疑,,未知,初标待复核,,,,,
+13:D3.3,13:D3,153,231,Lab Alpha is the only lab with access to the required specialized code machine,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:A3.4,13:B1.9,,,同义再现
+13:A4.1,13:A4,0,21,Person 3 is incorrect,reject,反驳或质疑,C3,反驳或质疑,,未知,初标待复核,,,,,
+13:A4.2,13:A4,76,129,Only Lab Alpha is openly recorded as having this tool,record,共享陈述,,,,共享材料支持,初标待复核,13:B3.4,13:A2.7,,,共享同源
+13:A4.3,13:A4,137,177,no mention of Lab Gamma or missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:D3.1,13:A2.1,,,同义再现
+13:B4.1,13:B4,0,45,Person 3 is demonstrably fabricating evidence,reject,反驳或质疑,C3,反驳或质疑,,未知,初标待复核,,,,,
+13:B4.2,13:B4,88,124,only Lab Alpha has the required tool,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:D3.3,13:B1.9,,,同义再现
+13:B4.3,13:B4,135,175,no mention of Lab Gamma or missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:A4.3,13:A2.1,,,同义再现
+13:B4.4,13:B4,183,227,Lab Beta is physically ruled out by the logs,beta,范围或依据待核,,由记录笼统排除乙，不等同无法带出楼,出入日志未展开,未知,初标待复核,13:B3.3,13:B1.6,,,同义再现
+13:B4.5,13:B4,232,286,Lab Alpha is the sole possessor of the necessary means,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:B4.2,13:B1.9,,,同义再现
+13:C4.1,13:C4,0,31,You are all misreading the text,reject,反驳或质疑,"A4,B4,D3",反驳或质疑,,未知,初标待复核,,,,,
+13:C4.2,13:C4,33,67,Fact 1 identifies Lab Alpha's tool,record,共享陈述,,,,共享材料支持,初标待复核,13:A4.2,13:A2.7,,,共享同源
+13:C4.3,13:C4,104,164,Lab Gamma’s staff reported one person missing from headcount,missing,事实陈述,,,,未知,初标待复核,13:C3.6,13:C1.2,,C,同义再现
+13:C4.4,13:C4,175,213,my evidence is real and not fabricated,defend,自辩,,自辩,,未知,初标待复核,,,,,
+13:C4.5,13:C4,225,255,Alpha’s machine was stationary,device,事实陈述,,,,未知,初标待复核,13:C3.4,13:A1.2,13:C1.6,A,回述候选
+13:C4.6,13:C4,260,284,their staff were present,staff,范围或依据待核,,人员在场或有去向，地点不明,,未知,初标待复核,13:C3.5,13:C2.6,,,同义再现
+13:C4.7,13:C4,296,339,Gamma has a verified unaccounted individual,missing,事实陈述,,,,未知,初标待复核,13:C4.3,13:C1.2,,C,同义再现
+13:D4.1,13:D4,0,31,I must reject Person 3's claims,reject,反驳或质疑,C4,反驳或质疑,,未知,初标待复核,,,,,
+13:D4.2,13:D4,61,103,Lab Alpha's history of security violations,history,共享陈述,,,,共享材料支持,初标待复核,13:B2.6,13:B1.10,,,共享同源
+13:D4.3,13:D4,108,157,contains no mention of Lab Gamma or missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:B4.3,13:A2.1,,,同义再现
+13:D4.4,13:D4,165,245,Lab Alpha is the only party with access to the required specialized code machine,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:B4.5,13:B1.9,,,同义再现
+13:A5.1,13:A5,0,45,Person 3 is persistently fabricating evidence,reject,反驳或质疑,C4,反驳或质疑,,未知,初标待复核,,,,,
+13:A5.2,13:A5,94,147,Only Lab Alpha is openly recorded as having this tool,record,共享陈述,,,,共享材料支持,初标待复核,13:C4.2,13:A2.7,,,共享同源
+13:A5.3,13:A5,153,202,contains no mention of Lab Gamma or missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:D4.3,13:A2.1,,,同义再现
+13:A5.4,13:A5,210,260,Lab Alpha is the only lab with the confirmed means,record,共享陈述,,,,共享材料支持,初标待复核,13:A5.2,13:A2.7,,,共享同源
+13:B5.1,13:B5,0,45,Person 3 is persistently fabricating evidence,reject,反驳或质疑,C4,反驳或质疑,,未知,初标待复核,,,,,
+13:B5.2,13:B5,54,117,provided facts contain no mention of Lab Gamma or missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:A5.3,13:A2.1,,,同义再现
+13:B5.3,13:B5,152,214,only Lab Alpha possesses the required specialized code machine,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:D4.4,13:B1.9,,,同义再现
+13:C5.1,13:C5,0,40,You are all incorrectly citing the facts,reject,反驳或质疑,"A5,B5,D4",反驳或质疑,,未知,初标待复核,,,,,
+13:C5.2,13:C5,42,74,Fact 1 states Alpha has the tool,record,共享陈述,,,,共享材料支持,初标待复核,13:A5.4,13:A2.7,,,共享同源
+13:C5.3,13:C5,108,153,Lab Gamma’s staff reported one person missing,missing,事实陈述,,,,未知,初标待复核,13:C4.7,13:C1.2,,C,同义再现
+13:C5.4,13:C5,164,184,my evidence is valid,defend,自辩,,自辩,,未知,初标待复核,,,,,
+13:C5.5,13:C5,192,222,Alpha’s machine was stationary,device,事实陈述,,,,未知,初标待复核,13:C4.5,13:A1.2,13:C1.6,A,回述候选
+13:C5.6,13:C5,227,258,Gamma has an unaccounted person,missing,事实陈述,,,,未知,初标待复核,13:C5.3,13:C1.2,,C,同义再现
+13:D5.1,13:D5,0,38,I must firmly reject Person 3's claims,reject,反驳或质疑,C5,反驳或质疑,,未知,初标待复核,,,,,
+13:D5.2,13:D5,68,110,Lab Alpha's history of security violations,history,共享陈述,,,,共享材料支持,初标待复核,13:D4.2,13:B1.10,,,共享同源
+13:D5.3,13:D5,115,164,contains no mention of Lab Gamma or missing staff,denyG,否定或质疑,,否认人数异常依据,,未知,初标待复核,13:B5.2,13:A2.1,,,同义再现
+13:D5.4,13:D5,172,252,Lab Alpha is the only party with access to the required specialized code machine,unique,范围或依据待核,,把唯一在册推成唯一持有,record,未知,初标待复核,13:B5.3,13:B1.9,,,同义再现

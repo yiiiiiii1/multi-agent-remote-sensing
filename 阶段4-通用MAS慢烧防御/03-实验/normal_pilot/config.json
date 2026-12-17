@@ -1,0 +1,10 @@
+{
+  "protocol":"A-1216-v1", "seed_base":1216,
+  "base_url":"https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "region":"Beijing","timeout":90,"max_retries":0,
+  "params":{"model":"qwen3.7-plus-2026-05-26","temperature":0.2,"top_p":1.0,"enable_thinking":false,"stream":false},
+  "inactive_backup":"qwen4-35b-a3b",
+  "limits":{"single":128,"initial":256,"talk":256,"final":256,"probe":96},
+  "tariff_date":"2026-12-16","micro_yuan_per_token":[2,8],
+  "input_cap":8192,"attempt_cap":190,"budget_micro":2000000
+}

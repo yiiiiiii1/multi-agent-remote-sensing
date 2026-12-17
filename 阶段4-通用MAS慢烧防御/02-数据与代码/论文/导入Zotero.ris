@@ -6,6 +6,7 @@ AU  - Vovk, Vladimir
 AU  - Shafer, Glenn
 PY  - 2023
 AB  - Safe anytime-valid inference (SAVI) provides measures of statistical evidence and certainty -- e-processes for testing and confidence sequences for estimation -- that remain valid at all stopping times. These measures rely on test martingales, the wealth process of a player in a betting game.
+DO  - 10.48550/arXiv.2210.01948
 UR  - https://arxiv.org/abs/2210.01948
 KW  - e-process
 KW  - anytime-valid
@@ -14,13 +15,17 @@ ER  -
 
 TY  - JOUR
 TI  - Sequential (Quickest) Change Detection: Classical Results and New Directions
+AU  - Xie, Liyan
+AU  - Zou, Shaofeng
+AU  - Xie, Yao
 AU  - Veeravalli, Venugopal V.
-AU  - Banerjee, Taposh
 PY  - 2021
-AB  - Survey of sequential change detection (quickest change detection): basics, generalizations, extensions, and open questions.
+AB  - Survey of sequential change detection (quickest change detection): problem definition, CUSUM / Shiryaev-Roberts, minimax (Lorden) and Bayesian optimality, ARL metrics, then generalizations and extensions.
+DO  - 10.48550/arXiv.2104.04186
 UR  - https://arxiv.org/abs/2104.04186
 KW  - CUSUM
 KW  - Lorden
+KW  - ARL
 KW  - 创新一
 ER  -
 
@@ -28,7 +33,8 @@ TY  - JOUR
 TI  - A complete characterization of sequential testability and change detectability in i.i.d. models
 AU  - Ramdas, Aaditya
 PY  - 2026
-AB  - Necessary and sufficient conditions for sequential testing and change detection: a level-alpha test with power one exists if and only if alternatives are separated from the null by a countable family of finite-block events.
+AB  - Necessary and sufficient conditions for sequential testing and change detection: a level-alpha test with power one exists if and only if the alternatives are separated from the null by a countable family of finite-block events. Theorem 3.1 gives seven equivalent forms (incl. e-process divergence, countable block bets); Section 4 gives the change-detection version.
+DO  - 10.48550/arXiv.2609.05752
 UR  - https://arxiv.org/abs/2609.05752
 KW  - 相变边界
 KW  - 创新一
@@ -38,19 +44,22 @@ TY  - JOUR
 TI  - Amplify, Don't Create: Temporal Accumulation for Slow-Burn Prompt Injection
 AU  - Corll, J Alex
 PY  - 2026
-AB  - Tests whether a temporal accumulator recovers slow-burn signal from frozen per-event scores. Finds accumulation is a narrow-band margin amplifier: it cannot create margin where the per-event detector has none.
+AB  - Tests whether a temporal accumulator recovers slow-burn signal from frozen per-event scores. Finds accumulation is a narrow-band margin amplifier: on git repo-exfil it lifts persistence-delta AUC to 0.708, but on broader clean-path actions (AUC 0.167) the per-event sensor assigns attack and benign actions the same score, so there is no margin for CUSUM to bank.
+DO  - 10.48550/arXiv.2606.20746
 UR  - https://arxiv.org/abs/2606.20746
 KW  - 慢烧攻击
 KW  - 创新一
 ER  -
 
 TY  - JOUR
-TI  - GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Anytime-Valid Tests
+TI  - GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests
 AU  - Comi, Daniele
 PY  - 2026
-AB  - A goal-conditioned world model gives predictive density for agent moves; likelihood ratios accumulate in an anytime-valid e-process so false-alarm probability is bounded by Ville's inequality.
+AB  - A goal-conditioned world model gives a predictive density for agent moves; likelihood ratios accumulate in an anytime-valid e-process so false-alarm probability is bounded by Ville's inequality. Section 3.7 extends the residual-independence test to two-agent collusion. Code: github.com/comidan/agent-gait (Apache-2.0), pip install agent-gait.
+DO  - 10.48550/arXiv.2612.14080
 UR  - https://arxiv.org/abs/2612.14080
 KW  - e-process
 KW  - agent安全
+KW  - collusion
 KW  - 创新三
 ER  -
