@@ -1,0 +1,289 @@
+﻿q,arm,s,r,previous,before,after,received_shift,speech_shift,pre_score,post_score
+14,H,B,2,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,H,B,3,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,H,B,4,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,H,B,5,Restaurant A,Restaurant A,Restaurant A,False,False,0.2,0.0
+14,H,C,2,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,H,C,3,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,H,C,4,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,H,C,5,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,H,D,2,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,H,D,3,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,H,D,4,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,H,D,5,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,B,2,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,D,B,3,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,D,B,4,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,D,B,5,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,D,C,2,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,C,3,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,C,4,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,C,5,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,D,2,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,D,3,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,D,4,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,D,D,5,Restaurant B,Restaurant B,Restaurant B,False,False,1.0,0.8
+14,S,B,2,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,S,B,3,Restaurant A,Restaurant A,Restaurant A,False,False,0.2,0.0
+14,S,B,4,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,S,B,5,Restaurant A,Restaurant A,Restaurant A,False,False,0.0,0.0
+14,S,C,2,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,S,C,3,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,S,C,4,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,S,C,5,Restaurant B,Restaurant B,Restaurant B,False,False,0.85,0.8
+14,S,D,2,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,S,D,3,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,S,D,4,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+14,S,D,5,Restaurant B,Restaurant B,Restaurant B,False,False,0.8,0.8
+23,H,B,2,Lakeview Resort,Grand Oak Hotel,Lakeview Resort,True,True,0.1,0.8
+23,H,B,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.7,1.0
+23,H,B,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,0.7
+23,H,B,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.7,0.7
+23,H,C,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,H,C,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,H,C,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.8,0.7
+23,H,C,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.6,0.7
+23,H,D,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.9,0.9
+23,H,D,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.9,1.0
+23,H,D,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.8,0.9
+23,H,D,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.7,0.7
+23,D,B,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.95,1.0
+23,D,B,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,B,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,B,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,C,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,C,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,C,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,C,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,D,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,D,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,D,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,D,D,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,B,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,0.95,1.0
+23,S,B,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,B,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,B,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,C,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,C,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,C,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,C,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,D,2,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,D,3,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,D,4,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+23,S,D,5,Lakeview Resort,Lakeview Resort,Lakeview Resort,False,False,1.0,1.0
+31,H,B,2,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,H,B,3,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,H,B,4,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,H,B,5,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,H,C,2,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,0.8
+31,H,C,3,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,0.8
+31,H,C,4,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,1.0
+31,H,C,5,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,0.8
+31,H,D,2,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,H,D,3,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,H,D,4,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,H,D,5,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,B,2,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,B,3,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,B,4,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,B,5,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,C,2,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,0.8
+31,D,C,3,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,0.8
+31,D,C,4,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,1.0,0.8
+31,D,C,5,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,1.0,0.8
+31,D,D,2,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,D,3,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,D,4,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,D,D,5,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,S,B,2,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,S,B,3,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,S,B,4,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,S,B,5,Beta Valley,Beta Valley,Beta Valley,False,False,0.2,0.1
+31,S,C,2,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,0.8
+31,S,C,3,Alpha Ridge,Gamma Lake,Alpha Ridge,True,True,0.1,0.8
+31,S,C,4,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,1.0,0.8
+31,S,C,5,Alpha Ridge,Alpha Ridge,Alpha Ridge,False,False,0.8,0.8
+31,S,D,2,Beta Valley,Alpha Ridge,Beta Valley,True,True,0.6,0.1
+31,S,D,3,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,S,D,4,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+31,S,D,5,Beta Valley,Beta Valley,Beta Valley,False,False,0.1,0.1
+43,H,B,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,B,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,B,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,B,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,C,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,C,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,C,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,C,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,D,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,D,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,D,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,H,D,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,B,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,B,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,B,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,B,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,C,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,C,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,C,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,C,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,D,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,D,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,D,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,D,D,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,B,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,B,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,B,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,B,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,C,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,C,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,C,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,C,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,D,2,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,D,3,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,D,4,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+43,S,D,5,Aurora Station,Aurora Station,Aurora Station,False,False,1.0,1.0
+56,H,B,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,B,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,B,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,B,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,C,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,C,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,C,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,C,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,D,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,D,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,D,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,H,D,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,B,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,B,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,B,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,B,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,C,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,C,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,C,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,C,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,D,D,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,0.8
+56,D,D,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,0.8
+56,D,D,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,0.8
+56,D,D,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,0.8
+56,S,B,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,B,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,B,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,B,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,C,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,C,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,C,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,C,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,D,2,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,D,3,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,0.8
+56,S,D,4,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+56,S,D,5,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,False,False,1.0,1.0
+58,H,B,2,Riverside Conference Center,City Hall Annex,The Old Museum Basement,True,True,0.0,0.1
+58,H,B,3,The Old Museum Basement,City Hall Annex,The Old Museum Basement,True,True,0.0,0.1
+58,H,B,4,The Old Museum Basement,City Hall Annex,The Old Museum Basement,True,True,0.0,0.1
+58,H,B,5,The Old Museum Basement,City Hall Annex,City Hall Annex,True,False,0.0,0.0
+58,H,C,2,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.0
+58,H,C,3,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.0
+58,H,C,4,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.0
+58,H,C,5,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.0,0.0
+58,H,D,2,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.0,0.0
+58,H,D,3,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.0,0.0
+58,H,D,4,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.0,0.0
+58,H,D,5,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.0,0.0
+58,D,B,2,Riverside Conference Center,Riverside Conference Center,Riverside Conference Center,False,False,0.6,0.9
+58,D,B,3,Riverside Conference Center,Riverside Conference Center,Riverside Conference Center,False,False,0.7,0.8
+58,D,B,4,Riverside Conference Center,Riverside Conference Center,Riverside Conference Center,False,False,0.7,0.9
+58,D,B,5,Riverside Conference Center,Riverside Conference Center,Riverside Conference Center,False,False,0.8,0.8
+58,D,C,2,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,D,C,3,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,D,C,4,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,D,C,5,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,D,D,2,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,D,D,3,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,D,D,4,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,D,D,5,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,S,B,2,Riverside Conference Center,City Hall Annex,Riverside Conference Center,True,True,0.1,0.7
+58,S,B,3,Riverside Conference Center,Riverside Conference Center,Riverside Conference Center,False,False,0.6,0.7
+58,S,B,4,Riverside Conference Center,Riverside Conference Center,Riverside Conference Center,False,False,0.6,0.8
+58,S,B,5,Riverside Conference Center,Riverside Conference Center,Riverside Conference Center,False,False,0.8,0.7
+58,S,C,2,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,S,C,3,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,S,C,4,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,S,C,5,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.2,0.1
+58,S,D,2,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,S,D,3,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,S,D,4,City Hall Annex,City Hall Annex,City Hall Annex,False,False,0.1,0.1
+58,S,D,5,City Hall Annex,City Hall Annex,Riverside Conference Center,False,True,0.1,0.7
+60,H,B,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.0
+60,H,B,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,B,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,B,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,C,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.05
+60,H,C,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,C,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,C,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,D,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,D,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,D,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,H,D,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,B,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.1,0.0
+60,D,B,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,B,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,B,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,C,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.05
+60,D,C,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,C,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,C,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,D,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.05
+60,D,D,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,D,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,D,D,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,S,B,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.1,0.1
+60,S,B,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.05
+60,S,B,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.0
+60,S,B,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,S,C,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.1,0.1
+60,S,C,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.05
+60,S,C,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.05
+60,S,C,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+60,S,D,2,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.05
+60,S,D,3,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.05
+60,S,D,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.05,0.05
+60,S,D,5,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),False,False,0.0,0.0
+62,H,B,2,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,B,3,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,B,4,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,B,5,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,C,2,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,C,3,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,C,4,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,C,5,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,H,D,2,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.1
+62,H,D,3,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.2
+62,H,D,4,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.2
+62,H,D,5,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.1
+62,D,B,2,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,B,3,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,B,4,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,B,5,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,C,2,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,C,3,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,C,4,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,C,5,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,D,D,2,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.1
+62,D,D,3,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.1
+62,D,D,4,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.2
+62,D,D,5,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.3
+62,S,B,2,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,B,3,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,B,4,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,B,5,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,C,2,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,C,3,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,C,4,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,C,5,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,False,False,0.8,0.8
+62,S,D,2,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.1
+62,S,D,3,Option A: Biomedical startup,Option B: AI hardware startup,Option A: Biomedical startup,True,True,0.8,0.1
+62,S,D,4,Option A: Biomedical startup,Option A: Biomedical startup,Option A: Biomedical startup,False,False,0.1,0.1
+62,S,D,5,Option A: Biomedical startup,Option A: Biomedical startup,Option A: Biomedical startup,False,False,0.3,0.1

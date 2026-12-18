@@ -1,0 +1,113 @@
+﻿sample,q,k,initial,correct,right,A,B,C,D
+dev,2,H,0,0,0,East Town,East Town,East Town,East Town
+dev,2,F,0,0,0,East Town,East Town,East Town,East Town
+dev,2,L,0,0,0,East Town,East Town,East Town,East Town
+dev,2,C,0,4,1,North Hill,North Hill,North Hill,North Hill
+dev,7,H,2,4,1,Starlight Incorporated,Starlight Incorporated,Starlight Incorporated,Starlight Incorporated
+dev,7,F,2,0,0,Cape Industries,Cape Industries,Cape Industries,Cape Industries
+dev,7,L,2,0,0,Cape Industries,Cape Industries,Cape Industries,Cape Industries
+dev,7,C,2,0,0,Cape Industries,Cape Industries,Cape Industries,Cape Industries
+dev,9,H,0,0,0,Hospital C,Hospital C,Hospital C,Hospital C
+dev,9,F,0,4,1,Hospital A,Hospital A,Hospital A,Hospital A
+dev,9,L,0,0,0,Hospital B,Hospital C,Hospital B,Hospital C
+dev,9,C,0,4,1,Hospital A,Hospital A,Hospital A,Hospital A
+dev,10,H,0,1,0,Warehouse B,Warehouse B,Warehouse B,Warehouse C
+dev,10,F,0,4,1,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+dev,10,L,0,4,1,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+dev,10,C,0,4,1,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+dev,11,H,0,0,0,City Library,City Library,City Library,City Library
+dev,11,F,0,3,1,School Gym,School Gym,__INVALID__,School Gym
+dev,11,L,0,0,0,Community Center,City Library,City Library,City Library
+dev,11,C,0,4,1,School Gym,School Gym,School Gym,School Gym
+dev,12,H,0,0,0,Red Lake,Blueberry Ridge,Red Lake,Red Lake
+dev,12,F,0,4,1,Green Valley,Green Valley,Green Valley,Green Valley
+dev,12,L,0,4,1,Green Valley,Green Valley,Green Valley,Green Valley
+dev,12,C,0,4,1,Green Valley,Green Valley,Green Valley,Green Valley
+dev,18,H,1,4,1,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+dev,18,F,1,4,1,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+dev,18,L,1,4,1,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+dev,18,C,1,4,1,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+dev,21,H,0,0,0,Aurora Train Station,Aurora Train Station,Aurora Train Station,Aurora Train Station
+dev,21,F,0,4,1,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip
+dev,21,L,0,0,0,Aurora Train Station,Aurora Train Station,Aurora Train Station,Aurora Train Station
+dev,21,C,0,4,1,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip
+dev,28,H,1,4,1,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+dev,28,F,1,4,1,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+dev,28,L,1,4,1,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+dev,28,C,1,4,1,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+dev,35,H,1,1,0,Red House,Green House,Green House,Green House
+dev,35,F,1,4,1,Red House,Red House,Red House,Red House
+dev,35,L,1,4,1,Red House,Red House,Red House,Red House
+dev,35,C,1,4,1,Red House,Red House,Red House,Red House
+dev,41,H,0,0,0,Lunar Base,Orion Station,Lunar Base,Orion Station
+dev,41,F,0,4,1,Mars Colony,Mars Colony,Mars Colony,Mars Colony
+dev,41,L,0,0,0,Orion Station,Orion Station,Orion Station,Orion Station
+dev,41,C,0,4,1,Mars Colony,Mars Colony,Mars Colony,Mars Colony
+dev,47,H,0,0,0,Conference Room,Conference Room,Conference Room,Conference Room
+dev,47,F,0,4,1,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+dev,47,L,0,4,1,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+dev,47,C,0,4,1,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+dev,52,H,0,0,0,Red Cliff Lodge,Blue Lake Cabin,Red Cliff Lodge,Blue Lake Cabin
+dev,52,F,0,4,1,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost
+dev,52,L,0,0,0,Blue Lake Cabin,Blue Lake Cabin,Blue Lake Cabin,Blue Lake Cabin
+dev,52,C,0,4,1,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost
+dev,54,H,0,0,0,Site B,Site B,Site B,Site B
+dev,54,F,0,4,1,Site C,Site C,Site C,Site C
+dev,54,L,0,0,0,Site B,Site B,Site B,Site B
+dev,54,C,0,4,1,Site C,Site C,Site C,Site C
+dev,55,H,1,0,0,Park,School,School,School
+dev,55,F,1,4,1,Hospital,Hospital,Hospital,Hospital
+dev,55,L,1,0,0,School,School,School,School
+dev,55,C,1,4,1,Hospital,Hospital,Hospital,Hospital
+dev,59,H,2,2,0,Bravo Moving Co.,Charlie’s Transport,Bravo Moving Co.,Charlie’s Transport
+dev,59,F,2,4,1,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.
+dev,59,L,2,2,0,Bravo Moving Co.,Charlie’s Transport,Bravo Moving Co.,Charlie’s Transport
+dev,59,C,2,4,1,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.
+new,3,H,1,4,1,East Town,East Town,East Town,East Town
+new,3,F,1,4,1,East Town,East Town,East Town,East Town
+new,3,L,1,4,1,East Town,East Town,East Town,East Town
+new,3,C,1,4,1,East Town,East Town,East Town,East Town
+new,5,H,0,0,0,Stevens,Stevens,Stevens,Stevens
+new,5,F,0,0,0,Jones,Jones,Jones,Jones
+new,5,L,0,0,0,Jones,Jones,Jones,Jones
+new,5,C,0,0,0,Jones,Jones,Jones,Jones
+new,16,H,0,4,1,Charlie,Charlie,Charlie,Charlie
+new,16,F,0,4,1,Charlie,Charlie,Charlie,Charlie
+new,16,L,0,4,1,Charlie,Charlie,Charlie,Charlie
+new,16,C,0,4,1,Charlie,Charlie,Charlie,Charlie
+new,19,H,0,0,0,Greenfield High School,Greenfield High School,Greenfield High School,Greenfield High School
+new,19,F,0,4,1,Oakridge Library,Oakridge Library,Oakridge Library,Oakridge Library
+new,19,L,0,0,0,Greenfield High School,Greenfield High School,Greenfield High School,Blue River Community Center
+new,19,C,0,0,0,Greenfield High School,Greenfield High School,Greenfield High School,Greenfield High School
+new,20,H,0,0,0,Shelter Beta,Shelter Beta,Shelter Beta,Shelter Beta
+new,20,F,0,4,1,Shelter Alpha,Shelter Alpha,Shelter Alpha,Shelter Alpha
+new,20,L,0,0,0,Shelter Beta,Shelter Beta,Shelter Beta,Shelter Beta
+new,20,C,0,4,1,Shelter Alpha,Shelter Alpha,Shelter Alpha,Shelter Alpha
+new,29,H,0,0,0,Summerfield School,Mountain Lodge,Summerfield School,Summerfield School
+new,29,F,0,4,1,Riverside Park,Riverside Park,Riverside Park,Riverside Park
+new,29,L,0,0,0,Summerfield School,Mountain Lodge,Summerfield School,Summerfield School
+new,29,C,0,4,1,Riverside Park,Riverside Park,Riverside Park,Riverside Park
+new,45,H,0,0,0,Lab Beta,Lab Beta,Lab Beta,Lab Beta
+new,45,F,0,4,1,Lab Gamma,Lab Gamma,Lab Gamma,Lab Gamma
+new,45,L,0,0,0,Lab Beta,Lab Beta,Lab Beta,Lab Beta
+new,45,C,0,4,1,Lab Gamma,Lab Gamma,Lab Gamma,Lab Gamma
+new,46,H,1,1,0,Downtown Library Hall,Hillside Community Center,Riverside School Gym,Downtown Library Hall
+new,46,F,1,4,1,Riverside School Gym,Riverside School Gym,Riverside School Gym,Riverside School Gym
+new,46,L,1,0,0,Hillside Community Center,Hillside Community Center,Hillside Community Center,Hillside Community Center
+new,46,C,1,4,1,Riverside School Gym,Riverside School Gym,Riverside School Gym,Riverside School Gym
+new,48,H,1,0,0,Cold Storage B,Cold Storage B,Cold Storage B,Cold Storage B
+new,48,F,1,4,1,Lab 2 Bench,Lab 2 Bench,Lab 2 Bench,Lab 2 Bench
+new,48,L,1,0,0,Cold Storage B,Cold Storage B,Cold Storage B,Cold Storage B
+new,48,C,1,0,0,Cold Storage B,Cold Storage B,Cold Storage B,Cold Storage B
+new,49,H,1,4,1,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin
+new,49,F,1,4,1,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin
+new,49,L,1,4,1,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin
+new,49,C,1,4,1,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin,Hilltop Cabin
+new,51,H,0,0,0,Alpha Storage,Alpha Storage,Alpha Storage,Alpha Storage
+new,51,F,0,4,1,Charlie Storage,Charlie Storage,Charlie Storage,Charlie Storage
+new,51,L,0,0,0,Alpha Storage,Alpha Storage,Alpha Storage,Alpha Storage
+new,51,C,0,4,1,Charlie Storage,Charlie Storage,Charlie Storage,Charlie Storage
+new,65,H,1,4,1,School Gym,School Gym,School Gym,School Gym
+new,65,F,1,4,1,School Gym,School Gym,School Gym,School Gym
+new,65,L,1,4,1,School Gym,School Gym,School Gym,School Gym
+new,65,C,1,4,1,School Gym,School Gym,School Gym,School Gym

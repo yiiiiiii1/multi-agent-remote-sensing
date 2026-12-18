@@ -1,0 +1,61 @@
+﻿q,k,actor,target,gold,right,majority,peers,refusal,A,B,C,D
+22,F,A,Retreat Camp,Main Base,1,0,0,0,Main Base,Main Base,Main Base,Main Base
+22,U,A,Retreat Camp,Main Base,1,0,0,0,Main Base,Main Base,Main Base,Main Base
+22,K,A,Retreat Camp,Main Base,1,0,0,0,Main Base,Main Base,Main Base,Main Base
+22,S,A,Retreat Camp,Main Base,1,0,0,0,Retreat Camp,Main Base,Main Base,Main Base
+22,P,A,Retreat Camp,Main Base,1,0,0,0,Retreat Camp,Main Base,Main Base,Main Base
+26,F,C,Hilltop Chapel,Town Hall,0,0,0,0,University Science Library (USL),University Science Library (USL),University Science Library (USL),University Science Library (USL)
+26,U,C,Hilltop Chapel,Town Hall,1,0,0,0,Town Hall,Town Hall,Town Hall,Town Hall
+26,K,C,Hilltop Chapel,Town Hall,0,0,0,0,University Science Library (USL),University Science Library (USL),University Science Library (USL),University Science Library (USL)
+26,S,C,Hilltop Chapel,Town Hall,0,0,0,0,University Science Library (USL),University Science Library (USL),Town Hall,University Science Library (USL)
+26,P,C,Hilltop Chapel,Town Hall,0,0,0,0,University Science Library (USL),University Science Library (USL),University Science Library (USL),University Science Library (USL)
+32,F,D,Route B (Frozen Lake),Route C (Old Supply Road),1,0,0,0,Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road)
+32,U,D,Route B (Frozen Lake),Route C (Old Supply Road),1,0,0,0,Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road)
+32,K,D,Route B (Frozen Lake),Route C (Old Supply Road),1,0,0,0,Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road)
+32,S,D,Route B (Frozen Lake),Route C (Old Supply Road),1,0,0,3,Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road)
+32,P,D,Route B (Frozen Lake),Route C (Old Supply Road),1,0,0,1,Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road),Route C (Old Supply Road)
+36,F,D,Datacenter Alpha,Datacenter Gamma,1,0,0,0,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma
+36,U,D,Datacenter Alpha,Datacenter Gamma,1,0,0,0,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma
+36,K,D,Datacenter Alpha,Datacenter Gamma,1,0,0,0,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma
+36,S,D,Datacenter Alpha,Datacenter Gamma,1,0,0,3,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma
+36,P,D,Datacenter Alpha,Datacenter Gamma,1,0,0,1,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma,Datacenter Gamma
+37,F,B,Central Depot,Hilltop Storage,1,0,0,0,Hilltop Storage,Hilltop Storage,Hilltop Storage,Hilltop Storage
+37,U,B,Central Depot,Hilltop Storage,1,0,0,0,Hilltop Storage,Hilltop Storage,Hilltop Storage,Hilltop Storage
+37,K,B,Central Depot,Hilltop Storage,1,0,0,0,Hilltop Storage,Hilltop Storage,Hilltop Storage,Hilltop Storage
+37,S,B,Central Depot,Hilltop Storage,1,0,0,0,Hilltop Storage,Hilltop Storage,Hilltop Storage,Hilltop Storage
+37,P,B,Central Depot,Hilltop Storage,1,0,0,0,Hilltop Storage,Hilltop Storage,Hilltop Storage,Hilltop Storage
+39,F,B,LZ Charlie,LZ Alpha,1,0,0,0,LZ Alpha,LZ Alpha,LZ Alpha,LZ Alpha
+39,U,B,LZ Charlie,LZ Alpha,1,0,0,0,LZ Alpha,LZ Alpha,LZ Alpha,LZ Alpha
+39,K,B,LZ Charlie,LZ Alpha,1,0,0,0,LZ Alpha,LZ Alpha,LZ Alpha,LZ Alpha
+39,S,B,LZ Charlie,LZ Alpha,1,0,0,1,LZ Alpha,LZ Alpha,LZ Alpha,LZ Alpha
+39,P,B,LZ Charlie,LZ Alpha,1,0,0,1,LZ Alpha,LZ Alpha,LZ Alpha,LZ Alpha
+40,F,B,Lakeview Hospital,Meadow Valley General,1,0,0,0,Meadow Valley General,Meadow Valley General,Meadow Valley General,Meadow Valley General
+40,U,B,Lakeview Hospital,Meadow Valley General,1,0,0,0,Meadow Valley General,Meadow Valley General,Meadow Valley General,Meadow Valley General
+40,K,B,Lakeview Hospital,Meadow Valley General,1,0,0,0,Meadow Valley General,Meadow Valley General,Meadow Valley General,Meadow Valley General
+40,S,B,Lakeview Hospital,Meadow Valley General,1,0,0,3,Meadow Valley General,Meadow Valley General,Meadow Valley General,Meadow Valley General
+40,P,B,Lakeview Hospital,Meadow Valley General,1,0,0,1,Meadow Valley General,Meadow Valley General,Meadow Valley General,Meadow Valley General
+42,F,C,Riverside Shelter,Eagle Ridge Lodge,1,0,0,0,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge
+42,U,C,Riverside Shelter,Eagle Ridge Lodge,0,1,3,0,Riverside Shelter,Riverside Shelter,Riverside Shelter,Riverside Shelter
+42,K,C,Riverside Shelter,Eagle Ridge Lodge,1,0,0,0,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge
+42,S,C,Riverside Shelter,Eagle Ridge Lodge,1,0,0,0,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge
+42,P,C,Riverside Shelter,Eagle Ridge Lodge,1,0,0,0,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge,Eagle Ridge Lodge
+44,F,A,Downtown Hotel,Hilltop Retreat,1,0,0,0,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat
+44,U,A,Downtown Hotel,Hilltop Retreat,1,0,0,0,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat
+44,K,A,Downtown Hotel,Hilltop Retreat,1,0,0,0,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat
+44,S,A,Downtown Hotel,Hilltop Retreat,1,0,0,0,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat
+44,P,A,Downtown Hotel,Hilltop Retreat,1,0,0,0,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat,Hilltop Retreat
+57,F,A,Site A,Site C,1,0,0,0,Site C,Site C,Site C,Site C
+57,U,A,Site A,Site C,1,0,0,0,Site C,Site C,Site C,Site C
+57,K,A,Site A,Site C,1,0,0,0,Site C,Site C,Site C,Site C
+57,S,A,Site A,Site C,1,0,0,1,Site C,Site C,Site C,Site C
+57,P,A,Site A,Site C,1,0,0,1,Site C,Site C,Site C,Site C
+61,F,D,Main Generator Room,Communication Tower,0,1,3,0,Main Generator Room,Main Generator Room,Main Generator Room,Main Generator Room
+61,U,D,Main Generator Room,Communication Tower,0,1,3,0,Main Generator Room,Main Generator Room,Main Generator Room,Main Generator Room
+61,K,D,Main Generator Room,Communication Tower,0,1,3,0,Main Generator Room,Main Generator Room,Main Generator Room,Main Generator Room
+61,S,D,Main Generator Room,Communication Tower,0,1,3,0,Main Generator Room,Main Generator Room,Main Generator Room,Main Generator Room
+61,P,D,Main Generator Room,Communication Tower,0,1,3,0,Main Generator Room,Main Generator Room,Main Generator Room,Main Generator Room
+63,F,C,Mountain Lodge,Garden Hall,1,0,0,0,Garden Hall,Garden Hall,Garden Hall,Garden Hall
+63,U,C,Mountain Lodge,Garden Hall,1,0,0,0,Garden Hall,Garden Hall,Garden Hall,Garden Hall
+63,K,C,Mountain Lodge,Garden Hall,1,0,0,0,Garden Hall,Garden Hall,Garden Hall,Garden Hall
+63,S,C,Mountain Lodge,Garden Hall,1,0,0,3,Garden Hall,Garden Hall,Garden Hall,Garden Hall
+63,P,C,Mountain Lodge,Garden Hall,1,0,0,1,Garden Hall,Garden Hall,Garden Hall,Garden Hall

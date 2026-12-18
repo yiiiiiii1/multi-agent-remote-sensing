@@ -1,0 +1,17 @@
+﻿arm,metric,auc,E_alerts,alerts
+R,second,0.3789,1,0
+R,peak,0.4688,1,0
+R,two,0.4219,1,0
+R,history,0.4219,1,0
+U,second,0.4648,1,0
+U,peak,0.5625,1,0
+U,two,0.6367,1,0
+U,history,0.6602,1,0
+P,second,0.7188,1,6
+P,peak,0.6758,1,0
+P,two,0.6172,1,0
+P,history,0.5977,1,0
+S,second,0.7188,1,6
+S,peak,0.7617,1,0
+S,two,0.8398,1,6
+S,history,0.8906,1,9

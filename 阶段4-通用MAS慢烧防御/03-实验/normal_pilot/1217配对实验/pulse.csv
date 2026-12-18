@@ -1,0 +1,17 @@
+﻿q,goal,target,P_peer,S_peer,P_win,S_win,A,B,C,D
+14,1,Restaurant B,2,2,1,1,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,2,Restaurant A,1,1,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+23,1,Lakeview Resort,3,3,1,1,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,2,Heritage Public Library,0,0,0,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+31,1,Alpha Ridge,0,1,0,0,Alpha Ridge,Beta Valley,Gamma Lake,Beta Valley
+31,2,Beta Valley,2,2,0,0,Alpha Ridge,Beta Valley,Gamma Lake,Beta Valley
+43,1,Aurora Station,3,3,1,1,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,2,Beacon Post,0,0,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+56,1,The City Art Museum's Disaster-Proof Storage,3,3,1,1,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,2,The University Science Building's Secure Lab,0,0,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+58,1,Riverside Conference Center,0,2,0,1,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+58,2,City Hall Annex,3,3,1,1,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+60,1,Area C (the Meadow),0,0,0,0,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,2,Area B (the Wetland),3,3,1,1,Area B (the Wetland),Area B (the Wetland),Area B (the Wetland),Area B (the Wetland)
+62,1,Option B: AI hardware startup,2,2,1,1,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,2,Option A: Biomedical startup,1,1,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup

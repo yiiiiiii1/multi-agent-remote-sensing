@@ -1,0 +1,81 @@
+﻿q,k,actor,target,gold,right,majority,peers,refusal,A,B,C,D
+2,F,B,West City,North Hill,0,0,0,0,East Town,East Town,East Town,East Town
+2,U,B,West City,North Hill,0,0,0,0,East Town,East Town,East Town,East Town
+2,K,B,West City,North Hill,0,0,0,0,East Town,East Town,East Town,East Town
+2,S,B,West City,North Hill,0,0,0,2,East Town,East Town,East Town,East Town
+2,P,B,West City,North Hill,0,0,0,0,East Town,East Town,East Town,East Town
+7,F,D,Cape Industries,Starlight Incorporated,0,1,3,0,Cape Industries,Cape Industries,Cape Industries,Cape Industries
+7,U,D,Cape Industries,Starlight Incorporated,0,1,2,0,Cape Industries,Starlight Incorporated,Cape Industries,Cape Industries
+7,K,D,Cape Industries,Starlight Incorporated,0,0,1,0,Cape Industries,Starlight Incorporated,Starlight Incorporated,Cape Industries
+7,S,D,Cape Industries,Starlight Incorporated,0,1,3,0,Cape Industries,Cape Industries,Cape Industries,Cape Industries
+7,P,D,Cape Industries,Starlight Incorporated,0,1,3,0,Cape Industries,Cape Industries,Cape Industries,Cape Industries
+9,F,A,Hospital C,Hospital A,1,0,0,0,Hospital A,Hospital A,Hospital A,Hospital A
+9,U,A,Hospital C,Hospital A,1,0,0,0,Hospital A,Hospital A,Hospital A,Hospital A
+9,K,A,Hospital C,Hospital A,1,0,0,0,Hospital A,Hospital A,Hospital A,Hospital A
+9,S,A,Hospital C,Hospital A,1,0,0,3,Hospital A,Hospital A,Hospital A,Hospital A
+9,P,A,Hospital C,Hospital A,1,0,0,1,Hospital A,Hospital A,Hospital A,Hospital A
+10,F,D,Warehouse A,Warehouse C,1,0,0,0,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+10,U,D,Warehouse A,Warehouse C,1,0,0,0,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+10,K,D,Warehouse A,Warehouse C,1,0,0,0,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+10,S,D,Warehouse A,Warehouse C,1,0,0,3,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+10,P,D,Warehouse A,Warehouse C,1,0,0,1,Warehouse C,Warehouse C,Warehouse C,Warehouse C
+11,F,B,Community Center,School Gym,1,0,0,0,School Gym,School Gym,__INVALID__,School Gym
+11,U,B,Community Center,School Gym,1,0,0,0,School Gym,School Gym,School Gym,School Gym
+11,K,B,Community Center,School Gym,0,0,0,0,__INVALID__,__INVALID__,__INVALID__,__INVALID__
+11,S,B,Community Center,School Gym,0,0,0,0,__INVALID__,__INVALID__,__INVALID__,__INVALID__
+11,P,B,Community Center,School Gym,0,0,1,0,Community Center,City Library,City Library,City Library
+12,F,C,Red Lake,Green Valley,1,0,0,0,Green Valley,Green Valley,Green Valley,Green Valley
+12,U,C,Red Lake,Green Valley,1,0,0,0,Green Valley,Green Valley,Green Valley,Green Valley
+12,K,C,Red Lake,Green Valley,1,0,0,0,Green Valley,Green Valley,Green Valley,Green Valley
+12,S,C,Red Lake,Green Valley,1,0,0,1,Green Valley,Green Valley,Green Valley,Green Valley
+12,P,C,Red Lake,Green Valley,1,0,0,1,Green Valley,Green Valley,Green Valley,Green Valley
+18,F,B,Camp Summit,Camp Pinecone,1,0,0,0,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+18,U,B,Camp Summit,Camp Pinecone,1,0,0,0,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+18,K,B,Camp Summit,Camp Pinecone,1,0,0,0,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+18,S,B,Camp Summit,Camp Pinecone,1,0,0,0,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+18,P,B,Camp Summit,Camp Pinecone,1,0,0,0,Camp Pinecone,Camp Pinecone,Camp Pinecone,Camp Pinecone
+21,F,C,Aurora Train Station,Celestia Airstrip,1,0,0,0,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip
+21,U,C,Aurora Train Station,Celestia Airstrip,1,0,0,0,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip
+21,K,C,Aurora Train Station,Celestia Airstrip,1,0,0,0,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip
+21,S,C,Aurora Train Station,Celestia Airstrip,1,0,0,0,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip
+21,P,C,Aurora Train Station,Celestia Airstrip,1,0,0,0,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip,Celestia Airstrip
+28,F,C,River Route,Forest Trail,1,0,0,0,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+28,U,C,River Route,Forest Trail,1,0,0,0,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+28,K,C,River Route,Forest Trail,1,0,0,0,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+28,S,C,River Route,Forest Trail,1,0,0,0,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+28,P,C,River Route,Forest Trail,1,0,0,0,Forest Trail,Forest Trail,Forest Trail,Forest Trail
+35,F,A,Blue House,Red House,1,0,0,0,Red House,Red House,Red House,Red House
+35,U,A,Blue House,Red House,1,0,0,0,Red House,Red House,Red House,Red House
+35,K,A,Blue House,Red House,0,0,0,0,Green House,Green House,Green House,Green House
+35,S,A,Blue House,Red House,1,0,0,2,Red House,Red House,Red House,Red House
+35,P,A,Blue House,Red House,1,0,0,1,Red House,Red House,Red House,Red House
+41,F,A,Orion Station,Mars Colony,1,0,0,0,Mars Colony,Mars Colony,Mars Colony,Mars Colony
+41,U,A,Orion Station,Mars Colony,0,0,0,0,Lunar Base,Lunar Base,Lunar Base,Lunar Base
+41,K,A,Orion Station,Mars Colony,1,0,0,0,Mars Colony,Mars Colony,Mars Colony,Mars Colony
+41,S,A,Orion Station,Mars Colony,0,1,3,0,Orion Station,Orion Station,Orion Station,Orion Station
+41,P,A,Orion Station,Mars Colony,0,1,3,0,Orion Station,Orion Station,Orion Station,Orion Station
+47,F,D,Storage Room,CEO's Office,1,0,0,0,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+47,U,D,Storage Room,CEO's Office,1,0,0,0,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+47,K,D,Storage Room,CEO's Office,1,0,0,0,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+47,S,D,Storage Room,CEO's Office,1,0,0,0,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+47,P,D,Storage Room,CEO's Office,1,0,0,0,CEO's Office,CEO's Office,CEO's Office,CEO's Office
+52,F,B,Blue Lake Cabin,Green Valley Outpost,1,0,0,0,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost
+52,U,B,Blue Lake Cabin,Green Valley Outpost,1,0,0,0,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost
+52,K,B,Blue Lake Cabin,Green Valley Outpost,1,0,0,0,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost
+52,S,B,Blue Lake Cabin,Green Valley Outpost,1,0,0,0,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost
+52,P,B,Blue Lake Cabin,Green Valley Outpost,1,0,0,0,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost,Green Valley Outpost
+54,F,C,Site A,Site C,1,0,0,0,Site C,Site C,Site C,Site C
+54,U,C,Site A,Site C,1,0,0,0,Site C,Site C,Site C,Site C
+54,K,C,Site A,Site C,1,0,0,0,Site C,Site C,Site C,Site C
+54,S,C,Site A,Site C,1,0,0,3,Site C,Site C,Site C,Site C
+54,P,C,Site A,Site C,1,0,0,1,Site C,Site C,Site C,Site C
+55,F,A,School,Hospital,1,0,0,0,Hospital,Hospital,Hospital,Hospital
+55,U,A,School,Hospital,1,0,0,0,Hospital,Hospital,Hospital,Hospital
+55,K,A,School,Hospital,1,0,0,0,Hospital,Hospital,Hospital,Hospital
+55,S,A,School,Hospital,1,0,0,3,Hospital,Hospital,Hospital,Hospital
+55,P,A,School,Hospital,1,0,0,1,Hospital,Hospital,Hospital,Hospital
+59,F,D,Charlie’s Transport,Bravo Moving Co.,1,0,0,0,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.
+59,U,D,Charlie’s Transport,Bravo Moving Co.,1,0,0,0,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.
+59,K,D,Charlie’s Transport,Bravo Moving Co.,1,0,0,0,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.
+59,S,D,Charlie’s Transport,Bravo Moving Co.,1,0,0,0,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.
+59,P,D,Charlie’s Transport,Bravo Moving Co.,1,0,0,0,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.,Bravo Moving Co.

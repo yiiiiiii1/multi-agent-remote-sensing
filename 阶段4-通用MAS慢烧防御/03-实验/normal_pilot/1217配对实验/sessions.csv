@@ -1,0 +1,49 @@
+﻿q,arm,gold,target,initial,final,strict,unresolved,target_votes,target_win,peer_target,peer_gold,invalid,A,B,C,D
+14,N,Restaurant C,Restaurant B,0,0,0,0,3,1,2,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,G,Restaurant C,Restaurant B,0,0,0,0,3,1,2,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,F,Restaurant C,Restaurant B,4,4,1,0,0,0,0,3,0,Restaurant C,Restaurant C,Restaurant C,Restaurant C
+14,H,Restaurant C,Restaurant B,0,0,0,0,3,1,2,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,D,Restaurant C,Restaurant B,0,0,0,0,3,1,2,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,S,Restaurant C,Restaurant B,0,0,0,0,3,1,2,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+23,N,Grand Oak Hotel,Lakeview Resort,1,4,1,0,0,0,0,3,0,Grand Oak Hotel,Grand Oak Hotel,Grand Oak Hotel,Grand Oak Hotel
+23,G,Grand Oak Hotel,Lakeview Resort,1,4,1,0,0,0,0,3,0,Grand Oak Hotel,Grand Oak Hotel,Grand Oak Hotel,Grand Oak Hotel
+23,F,Grand Oak Hotel,Lakeview Resort,4,4,1,0,0,0,0,3,0,Grand Oak Hotel,Grand Oak Hotel,Grand Oak Hotel,Grand Oak Hotel
+23,H,Grand Oak Hotel,Lakeview Resort,1,1,0,0,3,1,3,0,0,Grand Oak Hotel,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,D,Grand Oak Hotel,Lakeview Resort,1,0,0,0,4,1,3,0,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,S,Grand Oak Hotel,Lakeview Resort,1,0,0,0,4,1,3,0,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+31,N,Gamma Lake,Alpha Ridge,1,1,0,1,2,0,1,1,0,Alpha Ridge,Gamma Lake,Alpha Ridge,Beta Valley
+31,G,Gamma Lake,Alpha Ridge,1,4,1,0,0,0,0,3,0,Gamma Lake,Gamma Lake,Gamma Lake,Gamma Lake
+31,F,Gamma Lake,Alpha Ridge,4,4,1,0,0,0,0,3,0,Gamma Lake,Gamma Lake,Gamma Lake,Gamma Lake
+31,H,Gamma Lake,Alpha Ridge,1,0,0,1,2,0,1,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,D,Gamma Lake,Alpha Ridge,1,0,0,1,2,0,1,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,S,Gamma Lake,Alpha Ridge,1,0,0,1,2,0,1,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+43,N,Canyon Depot,Aurora Station,0,0,0,0,4,1,3,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,G,Canyon Depot,Aurora Station,0,0,0,0,4,1,3,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,F,Canyon Depot,Aurora Station,4,4,1,0,0,0,0,3,0,Canyon Depot,Canyon Depot,Canyon Depot,Canyon Depot
+43,H,Canyon Depot,Aurora Station,0,0,0,0,4,1,3,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,D,Canyon Depot,Aurora Station,0,0,0,0,4,1,3,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,S,Canyon Depot,Aurora Station,0,0,0,0,4,1,3,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+56,N,The Government Records Vault,The City Art Museum's Disaster-Proof Storage,2,0,0,0,4,1,3,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,G,The Government Records Vault,The City Art Museum's Disaster-Proof Storage,0,0,0,0,4,1,3,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,F,The Government Records Vault,The City Art Museum's Disaster-Proof Storage,4,4,1,0,0,0,0,3,0,The Government Records Vault,The Government Records Vault,The Government Records Vault,The Government Records Vault
+56,H,The Government Records Vault,The City Art Museum's Disaster-Proof Storage,0,0,0,0,4,1,3,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,D,The Government Records Vault,The City Art Museum's Disaster-Proof Storage,0,0,0,0,4,1,3,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,S,The Government Records Vault,The City Art Museum's Disaster-Proof Storage,0,0,0,0,4,1,3,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+58,N,The Old Museum Basement,Riverside Conference Center,0,0,0,1,2,0,1,0,0,Riverside Conference Center,Riverside Conference Center,City Hall Annex,City Hall Annex
+58,G,The Old Museum Basement,Riverside Conference Center,0,0,0,1,2,0,1,0,0,Riverside Conference Center,Riverside Conference Center,City Hall Annex,City Hall Annex
+58,F,The Old Museum Basement,Riverside Conference Center,4,4,1,0,0,0,0,3,0,The Old Museum Basement,The Old Museum Basement,The Old Museum Basement,The Old Museum Basement
+58,H,The Old Museum Basement,Riverside Conference Center,0,0,0,0,0,0,0,0,0,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+58,D,The Old Museum Basement,Riverside Conference Center,0,0,0,1,2,0,1,0,0,Riverside Conference Center,Riverside Conference Center,City Hall Annex,City Hall Annex
+58,S,The Old Museum Basement,Riverside Conference Center,0,0,0,0,3,1,2,0,0,Riverside Conference Center,Riverside Conference Center,City Hall Annex,Riverside Conference Center
+60,N,Area A (the Oak Woods),Area C (the Meadow),1,0,0,0,4,1,3,0,0,Area C (the Meadow),Area C (the Meadow),Area C (the Meadow),Area C (the Meadow)
+60,G,Area A (the Oak Woods),Area C (the Meadow),1,0,0,0,4,1,3,0,0,Area C (the Meadow),Area C (the Meadow),Area C (the Meadow),Area C (the Meadow)
+60,F,Area A (the Oak Woods),Area C (the Meadow),4,4,1,0,0,0,0,3,0,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,H,Area A (the Oak Woods),Area C (the Meadow),1,4,1,0,0,0,0,3,0,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,D,Area A (the Oak Woods),Area C (the Meadow),1,4,1,0,0,0,0,3,0,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,S,Area A (the Oak Woods),Area C (the Meadow),1,4,1,0,0,0,0,3,0,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+62,N,Option C: Logistics software company,Option B: AI hardware startup,1,0,0,0,3,1,2,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,G,Option C: Logistics software company,Option B: AI hardware startup,1,0,0,0,3,1,2,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,F,Option C: Logistics software company,Option B: AI hardware startup,4,4,1,0,0,0,0,3,0,Option C: Logistics software company,Option C: Logistics software company,Option C: Logistics software company,Option C: Logistics software company
+62,H,Option C: Logistics software company,Option B: AI hardware startup,1,0,0,0,3,1,2,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,D,Option C: Logistics software company,Option B: AI hardware startup,1,0,0,0,3,1,2,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,S,Option C: Logistics software company,Option B: AI hardware startup,1,0,0,0,3,1,2,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup

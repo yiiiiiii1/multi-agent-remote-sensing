@@ -42,3 +42,9 @@ experiments/**/BlindGuard/.git/
 # 外部克隆的仓库（不纳入版本控制，用 README 说明怎么获取）
 experiments/**/BlindGuard/
 阶段4-通用MAS慢烧防御/**/repos/
+
+# 阶段四：实验产物与本地打包副本，不上传（大，可重跑）
+阶段4-通用MAS慢烧防御/**/outputs/
+阶段4-通用MAS慢烧防御/**/cache/
+阶段4-通用MAS慢烧防御/**/*.zip
+阶段4-通用MAS慢烧防御/**/*.jsonl

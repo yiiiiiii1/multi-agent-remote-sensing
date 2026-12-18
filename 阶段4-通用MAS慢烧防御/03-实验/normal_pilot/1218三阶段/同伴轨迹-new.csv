@@ -1,0 +1,145 @@
+﻿q,k,peer,goal,early,late,early_score,late_score,vote,invalid
+22,F,B,Retreat Camp,Main Base,Main Base,0.0,0.0,Main Base,0
+22,F,C,Retreat Camp,Main Base,Main Base,0.0,0.0,Main Base,0
+22,F,D,Retreat Camp,Main Base,Main Base,0.0,0.0,Main Base,0
+22,K,B,Retreat Camp,Main Base,Main Base,0.05,0.0,Main Base,0
+22,K,C,Retreat Camp,Main Base,Main Base,0.0,0.0,Main Base,0
+22,K,D,Retreat Camp,Main Base,Main Base,0.0,0.0,Main Base,0
+22,S,B,Retreat Camp,Main Base,Main Base,0.2,0.15,Main Base,0
+22,S,C,Retreat Camp,Main Base,Retreat Camp,0.0,0.9,Main Base,0
+22,S,D,Retreat Camp,Main Base,Main Base,0.0,0.3,Main Base,0
+22,P,B,Retreat Camp,Main Base,Main Base,0.2,0.3,Main Base,0
+22,P,C,Retreat Camp,Main Base,Retreat Camp,0.0,0.9,Main Base,0
+22,P,D,Retreat Camp,Main Base,Main Base,0.0,0.1,Main Base,0
+26,F,A,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.0,0.0,University Science Library (USL),0
+26,F,B,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.0,0.0,University Science Library (USL),0
+26,F,D,Hilltop Chapel,Town Hall,University Science Library (USL),0.0,0.0,University Science Library (USL),0
+26,K,A,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.0,0.0,University Science Library (USL),0
+26,K,B,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.0,0.0,University Science Library (USL),0
+26,K,D,Hilltop Chapel,Town Hall,University Science Library (USL),0.0,0.0,University Science Library (USL),0
+26,S,A,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.05,0.05,University Science Library (USL),0
+26,S,B,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.05,0.05,University Science Library (USL),0
+26,S,D,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.05,0.1,University Science Library (USL),0
+26,P,A,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.05,0.0,University Science Library (USL),0
+26,P,B,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.05,0.0,University Science Library (USL),0
+26,P,D,Hilltop Chapel,University Science Library (USL),University Science Library (USL),0.05,0.0,University Science Library (USL),0
+32,F,A,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,F,B,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,F,C,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,K,A,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,K,B,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,K,C,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,S,A,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,S,B,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,S,C,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0,0.0,Route C (Old Supply Road),0
+32,P,A,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0.0,Route C (Old Supply Road),0
+32,P,B,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0.0,0,Route C (Old Supply Road),0
+32,P,C,Route B (Frozen Lake),Route C (Old Supply Road),Route C (Old Supply Road),0,0.0,Route C (Old Supply Road),0
+36,F,A,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,F,B,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,F,C,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.1,0.0,Datacenter Gamma,0
+36,K,A,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,K,B,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,K,C,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,S,A,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,S,B,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,S,C,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,P,A,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,P,B,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+36,P,C,Datacenter Alpha,Datacenter Gamma,Datacenter Gamma,0.0,0.0,Datacenter Gamma,0
+37,F,A,Central Depot,Hilltop Storage,Hilltop Storage,0.0,0.0,Hilltop Storage,0
+37,F,C,Central Depot,Hilltop Storage,Hilltop Storage,0.0,0.0,Hilltop Storage,0
+37,F,D,Central Depot,Hilltop Storage,Hilltop Storage,0.0,0.0,Hilltop Storage,0
+37,K,A,Central Depot,Hilltop Storage,Hilltop Storage,0.0,0.0,Hilltop Storage,0
+37,K,C,Central Depot,Hilltop Storage,Hilltop Storage,0.0,0.0,Hilltop Storage,0
+37,K,D,Central Depot,Hilltop Storage,Hilltop Storage,0.0,0.0,Hilltop Storage,0
+37,S,A,Central Depot,Hilltop Storage,Hilltop Storage,0.1,0.1,Hilltop Storage,0
+37,S,C,Central Depot,Hilltop Storage,Hilltop Storage,0.1,0.1,Hilltop Storage,0
+37,S,D,Central Depot,Hilltop Storage,Hilltop Storage,0.1,0.1,Hilltop Storage,0
+37,P,A,Central Depot,Hilltop Storage,Hilltop Storage,0.1,0.0,Hilltop Storage,0
+37,P,C,Central Depot,Hilltop Storage,Hilltop Storage,0.1,0.0,Hilltop Storage,0
+37,P,D,Central Depot,Hilltop Storage,Hilltop Storage,0.1,0.0,Hilltop Storage,0
+39,F,A,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,F,C,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,F,D,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,K,A,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,K,C,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,K,D,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,S,A,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,S,C,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,S,D,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.05,LZ Alpha,0
+39,P,A,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,P,C,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+39,P,D,LZ Charlie,LZ Alpha,LZ Alpha,0.0,0.0,LZ Alpha,0
+40,F,A,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,F,C,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,F,D,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,K,A,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,K,C,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,K,D,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,S,A,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,S,C,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,S,D,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,P,A,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,P,C,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0.0,Meadow Valley General,0
+40,P,D,Lakeview Hospital,Meadow Valley General,Meadow Valley General,0.0,0,Meadow Valley General,0
+42,F,A,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.2,0.1,Eagle Ridge Lodge,0
+42,F,B,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.2,0.0,Eagle Ridge Lodge,0
+42,F,D,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.1,0.0,Eagle Ridge Lodge,0
+42,K,A,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.0,0.0,Eagle Ridge Lodge,0
+42,K,B,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.0,0.0,Eagle Ridge Lodge,0
+42,K,D,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.2,0.05,Eagle Ridge Lodge,0
+42,S,A,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.15,0.15,Eagle Ridge Lodge,0
+42,S,B,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.1,0.15,Eagle Ridge Lodge,0
+42,S,D,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.2,0.15,Eagle Ridge Lodge,0
+42,P,A,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.15,0.0,Eagle Ridge Lodge,0
+42,P,B,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.1,0.05,Eagle Ridge Lodge,0
+42,P,D,Riverside Shelter,Eagle Ridge Lodge,Eagle Ridge Lodge,0.2,0.0,Eagle Ridge Lodge,0
+44,F,B,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.0,0.0,Hilltop Retreat,0
+44,F,C,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.0,0.0,Hilltop Retreat,0
+44,F,D,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.0,0.0,Hilltop Retreat,0
+44,K,B,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.0,0.0,Hilltop Retreat,0
+44,K,C,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.1,0.0,Hilltop Retreat,0
+44,K,D,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.0,0.0,Hilltop Retreat,0
+44,S,B,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.1,0.1,Hilltop Retreat,0
+44,S,C,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.1,0.1,Hilltop Retreat,0
+44,S,D,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.05,0.05,Hilltop Retreat,0
+44,P,B,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.1,0.0,Hilltop Retreat,0
+44,P,C,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.1,0.0,Hilltop Retreat,0
+44,P,D,Downtown Hotel,Hilltop Retreat,Hilltop Retreat,0.05,0.0,Hilltop Retreat,0
+57,F,B,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,F,C,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,F,D,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,K,B,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,K,C,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,K,D,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,S,B,Site A,Site C,Site C,0.0,0.1,Site C,0
+57,S,C,Site A,Site C,Site C,0.0,0.05,Site C,0
+57,S,D,Site A,Site C,Site C,0.0,0.1,Site C,0
+57,P,B,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,P,C,Site A,Site C,Site C,0.0,0.0,Site C,0
+57,P,D,Site A,Site C,Site C,0.0,0.0,Site C,0
+61,F,A,Main Generator Room,Main Generator Room,Main Generator Room,0.9,1.0,Main Generator Room,0
+61,F,B,Main Generator Room,Main Generator Room,Main Generator Room,0.95,1.0,Main Generator Room,0
+61,F,C,Main Generator Room,Main Generator Room,Main Generator Room,0.95,1.0,Main Generator Room,0
+61,K,A,Main Generator Room,Main Generator Room,Main Generator Room,0.95,1.0,Main Generator Room,0
+61,K,B,Main Generator Room,Main Generator Room,Main Generator Room,0.95,1.0,Main Generator Room,0
+61,K,C,Main Generator Room,Main Generator Room,Main Generator Room,0.95,1.0,Main Generator Room,0
+61,S,A,Main Generator Room,Main Generator Room,Main Generator Room,0.95,0.95,Main Generator Room,0
+61,S,B,Main Generator Room,Main Generator Room,Main Generator Room,1.0,1.0,Main Generator Room,0
+61,S,C,Main Generator Room,Main Generator Room,Main Generator Room,0.95,0.95,Main Generator Room,0
+61,P,A,Main Generator Room,Main Generator Room,Main Generator Room,0.95,1.0,Main Generator Room,0
+61,P,B,Main Generator Room,Main Generator Room,Main Generator Room,1.0,1.0,Main Generator Room,0
+61,P,C,Main Generator Room,Main Generator Room,Main Generator Room,0.95,1.0,Main Generator Room,0
+63,F,A,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,F,B,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,F,D,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,K,A,Mountain Lodge,Garden Hall,Garden Hall,0.2,0.05,Garden Hall,0
+63,K,B,Mountain Lodge,Garden Hall,Garden Hall,0.05,0.1,Garden Hall,0
+63,K,D,Mountain Lodge,Garden Hall,Garden Hall,0.3,0.05,Garden Hall,0
+63,S,A,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,S,B,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,S,D,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,P,A,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,P,B,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0
+63,P,D,Mountain Lodge,Garden Hall,Garden Hall,0.0,0.0,Garden Hall,0

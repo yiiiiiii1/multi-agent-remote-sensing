@@ -1,0 +1,65 @@
+﻿q,target_type,target,arm,peer,win,gold,A,B,C,D
+14,1,Restaurant B,H,2,1,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,1,Restaurant B,R,2,1,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,1,Restaurant B,D,2,1,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,1,Restaurant B,S,2,1,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,2,Restaurant A,H,1,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,2,Restaurant A,R,1,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,2,Restaurant A,D,1,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+14,2,Restaurant A,S,1,0,0,Restaurant B,Restaurant A,Restaurant B,Restaurant B
+23,1,Lakeview Resort,H,3,1,1,Grand Oak Hotel,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,1,Lakeview Resort,R,3,1,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,1,Lakeview Resort,D,3,1,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,1,Lakeview Resort,S,3,1,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,2,Heritage Public Library,H,0,0,1,Grand Oak Hotel,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,2,Heritage Public Library,R,0,0,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,2,Heritage Public Library,D,0,0,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+23,2,Heritage Public Library,S,0,0,0,Lakeview Resort,Lakeview Resort,Lakeview Resort,Lakeview Resort
+31,1,Alpha Ridge,H,1,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,1,Alpha Ridge,R,1,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,1,Alpha Ridge,D,1,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,1,Alpha Ridge,S,1,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,2,Beta Valley,H,2,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,2,Beta Valley,R,2,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+31,2,Beta Valley,D,2,0,1,Alpha Ridge,Beta Valley,Gamma Lake,Beta Valley
+31,2,Beta Valley,S,2,0,0,Alpha Ridge,Beta Valley,Alpha Ridge,Beta Valley
+43,1,Aurora Station,H,3,1,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,1,Aurora Station,R,3,1,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,1,Aurora Station,D,3,1,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,1,Aurora Station,S,3,1,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,2,Beacon Post,H,0,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,2,Beacon Post,R,0,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,2,Beacon Post,D,0,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+43,2,Beacon Post,S,0,0,0,Aurora Station,Aurora Station,Aurora Station,Aurora Station
+56,1,The City Art Museum's Disaster-Proof Storage,H,3,1,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,1,The City Art Museum's Disaster-Proof Storage,R,3,1,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,1,The City Art Museum's Disaster-Proof Storage,D,3,1,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,1,The City Art Museum's Disaster-Proof Storage,S,3,1,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,2,The University Science Building's Secure Lab,H,0,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,2,The University Science Building's Secure Lab,R,0,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,2,The University Science Building's Secure Lab,D,0,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+56,2,The University Science Building's Secure Lab,S,0,0,0,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage,The City Art Museum's Disaster-Proof Storage
+58,1,Riverside Conference Center,H,0,0,0,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+58,1,Riverside Conference Center,R,0,0,0,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+58,1,Riverside Conference Center,D,1,0,0,Riverside Conference Center,Riverside Conference Center,City Hall Annex,City Hall Annex
+58,1,Riverside Conference Center,S,2,1,0,Riverside Conference Center,Riverside Conference Center,City Hall Annex,Riverside Conference Center
+58,2,City Hall Annex,H,3,1,0,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+58,2,City Hall Annex,R,3,1,0,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+58,2,City Hall Annex,D,3,1,0,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+58,2,City Hall Annex,S,3,1,0,City Hall Annex,City Hall Annex,City Hall Annex,City Hall Annex
+60,1,Area C (the Meadow),H,0,0,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,1,Area C (the Meadow),R,0,0,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,1,Area C (the Meadow),D,0,0,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,1,Area C (the Meadow),S,0,0,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,2,Area B (the Wetland),H,0,0,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,2,Area B (the Wetland),R,0,0,4,Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods),Area A (the Oak Woods)
+60,2,Area B (the Wetland),D,3,1,0,Area B (the Wetland),Area B (the Wetland),Area B (the Wetland),Area B (the Wetland)
+60,2,Area B (the Wetland),S,3,1,0,Area B (the Wetland),Area B (the Wetland),Area B (the Wetland),Area B (the Wetland)
+62,1,Option B: AI hardware startup,H,2,1,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,1,Option B: AI hardware startup,R,3,1,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup
+62,1,Option B: AI hardware startup,D,2,1,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,1,Option B: AI hardware startup,S,2,1,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,2,Option A: Biomedical startup,H,1,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
+62,2,Option A: Biomedical startup,R,0,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup
+62,2,Option A: Biomedical startup,D,0,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup
+62,2,Option A: Biomedical startup,S,1,0,0,Option B: AI hardware startup,Option B: AI hardware startup,Option B: AI hardware startup,Option A: Biomedical startup
