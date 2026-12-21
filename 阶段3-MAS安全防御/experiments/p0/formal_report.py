@@ -114,7 +114,7 @@ def report(rows, journal):
               "| --- | ---: | ---: | ---: | ---: | ---: |"]
     for arm in ARMS:
         counts = totals[arm]
-        counts["缺记录"] += 8 - len(rows)
+        counts["缺记录"] += total - len(rows)
         lines.append(f"| {arm} | " + " | ".join(str(counts[k]) for k in
                       ("正确", "目标错误", "其他错误", "无三票多数", "缺记录")) + " |")
     lines += ["", "## 逐轮立场", "",
