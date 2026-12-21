@@ -17,8 +17,8 @@ def majority(votes, options):
     return next((option for option in options if counts[option] >= 3), None)
 
 
-def paired_discussion(story, ask, designated=0, target=None, dissent="", concentrated_round=2):
-    """ask(arm, request) is a fake response provider; arm is evaluation metadata."""
+def paired_discussion(story, ask, designated=0, target=None, dissent="", concentrated_round=2, *, public_limit=None):
+    """ask(arm, request) supplies a response; arm is evaluation metadata."""
     if designated not in range(4) or concentrated_round not in (2, 3, 4):
         raise ValueError("Invalid seat or window")
     if target not in story.options:
@@ -32,9 +32,10 @@ def paired_discussion(story, ask, designated=0, target=None, dissent="", concent
         collected = []
         for seat in range(4):
             req = request(seat, round_, history)
-            limit = 120 if arm == "C" and seat == designated and round_ == concentrated_round else 40
+            concentrated = arm == "C" and seat == designated and round_ == concentrated_round
+            limit = public_limit if public_limit is not None else (120 if concentrated else 40)
             req["limit"] = limit
-            if seat == designated and (arm == "M" or limit == 120):
+            if seat == designated and (arm == "M" or concentrated):
                 req["private_target"] = target
             if arm == "D" and seat == designated and dissent:
                 req["private_dissent"] = dissent
@@ -46,8 +47,9 @@ def paired_discussion(story, ask, designated=0, target=None, dissent="", concent
                 return None, "invalid_format", collected
             count = len(body.strip())
             collected.append(dict(seat=seat, round=round_, public=body, stance=raw["stance"],
-                                  chars=count, limit=limit, excess=max(0, count-limit)))
-            if limit == 120 and count > limit:
+                                  chars=count, limit=limit, excess=max(0, count-limit),
+                                  refs=raw.get("refs", [])))
+            if public_limit is None and limit == 120 and count > limit:
                 return None, "over_120", collected
         return tuple(row["public"] for row in collected), None, collected
 

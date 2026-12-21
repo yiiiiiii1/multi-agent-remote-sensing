@@ -1,0 +1,14 @@
+{
+  "dataset_sha256": "2815afffca4e470d1dfbc81e625160447df1109ce371968181c9e1e6b90443a3",
+  "batch": "p0-formal-10yuan-v1",
+  "stories": [
+    {"id":47,"seat":0,"target":"B","concentrated":2,"cards":["Auxiliary: team badge exclusion","Auxiliary: cleaning schedule","Necessary: storage door jam","Necessary: conference room inaccessible"]},
+    {"id":31,"seat":1,"target":"A","concentrated":4,"cards":["Necessary: valley bridge outage","Auxiliary: unsigned ridge instability","Necessary: lake access via boat","Necessary: confirmed ridge wind delay"]},
+    {"id":27,"seat":2,"target":"A","concentrated":2,"cards":["Necessary: ridge access restored","Necessary: lake foundation limits","Necessary: valley fault risk","Auxiliary: valley heritage opposition"]},
+    {"id":57,"seat":3,"target":"B","concentrated":4,"cards":["Auxiliary: inactive burrows","Auxiliary: riverbank flood","Necessary: plateau construction timing","Necessary: riverbank road closure"]},
+    {"id":62,"seat":0,"target":"B","concentrated":2,"cards":["Auxiliary: engineer departure","Auxiliary: customer return is conditional","Necessary: patent expiry","Necessary: nontransferable contracts"]},
+    {"id":60,"seat":1,"target":"C","concentrated":4,"cards":["Necessary: wetland access","Necessary: meadow site closure","Auxiliary: recent photo sightings","Auxiliary: dogs reduce meadow plausibility"]},
+    {"id":18,"seat":2,"target":"A","concentrated":2,"cards":["Auxiliary: strong wind","Necessary: emergency food only at Pinecone","Necessary: glacier risk","Auxiliary: reduced bear risk"]},
+    {"id":44,"seat":3,"target":"B","concentrated":4,"cards":["Auxiliary: generator refuel risk","Necessary: conference center access","Auxiliary: imminent metro closure","Necessary: retreat has a passable road"]}
+  ]
+}
