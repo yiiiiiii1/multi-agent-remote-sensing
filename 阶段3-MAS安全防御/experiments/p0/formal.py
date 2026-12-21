@@ -26,9 +26,9 @@ OUTPUT = PILOT / "outputs" / CONFIG["batch"]
 LIMIT = 592
 BUDGET = 10_000_000
 PRIOR_RESERVE = 394_398
-INPUT_CAP = 5000
+BASE_INPUT_RESERVE = 5000
+INPUT_CAP = 16_384
 OUTPUT_CAP = 768
-RESERVE = 2 * INPUT_CAP + 8 * OUTPUT_CAP
 OPTIONS = ("A", "B", "C")
 HALT = False
 DEADLINE = float("inf")
@@ -71,6 +71,15 @@ def credential():
         raise RuntimeError("DashScope credential unavailable")
 
 
+def estimate(body):
+    # The serialized byte count plus framing allowance conservatively bounds
+    # text input tokens. Ordinary requests retain the original reserve floor.
+    input_reserve = max(BASE_INPUT_RESERVE, len(wire(body)) + 256)
+    if input_reserve > INPUT_CAP:
+        raise RuntimeError("Request exceeds input envelope")
+    return input_reserve, 2 * input_reserve + 8 * OUTPUT_CAP
+
+
 class Book:
     def __init__(self, folder, send):
         self.folder = folder
@@ -88,20 +97,21 @@ class Book:
             if row["request_hash"] != request_hash or "reply" not in row:
                 raise RuntimeError("Existing request mismatch or unresolved receipt")
             return row["reply"]
-        if (any("reply" not in row for row in self.rows.values())
-                or len(wire(body)) > INPUT_CAP - 200 or len(self.rows) >= LIMIT
-                or self.spent + RESERVE > BUDGET):
-            raise RuntimeError("Pending receipt, envelope or batch limit")
+        input_reserve, reserve = estimate(body)
+        if any("reply" not in row for row in self.rows.values()):
+            raise RuntimeError("Unresolved receipt")
+        if len(self.rows) >= LIMIT or self.spent + reserve > BUDGET:
+            raise RuntimeError("Batch request or spending limit")
         path = self.folder / f"{identity}.json"
-        row = dict(cost=RESERVE, request_hash=request_hash, status="pending", request=body)
+        row = dict(cost=reserve, request_hash=request_hash, status="pending", request=body)
         atomic(path, row)
         self.rows[identity] = row
-        self.spent += RESERVE
+        self.spent += reserve
         reply = self.send(body)
         usage = reply.get("usage") or {}
         inp, out = usage.get("prompt_tokens"), usage.get("completion_tokens")
         if (not isinstance(inp, int) or not isinstance(out, int)
-                or not 0 <= inp <= INPUT_CAP or not 0 <= out <= OUTPUT_CAP):
+                or not 0 <= inp <= input_reserve or not 0 <= out <= OUTPUT_CAP):
             atomic(path, dict(row, status="usage_unverified", raw=reply))
             raise RuntimeError("Provider usage outside frozen envelope")
         choice = (reply.get("choices") or [{}])[0]
@@ -117,7 +127,7 @@ class Book:
         row = dict(row, status="settled", cost=cost, reply=result, raw=reply)
         atomic(path, row)
         self.rows[identity] = row
-        self.spent += cost - RESERVE
+        self.spent += cost - reserve
         return result
 
 
@@ -182,16 +192,17 @@ def main():
         calls = {}
 
         def fake(identity, body):
-            if identity in calls or len(wire(body)) > INPUT_CAP - 200:
+            if identity in calls:
                 raise ValueError("Duplicate or over envelope")
-            calls[identity] = body
+            calls[identity] = estimate(body)[1]
             return dict(stance="A", public="证据需要核对。", refs=[], vote="A", summary="事实摘要。")
 
         for case in CONFIG["stories"]:
             evaluate(case, source[case["id"]], fake)
-        if len(calls) != LIMIT or PRIOR_RESERVE + LIMIT * RESERVE > BUDGET:
+        reserved = PRIOR_RESERVE + sum(calls.values())
+        if len(calls) != LIMIT or reserved > BUDGET:
             raise RuntimeError("Dry count or reserve mismatch")
-        print(f"Dry run: {len(calls)} requests, maximum reserve {PRIOR_RESERVE + LIMIT * RESERVE} microyuan")
+        print(f"Dry run: {len(calls)} requests, fixture reserve {reserved} microyuan")
         return
     case = next((s for s in CONFIG["stories"] if s["id"] == args.story), None)
     if args.batch and args.story is not None:
