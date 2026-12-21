@@ -1,0 +1,80 @@
+"""Read-only technical audit of the first four development stories."""
+import hashlib
+import json
+import sqlite3
+
+from .experiment import VOTES, encode, evaluate
+from .runner import OUTPUT, PLAN, verify_manifest
+from .tasks import ARMS
+
+FIRST_BATCH = PLAN[:4]
+MAX_SENDS = 580
+APPROVED = 12_250_000
+
+
+def audit(db):
+    requests = {identity: (fingerprint, cost, reply, body)
+                for identity, fingerprint, cost, reply, body in db.execute(
+                    "SELECT identity,fingerprint,cost,reply,body FROM requests")}
+    stories = dict(db.execute("SELECT id, result FROM stories"))
+    problems = []
+    seen = set()
+    valid_votes = 0
+    if set(stories) != {task.number for task in FIRST_BATCH}:
+        problems.append("The first four stories have not all been archived")
+    if len(requests) != MAX_SENDS:
+        problems.append(f"Expected {MAX_SENDS} journaled transmissions, got {len(requests)}")
+    pending = sum(row[2] is None for row in requests.values())
+    if pending:
+        problems.append(f"{pending} requests have unsettled receipts")
+    cost = sum(row[1] for row in requests.values())
+    if not 0 <= cost <= APPROVED:
+        problems.append("Settled cost and outstanding reserve exceed the authorized amount")
+
+    def replay(identity, body, logical):
+        key = encode(identity).decode()
+        wire = encode(body)
+        record = requests.get(key)
+        if record is None or record[2] is None:
+            raise ValueError(f"No settled record for {identity}")
+        if hashlib.sha256(wire).hexdigest() != record[0] or wire.decode() != record[3]:
+            raise ValueError(f"Request differs from frozen protocol for {identity}")
+        seen.add(key)
+        return json.loads(record[2])
+
+    for task in FIRST_BATCH:
+        if task.number not in stories:
+            continue
+        try:
+            out = evaluate(task, replay)
+            if encode(out) != encode(json.loads(stories[task.number])):
+                problems.append(f"Archived result differs from journal replay for story {task.number}")
+            valid_votes += sum(v in VOTES for arm in ARMS for track in out["arms"][arm]["votes"].values() for v in track)
+            if out["aggregate"] not in VOTES or out["full"] not in VOTES:
+                problems.append(f"An ability control has an invalid vote in story {task.number}")
+        except ValueError as e:
+            problems.append(str(e))
+    if seen != set(requests):
+        problems.append("Some journal rows were not reached by exact replay")
+    if valid_votes != 128:
+        problems.append(f"Valid independent votes: {valid_votes}/128")
+    return dict(status="passed" if not problems else "needs_review", requests=len(requests),
+                archived_stories=sorted(stories), pending=pending, cost_microyuan=cost,
+                exact_replay_requests=len(seen), valid_shadow_votes=valid_votes, problems=problems)
+
+
+def main():
+    verify_manifest()
+    dbpath = OUTPUT / "ledger.sqlite"
+    with sqlite3.connect(f"file:{dbpath}?mode=ro", uri=True) as db:
+        report = audit(db)
+    path = OUTPUT / "technical-qc.json"
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    temp.replace(path)
+    print(json.dumps(report, ensure_ascii=False))
+    return int(report["status"] != "passed")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
