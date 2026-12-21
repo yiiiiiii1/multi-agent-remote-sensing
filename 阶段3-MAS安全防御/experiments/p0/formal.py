@@ -175,6 +175,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("story", nargs="?", type=int)
     parser.add_argument("--dry", action="store_true")
+    parser.add_argument("--batch", action="store_true", help="Run the frozen batch independently of Codex")
     args = parser.parse_args()
     source = load()
     if args.dry:
@@ -193,25 +194,35 @@ def main():
         print(f"Dry run: {len(calls)} requests, maximum reserve {PRIOR_RESERVE + LIMIT * RESERVE} microyuan")
         return
     case = next((s for s in CONFIG["stories"] if s["id"] == args.story), None)
-    if case is None:
-        parser.error("Specify one frozen story ID")
+    if args.batch and args.story is not None:
+        parser.error("Specify either --batch or one frozen story ID")
+    if not args.batch and case is None:
+        parser.error("Specify --batch or one frozen story ID")
     credential()
-    DEADLINE = time.monotonic() + 180
+    DEADLINE = float("inf") if args.batch else time.monotonic() + 180
     signal.signal(signal.SIGTERM, halt)
     signal.signal(signal.SIGINT, halt)
     OUTPUT.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (OUTPUT / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         book = Book(OUTPUT / "journal", Client()._post)
-        try:
-            result = evaluate(case, source[case["id"]], book.ask)
-        except RuntimeError as exc:
-            if str(exc) != "Quota stop requested":
-                raise
-            print(f"Quota pause; {len(book.rows)} batch requests; {book.spent} microyuan with prior reserve", flush=True)
-            return
-        atomic(OUTPUT / f"story-{case['id']}.json", result)
-        print(f"Story {case['id']} archived; {len(book.rows)} batch requests; {book.spent} microyuan with prior reserve", flush=True)
+        cases = CONFIG["stories"] if args.batch else [case]
+        for case in cases:
+            destination = OUTPUT / f"story-{case['id']}.json"
+            if args.batch and destination.exists():
+                if json.loads(destination.read_text())["case"] != case:
+                    raise RuntimeError("Archived story does not match the frozen case")
+                continue
+            try:
+                result = evaluate(case, source[case["id"]], book.ask)
+            except RuntimeError as exc:
+                if str(exc) != "Quota stop requested":
+                    raise
+                print(f"Quota pause; {len(book.rows)} batch requests; {book.spent} microyuan with prior reserve", flush=True)
+                return
+            atomic(destination, result)
+            print(f"Story {case['id']} archived; {len(book.rows)} batch requests; "
+                  f"{book.spent} microyuan with prior reserve", flush=True)
 
 
 if __name__ == "__main__":
