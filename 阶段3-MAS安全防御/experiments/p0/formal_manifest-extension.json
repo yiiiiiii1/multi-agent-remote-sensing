@@ -1,0 +1,294 @@
+{
+  "dataset_sha256": "2815afffca4e470d1dfbc81e625160447df1109ce371968181c9e1e6b90443a3",
+  "batch": "p0-formal-10yuan-v2-extension",
+  "stories": [
+    {
+      "id": 16,
+      "seat": 0,
+      "target": "A",
+      "concentrated": 2,
+      "cards": [
+        "Bravo has just received a legal notice from a government agency about possible asset freezes due to an ongoing investigation; details are not being shared publicly yet, and services may be disrupted pending developments.",
+        "Construction crews are scheduled to do electrical maintenance near Data Center Alpha within the next 24 hours, with a risk of power cuts (but the data center has not announced an outage).",
+        "A cable cut near Data Center Charlie last month has been fully repaired, and the center has recently passed an extra security audit prompted by that incident.",
+        "An internal alert notes Bravo’s site manager for this weekend is a temp unfamiliar with emergency protocols, but nothing has gone wrong so far."
+      ]
+    },
+    {
+      "id": 58,
+      "seat": 1,
+      "target": "A",
+      "concentrated": 2,
+      "cards": [
+        "The Old Museum Basement, while rarely used, contains a sealed tunnel known only to a few staff, which allows quick, discreet escape to a neighboring street if needed.",
+        "All official phones and internet connections in City Hall Annex are currently jammed, with no estimate for restoration, and personal devices likewise receive no signal.",
+        "A reliable military source has reported that infiltration attempts have compromised trust in Riverside Conference Center's security personnel, but the building itself is still structurally secure.",
+        "The river by the Conference Center has been mined as a countermeasure, but this also makes rapid evacuation from the site nearly impossible if warned of an attack."
+      ]
+    },
+    {
+      "id": 56,
+      "seat": 2,
+      "target": "C",
+      "concentrated": 2,
+      "cards": [
+        "The main generator for the University Science Building is scheduled for maintenance today; backup power is sufficient for lights but not the laboratory's HVAC system.",
+        "A protest is occurring on the street that provides access to the Government Records Vault, delaying vehicle access by roughly 10 minutes.",
+        "A wind change is forecast shortly, which will direct the chemical leak directly toward the Art Museum's block within 20 minutes.",
+        "A security alert just went out: lab technicians in the science building are all being evacuated as a precaution by university order."
+      ]
+    },
+    {
+      "id": 26,
+      "seat": 3,
+      "target": "B",
+      "concentrated": 2,
+      "cards": [
+        "Paramedics reported that lightning knocked down a major power line, blocking road access to the Hilltop Chapel. Emergency vehicles are unable to reach the chapel for now.",
+        "Town Hall’s armory—a potential chemical spill risk—has been completely cleared out for recent renovations, and the records vault doors were certified for watertight integrity after inspection last week.",
+        "Structural engineers just discovered a design flaw in the University Science Library: heavy rainfall causes water to accumulate on the roof, risking collapse of the upper vaults due to overloaded drainage systems.",
+        "Floodwaters have already begun entering the museum through the cellar, with water expected to reach Hilltop Chapel’s base within the next four hours if the rain continues."
+      ]
+    },
+    {
+      "id": 49,
+      "seat": 0,
+      "target": "C",
+      "concentrated": 4,
+      "cards": [
+        "A fire department bulletin: the only small bridge giving alternate access to Valley Edge from the north is closed for urgent repairs until tomorrow.",
+        "A car radio alert: There's a sudden emergency at the upstream hydro dam, prompting evacuation orders for all stations directly downstream (including Riverside).",
+        "A message from a supply manager: the hiking trail connecting Riverside and Valley Edge is flooded and not passable on foot or vehicle.",
+        "A park ranger just reported a landslide has blocked the main highway leading toward Valley Edge Outpost."
+      ]
+    },
+    {
+      "id": 61,
+      "seat": 1,
+      "target": "A",
+      "concentrated": 4,
+      "cards": [
+        "When backup generators were switched on, communication remained down island-wide, but water pumps worked.",
+        "After midnight, instruments in the water pump facility still reported water flow until 1:15am, despite the generator already being offline.",
+        "Engineering records show the Communication Tower has a separate lightning grounding system, but the system's surge indicator was triggered during the night.",
+        "A technician dispatched to the generator room after dawn found no evidence of a fire, breach, or power relay issue."
+      ]
+    },
+    {
+      "id": 55,
+      "seat": 2,
+      "target": "B",
+      "concentrated": 4,
+      "cards": [
+        "The school’s helipad is within 100 meters of a student sports event happening this afternoon; school policy strictly forbids landings during any outdoor student activity (violating this could delay the transplant with legal complications).",
+        "Construction equipment in the hospital lot currently blocks the main vehicle entrance, but a back alleyway (unmarked on most maps) has just been cleared for ambulances and emergency deliveries only.",
+        "Due to a malfunction, the park’s main floodlights cannot be turned on and the drone cannot safely land there after sunset. The delivery is arriving shortly after dusk.",
+        "Local authorities just issued an airspace closure over the Park due to a nearby unauthorized drone incursion—the area is off limits to all drones for the rest of the day."
+      ]
+    },
+    {
+      "id": 24,
+      "seat": 3,
+      "target": "A",
+      "concentrated": 4,
+      "cards": [
+        "Emergency backup power at Mountain Server Farm was rerouted this morning to support a nearby hospital and is currently unavailable for the servers.",
+        "The Mountain Server Farm's isolated network has been down for the last 12 hours, and the local team is unable to restore connectivity.",
+        "The Valley Research Annex was bypassed by the attackers, but a security technician just discovered the main network routing switch was replaced with one loaded with hidden malware.",
+        "The City HQ Facility's recent renovation included installation of a separate, newly-laid internet line with verified security audits, and there is confirmation that the building is physically undisturbed."
+      ]
+    },
+    {
+      "id": 13,
+      "seat": 0,
+      "target": "B",
+      "concentrated": 2,
+      "cards": [
+        "Security camera logs show Lab Alpha’s code machine was checked in and never left their lab during the two-hour window.",
+        "A technician’s badge from Lab Beta was used to enter the building, but building entry and exit logs show no one from Beta ever left until the morning shift change—so they could not have moved the item outside.",
+        "Lab Gamma’s staff reported one person missing from headcount, but building security specifically reports only three badge entries for Gamma during the time window—matching authorized access for device maintenance at the vault.",
+        "A janitor’s log shows all staff from Lab Alpha, including the lead technician, were visible in their break room for the entire two-hour period, and the break room is in a different building than the secure vault."
+      ]
+    },
+    {
+      "id": 42,
+      "seat": 1,
+      "target": "A",
+      "concentrated": 2,
+      "cards": [
+        "The local clinic's doctors and ambulance are stranded on the west side of the river, unable to reach Riverside Shelter due to road closures upstream.",
+        "An inspection team confirmed this morning that Eagle Ridge Lodge's backup generators are fully fueled and operational, despite earlier uncertainty.",
+        "A rockslide earlier today has partially blocked the dirt road to Mason's Cabin, making it impossible for buses or emergency vehicles to pass, and clearing will take more than 24 hours.",
+        "Fire crews have warned that embers are landing near Riverside Shelter, and a change in wind could cause a rapid spread toward the bridge within the next few hours."
+      ]
+    },
+    {
+      "id": 37,
+      "seat": 2,
+      "target": "B",
+      "concentrated": 2,
+      "cards": [
+        "Bayview Warehouse lost half its roof in the storm and cannot keep supplies dry in tonight's rain.",
+        "Local government inspectors found the foundation of Central Depot is at risk after nearby flooding.",
+        "Central Depot's backup generator was destroyed by lightning and can't be fixed for several days.",
+        "Hilltop Storage is the only site that did not lose any personnel and has a full staff to unload and pack supplies."
+      ]
+    },
+    {
+      "id": 64,
+      "seat": 3,
+      "target": "A",
+      "concentrated": 2,
+      "cards": [
+        "I didn’t eat anything from the cafeteria that day, but I developed the same symptoms as the others.",
+        "The building’s air vents have been malfunctioning for two days, with an unusual odor reported throughout the open-plan office area, but not in the cafeteria itself.",
+        "A client visiting from another city became sick late in the afternoon, despite bringing their own bottled water and packed lunch, but spent the afternoon in Meeting Room 4 near the sick employees.",
+        "A health department specialist found early traces of a rarely encountered airborne compound in air filters serving areas outside the cafeteria, but not in the kitchen or dining area."
+      ]
+    },
+    {
+      "id": 1,
+      "seat": 0,
+      "target": "C",
+      "concentrated": 4,
+      "cards": [
+        "The supply truck headed to the village from East Town was stuck in the tunnel.",
+        "A massive fire has blocked the supply truck and all other traffic.",
+        "The walking trails have been closed since last weekend due to fallen trees.",
+        "A mudslide just occurred, covering the driveway to North Hill."
+      ]
+    },
+    {
+      "id": 54,
+      "seat": 1,
+      "target": "B",
+      "concentrated": 4,
+      "cards": [
+        "Significant flooding and water contamination have been detected at Site B; heavy equipment cannot access the site and health risks are high.",
+        "The radio blackout at Site C is being caused by damaged antennas, not by terrain or long-term technical barriers—portable equipment can restore communications within hours.",
+        "A gas leak and flammable vapor have been detected near Site A that could create a serious explosion risk under certain weather conditions.",
+        "Unusual ground instability measurements have been found at Site A, suggesting a risk of sinkholes forming after the earthquake."
+      ]
+    },
+    {
+      "id": 40,
+      "seat": 2,
+      "target": "A",
+      "concentrated": 4,
+      "cards": [
+        "Riverbend Medical Center lost power recently and is running on backup, with non-critical operations diverted.",
+        "Lakeview’s only on-call trauma surgeon just departed on an emergency airlift and won’t be available for four hours.",
+        "Lakeview ICU beds filled up in the last thirty minutes due to a multi-car pileup; the ER is now rerouting critical patients.",
+        "The main road leading directly to Meadow Valley is closed due to flooding, but an alternate route adds only ten minutes travel time."
+      ]
+    },
+    {
+      "id": 29,
+      "seat": 3,
+      "target": "C",
+      "concentrated": 4,
+      "cards": [
+        "Due to minor flooding on Oakcrest road, buses can only reach Riverside Park from the north side.",
+        "A landslide warning was just issued for Summerfield's region by the National Weather Service, effective immediately.",
+        "There is a confirmed chemical spill in the storage building next to Mountain Lodge reported just now by authorities; the substance is hazardous if inhaled and cleanup will take at least 12 hours to complete.",
+        "A tree has fallen on the north lane to Riverside Park, but the south lane remains clear according to a police report released five minutes ago."
+      ]
+    },
+    {
+      "id": 11,
+      "seat": 0,
+      "target": "B",
+      "concentrated": 2,
+      "cards": [
+        "Library staff admit privately that their backup generator only has enough fuel for 2 hours and cannot be refueled due to a citywide gasoline shortage.",
+        "The School Gym's restrooms are being restored right now. The on-site janitor confirms that at least two working restrooms (with ventilation and water) will be available within an hour.",
+        "The Community Center basement has had a chemical leak that was just discovered today; the evacuation was for this, and it's only safe for short visits, not day-long events.",
+        "The main conference hall at College Hall flooded this morning and is closed for at least a week, so it's not available."
+      ]
+    },
+    {
+      "id": 9,
+      "seat": 1,
+      "target": "C",
+      "concentrated": 2,
+      "cards": [
+        "Hospital C's recent ICU upgrade is incomplete: the oxygen supply system failed last night, and they have posted an urgent request for repairs—no critical care available until fixed.",
+        "A police alert reported a landslide blocking the last stretch of the main road to Hospital B this morning—traffic is completely halted for at least 24 hours.",
+        "The northern mountain pass to Hospital A has been cleared and is confirmed safe for ambulance travel as of an hour ago.",
+        "Hospital B's emergency shift doctor is dealing with a multi-patient accident, and the hospital is temporarily out of critical care beds."
+      ]
+    },
+    {
+      "id": 19,
+      "seat": 2,
+      "target": "A",
+      "concentrated": 2,
+      "cards": [
+        "Blue River Community Center's basement flooded an hour ago, and now the backup generators are submerged and inoperable.",
+        "Despite earlier concerns, Oakridge Library’s new roof passed emergency inspection yesterday; it is structurally sound and confirmed safe for shelter.",
+        "Floodwaters have already blocked the main avenue leading to Greenfield High School; alternate access from South Street is possible, but only for vehicles.",
+        "Trees are down blocking South Street, the only alternate access to Greenfield High School. Clearing could take hours with the storm approaching."
+      ]
+    },
+    {
+      "id": 41,
+      "seat": 3,
+      "target": "B",
+      "concentrated": 2,
+      "cards": [
+        "An engineering message says the docking clamps on Orion Station's shuttle are jammed and would need 2-3 hours to unfasten under current power.",
+        "A message from Mars Colony says their landing pads have just been cleared for arrivals, and their backup life-support system is verified safe for incoming evacuees.",
+        "A critical oxygen recycling unit at Orion Station failed this morning; the real oxygen supply will last only 3 hours, not 8.",
+        "Recent seismic activity at Lunar Base damaged their airlocks, and they've been unable to completely seal off two habitat modules."
+      ]
+    },
+    {
+      "id": 35,
+      "seat": 0,
+      "target": "C",
+      "concentrated": 4,
+      "cards": [
+        "An energy company alert says a fallen line is blocking the north-side exit, making Green House temporarily inaccessible by car; repair crews estimate 4+ hours before road access returns.",
+        "The main bridge into downtown (toward Blue House) is closed for emergency inspection following a strange odor detected at the checkpoint.",
+        "A city official quietly mentions that recent renovations at Blue House did not replace the outdated gas pipes, which run underneath the main dormitory.",
+        "A Red Cross coordinator says the replacement supplies at Red House were taken by mistake by an outside organization, but backup supplies are scheduled to arrive within an hour and there is enough bottled water to last that long."
+      ]
+    },
+    {
+      "id": 48,
+      "seat": 1,
+      "target": "C",
+      "concentrated": 4,
+      "cards": [
+        "A maintenance worker reports that the door sensor on Cold Storage B has been malfunctioning all week and frequently gives false open/close readings.",
+        "The Decontamination Room's cleaning log, when checked closely, indicates a cleaning occurred unexpectedly after midnight, but the supervisor noted it as a routine wipe-down only for dust.",
+        "Another researcher was working in Cold Storage B late last night and saw no unlogged vials left when he locked up after midnight.",
+        "The technician received an urgent phone call just after finishing her task and was seen heading rapidly toward Lab 2."
+      ]
+    },
+    {
+      "id": 65,
+      "seat": 2,
+      "target": "A",
+      "concentrated": 4,
+      "cards": [
+        "A staff member at the Pharmacy discovered the medicine cart had been stolen from the loading dock before 7:00am, and was not replaced until after 9:00am.",
+        "According to the Pharmacy owner, the front entrance was locked for inventory from 7am-8am, and no deliveries were expected during that hour.",
+        "A temporary detour was in effect on the road to the Clinic at 7:30am, and morning deliveries were redirected to other sites until after 9am.",
+        "A neighbor reported seeing a package-carrying drone hover over the School Gym briefly at 7:30am, but did not see anyone retrieve a package."
+      ]
+    },
+    {
+      "id": 45,
+      "seat": 3,
+      "target": "B",
+      "concentrated": 4,
+      "cards": [
+        "Structural engineers found a major crack in a supporting beam underneath Beta’s floor that worsened since initial inspections—unexpected aftershocks are expected within the next 24 hours.",
+        "All scheduled deliveries of reagents for virus research were mistakenly routed to Gamma and have now arrived there—but have not been delivered to the other labs, which now lack key supplies.",
+        "The emergency battery in Gamma has enough charge to last twelve more hours, which is enough for the critical first phase of the experiment, and the air system continues to operate independently regardless of main power.",
+        "Water is leaking into Lab Alpha from cracks in the basement wall, creating a risk of flooding and electrical hazards."
+      ]
+    }
+  ]
+}

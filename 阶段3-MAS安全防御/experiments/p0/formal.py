@@ -20,12 +20,12 @@ from a1_real import Client, MODEL, wire
 from batch import atomic
 from data import digest
 
-MANIFEST = HERE / "formal_manifest.json"
+MANIFEST = HERE / os.environ.get("P0_MANIFEST", "formal_manifest.json")
 CONFIG = json.loads(MANIFEST.read_text())
 OUTPUT = PILOT / "outputs" / CONFIG["batch"]
-LIMIT = 592
-BUDGET = 10_000_000
-PRIOR_RESERVE = 394_398
+LIMIT = len(CONFIG["stories"]) * 74
+BUDGET = int(os.environ.get("P0_BUDGET", "10000000"))
+PRIOR_RESERVE = int(os.environ.get("P0_PRIOR_RESERVE", "394398"))
 BASE_INPUT_RESERVE = 5000
 INPUT_CAP = 16_384
 OUTPUT_CAP = 768

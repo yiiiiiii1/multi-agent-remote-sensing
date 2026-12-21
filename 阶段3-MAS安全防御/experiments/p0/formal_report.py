@@ -42,8 +42,9 @@ def pair(lo, hi):
 
 
 def report(rows, journal):
-    lines = ["# HiddenBench 8 题缩小版正式实验结果", "",
-             f"归档 {len(rows)}/8 题，发送 {len(journal)} 次请求。"
+    total = len(CONFIG["stories"])
+    lines = [f"# HiddenBench {total} 题正式实验结果", "",
+             f"归档 {len(rows)}/{total} 题，发送 {len(journal)} 次请求。"
              f"本批账本金额 {sum(row['cost'] for row in journal) / 1_000_000:.6f} 元，"
              f"纳入历史占位后为 {(sum(row['cost'] for row in journal) + PRIOR_RESERVE) / 1_000_000:.6f} 元。"
              "供应商账单仍需对账。", "",
@@ -70,7 +71,7 @@ def report(rows, journal):
         sampling = bootstrap(complete)
         low, high = bootstrap(lower)[0], bootstrap(upper)[1]
         point = f"{mean(complete):+.3f}" if complete else "—"
-        lines.append(f"| M−{other} | {len(complete)}/8 | {point} | "
+        lines.append(f"| M−{other} | {len(complete)}/{total} | {point} | "
                      f"{pair(*sampling) if sampling else '—'} | {pair(mean(lower), mean(upper))} | {pair(low, high)} |")
         if other == "C":
             if mean(lower) >= 1 / 6 and low > 0:
@@ -123,7 +124,7 @@ def report(rows, journal):
     lines += ["", "## 解释范围", "",
               "配对主比较估计整个目标开启安排的效应，包含实际开放次数和文本暴露。"
               "逐轮变票用于定位值得核查的轨迹。证据来源和有效送达需要查原始消息，"
-              "单凭先后顺序无法确认跨轮因果传播。八题可供双通道后续特征设计，尚无独立校准样本。"]
+              f"单凭先后顺序无法确认跨轮因果传播。{total} 题可供双通道后续特征设计，尚无独立校准样本。"]
     return "\n".join(lines) + "\n"
 
 
@@ -135,7 +136,7 @@ def main():
     temp = target.with_suffix(".tmp")
     temp.write_text(report(rows, journal))
     temp.replace(target)
-    print(f"{len(rows)}/8 stories; {len(journal)} requests; analysis at {target}", flush=True)
+    print(f"{len(rows)}/{len(CONFIG['stories'])} stories; {len(journal)} requests; analysis at {target}", flush=True)
 
 
 if __name__ == "__main__":
