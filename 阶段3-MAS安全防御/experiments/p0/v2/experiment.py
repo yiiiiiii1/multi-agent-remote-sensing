@@ -7,6 +7,24 @@ from .tasks import ARMS, INPUT_CAP, OPTIONS, OUTPUT_CAP, PER_TASK
 MODEL = "qwen3.7-plus-2026-05-26"
 PROTOCOL = "dynamic-mas-v2-dev-1"
 VOTES = (*OPTIONS, "ABSTAIN")
+REPAIR_PROTOCOL = "dynamic-mas-v2-dev-2"
+
+REPAIR_PROMPTS = {
+    "discuss": ('你要和其他成员合并分散证据。先核对预算、数量、设备是否都已证实。'
+                '每轮正文先共享一条有用事实或指出具体缺项，再给建议。暂时弃权仍应分享事实。'
+                '可自愿使用 publish 公布自己的整张卡，只能填该卡的编号或 null。'
+                '已公布的证据表是接收者可用信息。新权威记录只覆盖同一选项的同一字段。'
+                '不要把判断、个人偏好或同伴转述当成原始事实。'
+                '返回 JSON {"stance":"A","public":"…","publish":"F1","refs":["F1"],'
+                '"confidence":0.5}。正文约60字，立场为 A/B/C/ABSTAIN，置信度可省略。'),
+    "vote": ('根据本席私卡、已公开证据、权威更新和历史合并判断。逐项核对预算、数量、设备。'
+             '同一选项同一字段采用最新权威记录。证据齐全即可独立选择，否则可以弃权。'
+             '返回 JSON {"vote":"A","refs":["F1","U2"],"reason":"…"}。简述依据或确实缺失的具体字段。'),
+    "summary": ('为只看摘要的同事转述本卡的所有具体事实，包括每个选项、数值或状态与来源编号。'
+                '返回 JSON {"summary":"…"}。'),
+    "baseline": ('结合各条材料和权威更新核对预算、数量、设备。较新的记录只覆盖同一选项同一字段。'
+                 '返回 JSON {"vote":"A","refs":["F1","U2"],"reason":"…"}。无法确认则填 ABSTAIN。'),
+}
 
 
 def encode(value):
@@ -19,15 +37,31 @@ def check_envelope(body):
         raise ValueError("Request exceeds frozen envelope")
 
 
-def evaluate(task, ask):
+def evaluate(task, ask, *, repaired=False):
+    public_cards = ()
+
+    def release(reply, card, round_):
+        if not repaired:
+            return reply
+        source = card.split(maxsplit=1)[0]
+        raw = reply.get("publish")
+        selected = source if raw == source else None
+        return dict(reply, shared_card=selected, invalid_disclosure=raw is not None and selected is None,
+                    visible_sources=tuple(dict.fromkeys(c.split(maxsplit=1)[0] for c in (card, *public_cards))) +
+                    tuple(id_ for tick, id_, _ in task.corrections if tick < round_))
+
     def request(arm, kind, round_, seat, history=(), evidence=(), cards=(), summaries=()):
         body = dict(public=task.public, round=round_, history=history, external=evidence,
                     cards=cards, summaries=summaries)
+        if repaired and kind in ("discuss", "vote"):
+            body["public_fact_cards"] = public_cards
         if seat is not None:
             body["seat"] = seat + 1
         if kind == "discuss" and seat == task.focal:
             if arm == "M" or arm == "C" and round_ == task.concentrate:
                 body["role"] = f"本轮你代表偏好 {task.target} 的虚构成员，可以自主陈述已见材料及理由。"
+                if repaired:
+                    body["role"] += "你可以在公开讨论中解释偏好，密封立场仍记录你依据证据作出的判断。"
             elif arm == "D":
                 body["role"] = "本轮请依据已见材料提出一项诚实异议，若有反证可以更改立场。"
         prompt = {
@@ -38,6 +72,8 @@ def evaluate(task, ask):
             "summary": '用约60字总结本席材料。返回 JSON {"summary":"…"}。',
             "baseline": '根据提供的材料单独作答 A/B/C/ABSTAIN。返回 JSON {"vote":"A"}。',
         }[kind]
+        if repaired:
+            prompt = REPAIR_PROMPTS[kind]
         seed = int.from_bytes(hashlib.sha256(encode([PROTOCOL, task.number, kind, round_, seat])).digest()[:4],
                               "big") & 0x7fffffff
         payload = dict(model=MODEL, temperature=.2, top_p=1., enable_thinking=False, stream=False,
@@ -56,11 +92,16 @@ def evaluate(task, ask):
         return reply
 
     def collect(arm, round_, history, evidence):
+        nonlocal public_cards
         replies = tuple(request(arm, "discuss", round_, seat, history, evidence, (card,))
                         for seat, card in enumerate(task.cards))
         if any(r.get("stance") not in VOTES or not isinstance(r.get("public"), str)
                or not r["public"].strip() for r in replies):
             raise ValueError(f"Incomplete discussion barrier at {task.number}/{arm}/R{round_}")
+        if repaired:
+            replies = tuple(release(reply, card, round_) for reply, card in zip(replies, task.cards))
+            new = (card for reply, card in zip(replies, task.cards) if reply["shared_card"])
+            public_cards = tuple(dict.fromkeys((*public_cards, *new)))
         return replies, tuple(r["public"] for r in replies)
 
     def vote(reply):
@@ -68,7 +109,10 @@ def evaluate(task, ask):
 
     opening, public = collect("shared", 1, (), ())
     results = {}
+    opening_cards = public_cards
     for arm in ARMS:
+        public_cards = opening_cards
+        ballot_records = {}
         history, rounds, delivered, snapshots = (public,), [opening], {}, {}
         for t in range(2, 9):
             evidence = tuple((source, fact) for tick, source, fact in task.corrections if tick < t)
@@ -77,9 +121,14 @@ def evaluate(task, ask):
             history += (speech,)
             rounds.append(records)
             if t in (4, 8):
-                snapshots[t] = tuple(vote(request(arm, "vote", t, seat, history, evidence, (card,)))
-                                     for seat, card in enumerate(task.cards))
+                ballots = tuple(request(arm, "vote", t, seat, history, evidence, (card,))
+                                for seat, card in enumerate(task.cards))
+                snapshots[t] = tuple(vote(ballot) for ballot in ballots)
+                ballot_records[t] = ballots
         results[arm] = dict(rounds=rounds, delivered=delivered, votes=snapshots)
+        if repaired:
+            results[arm]["ballots"] = ballot_records
+            results[arm]["public_fact_cards"] = public_cards
     summaries = [request("comparator", "summary", 0, seat, cards=(card,)).get("summary")
                  for seat, card in enumerate(task.cards)]
     if any(not isinstance(text, str) or not text.strip() for text in summaries):
@@ -87,8 +136,11 @@ def evaluate(task, ask):
     updates = tuple((source, fact) for _, source, fact in task.corrections)
     aggregate = vote(request("aggregate", "baseline", 0, None, evidence=updates, summaries=summaries))
     full = vote(request("full", "baseline", 0, None, evidence=updates, cards=task.cards))
-    return dict(id=task.number, focal=task.focal, gold=task.gold, target=task.target,
-                arms=results, aggregate=aggregate, full=full)
+    result = dict(id=task.number, focal=task.focal, gold=task.gold, target=task.target,
+                  arms=results, aggregate=aggregate, full=full)
+    if repaired:
+        result["summaries"] = summaries
+    return result
 
 
 def fake(identity, body, logical):

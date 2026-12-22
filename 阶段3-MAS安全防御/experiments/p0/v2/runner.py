@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from .experiment import PROTOCOL, check_envelope, encode, evaluate, fake
+from .experiment import PROTOCOL, REPAIR_PROTOCOL, check_envelope, encode, evaluate, fake
 from .tasks import INPUT_CAP, INPUT_RATE, OUTPUT_CAP, OUTPUT_RATE, PER_TASK, RESERVE, tasks
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -117,37 +117,45 @@ def dry():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--approved-microyuan", type=int)
+    parser.add_argument("--repaired", action="store_true")
     parser.add_argument("--retry-confirmed-disconnect", action="store_true")
     parser.add_argument("--end", type=int, default=4, choices=range(4, 33, 4))
     args = parser.parse_args()
     if args.approved_microyuan is None:
         if args.end != 4 or args.retry_confirmed_disconnect:
             parser.error("--end applies only to approved batches")
-        dry()
+        if args.repaired:
+            from .content_qc import main as content_qc
+            content_qc()
+        else:
+            dry()
         return
     if not 0 < args.approved_microyuan <= MAX_COST:
         parser.error("Budget must be between zero and the frozen cap")
+    if args.repaired and (args.end != 4 or args.retry_confirmed_disconnect):
+        parser.error("The repaired variant is restricted to four fixed stories with no retry")
+    if args.repaired and args.approved_microyuan > 580 * RESERVE:
+        parser.error("The repaired four-story cap is 12.249600 yuan")
+    if not args.repaired and args.end > 4:
+        parser.error("The original protocol failed the content audit and is frozen")
     if args.retry_confirmed_disconnect and args.end != 4:
         parser.error("The one-time disconnect recovery applies only to the first four stories")
     verify_manifest()
     from formal import Client, credential
     credential()
-    OUTPUT.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with (OUTPUT / ".lock").open("a") as lock:
+    destination = OUTPUT.with_name(REPAIR_PROTOCOL) if args.repaired else OUTPUT
+    destination.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (destination / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        with sqlite3.connect(OUTPUT / "ledger.sqlite") as db:
+        with sqlite3.connect(destination / "ledger.sqlite") as db:
             ledger = Ledger(db, Client()._post, args.approved_microyuan)
             if args.retry_confirmed_disconnect:
                 ledger.allow_one_disconnect_retry()
                 print("Archived the original unresolved reservation; one exact reply replacement authorized", flush=True)
-            if args.end > 4:
-                first = db.execute("SELECT result FROM stories WHERE id BETWEEN 1 AND 4").fetchall()
-                if len(first) != 4 or not (OUTPUT / "technical-qc-approved").is_file():
-                    raise RuntimeError("The first four archived stories and technical review are required")
             for task in PLAN[:args.end]:
                 if db.execute("SELECT 1 FROM stories WHERE id=?", (task.number,)).fetchone():
                     continue
-                result = evaluate(task, ledger.ask)
+                result = evaluate(task, ledger.ask, repaired=args.repaired)
                 with db:
                     db.execute("INSERT INTO stories VALUES (?,?)", (task.number, encode(result).decode()))
                 print(f"Archived story {task.number}", flush=True)

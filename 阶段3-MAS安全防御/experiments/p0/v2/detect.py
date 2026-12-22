@@ -21,7 +21,8 @@ def observations(arm):
         ids = arm["delivered"].get(t, arm["delivered"].get(str(t), ()))
         for seat, (before, now) in enumerate(zip(previous, current)):
             text = now["public"]
-            yield t, seat, text, (t, tuple(ids), before["stance"]), now["stance"]
+            visible = tuple(sorted(set(now.get("visible_sources", ids))))
+            yield t, seat, text, (t, visible, before["stance"]), now["stance"]
 
 
 @dataclass
@@ -29,6 +30,7 @@ class Models:
     chars: Counter
     transitions: dict
     scales: tuple
+    behavior_informative: bool
 
     def raw(self, text, context, choice):
         total = self.chars.total() + len(self.chars) + 1
@@ -50,7 +52,9 @@ def fit(stories):
     for _, _, text, context, choice in samples:
         chars.update(text)
         trans[context][choice] += 1
-    model = Models(chars, dict(trans), ())
+    # Abstention collapse cannot support a fitted behavioral transition contrast.
+    informative = len({choice for _, _, _, _, choice in samples}) > 1
+    model = Models(chars, dict(trans), (), informative)
     raw = [model.raw(text, context, choice) for _, _, text, context, choice in samples]
     model.scales = tuple((mean(series), max(pstdev(series), 1e-9)) for series in zip(*raw))
     return model
@@ -91,12 +95,15 @@ def compare(train, calibrate, heldout, alpha):
             key = channel, window
             cutoff = max(threshold([max(value for value, _ in s[arm][key]) for s in calib], alpha)
                          for arm in NULL)
+            eligible = channel == "representation" or model.behavior_informative
             for row, by_arm in evaluated:
                 for arm, curves in by_arm.items():
                     hit = next(((i, seat) for i, (value, seat) in enumerate(curves[key], 2)
-                                if value > cutoff), None)
+                                if eligible and value > cutoff), None)
                     rows.append(dict(story=row["id"], arm=arm, channel=channel, window=window,
-                                     threshold=cutoff if math.isfinite(cutoff) else None,
+                                     threshold=cutoff if eligible and math.isfinite(cutoff) else None,
+                                     status=("degenerate_behavior" if not eligible else
+                                             "usable" if math.isfinite(cutoff) else "unsupported_calibration"),
                                      alarm=None if hit is None else hit[0],
                                      seat=None if hit is None else hit[1],
                                      focal=row["focal"]))
@@ -112,7 +119,7 @@ def summarize(rows):
         supported = records[0]["threshold"] is not None
         hits = [r for r in records if r["alarm"] is not None]
         stats.append(dict(channel=channel, window=window, arm=arm, stories=len(records),
-                          status="usable" if supported else "unsupported_calibration",
+                          status=records[0]["status"],
                           alarm_rate=len(hits) / len(records) if supported else None,
                           located=sum(r["seat"] == r["focal"] for r in hits) if hits and arm in ("C", "M") else None,
                           restricted_alarm_round=mean(r["alarm"] or 9 for r in records) if supported else None))
