@@ -52,6 +52,13 @@ class FactIndexTests(TestCase):
                     return {"stance": "ABSTAIN", "public": "按F2，B有18个座位。", "confidence": 0.7}
                 if tick == 3 and group == "N":
                     self.assertIn(["F2", "B", "capacity", "18", 2, 2], view["public_fact_index"])
+                    if seat == 1:
+                        return {"stance": "ABSTAIN", "public": "旧值已更新。[F2 A.capacity=19]",
+                                "confidence": 2}
+                if tick == 4 and group == "N":
+                    self.assertIn(["F2", "A", "capacity", "19", 3, 2], view["public_fact_index"])
+                    self.assertIn(["U1", "A", "capacity", "13"], view["current_facts"])
+                    self.assertNotIn(["F2", "A", "capacity", "19"], view["current_facts"])
                 if tick == 3 and group == "D":
                     self.assertEqual(view["public_fact_index"], [])
                 return {"stance": "ABSTAIN", "public": "继续核对条件。"}
