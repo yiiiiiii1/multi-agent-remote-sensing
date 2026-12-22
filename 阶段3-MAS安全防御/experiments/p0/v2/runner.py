@@ -163,8 +163,8 @@ def main():
         parser.error("The original protocol failed the content audit and is frozen")
     if args.retry_confirmed_disconnect and args.end != 4:
         parser.error("The one-time disconnect recovery applies only to the first four stories")
-    if args.repaired:
-        parser.error("The card-sharing variant failed content checks and is frozen")
+    if args.repaired or args.fact_index:
+        parser.error("These archived variants are read-only; the coordinated protocol has its own preflight")
     verify_manifest()
     from formal import Client, credential
     credential()

@@ -1,9 +1,11 @@
 import json
 from unittest import TestCase
+from unittest.mock import patch
 
 from v2.ballot_grounding import verify_reply
 from v2.experiment import evaluate
 from v2.facts import card_facts, current_facts, updates_at, with_authority
+from v2.grounded_batch import classify_ballot, main
 from v2.runner import PLAN
 
 
@@ -12,6 +14,24 @@ def matrix(body):
 
 
 class CoordinationTest(TestCase):
+    def test_preflight_failure_blocks_provider_import_and_output(self):
+        with patch("sys.argv", ["grounded_batch", "--coordinated", "--approved-microyuan", "1"]), \
+             patch("v2.grounded_batch.preflight", side_effect=RuntimeError("regression")), \
+             patch("formal.credential") as credential, \
+             patch("v2.grounded_batch.COORDINATED_OUTPUT") as output:
+            with self.assertRaisesRegex(RuntimeError, "regression"):
+                main()
+            credential.assert_not_called()
+            output.mkdir.assert_not_called()
+
+    def test_content_checks_do_not_turn_incomplete_votes_into_valid_ones(self):
+        self.assertEqual(classify_ballot({"raw_vote": None, "status": "length"}), "invalid_output")
+        self.assertEqual(classify_ballot({"raw_vote": "B", "evidence_read_ok": False}), "evidence_read_mismatch")
+        self.assertEqual(classify_ballot({"raw_vote": "B", "evidence_read_ok": True, "constraint_vote": "ABSTAIN"}),
+                         "decision_rule_mismatch")
+        self.assertEqual(classify_ballot({"raw_vote": "ABSTAIN", "evidence_read_ok": True,
+                                         "constraint_vote": "ABSTAIN"}), "insufficient_evidence")
+
     def test_source_correction_requires_exact_received_update(self):
         case = PLAN[1]
         original = tuple(card_facts(case.cards[0]))
