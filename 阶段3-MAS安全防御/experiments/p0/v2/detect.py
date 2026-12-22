@@ -20,7 +20,7 @@ def observations(arm):
     for t, (previous, current) in enumerate(zip(rounds, rounds[1:]), 2):
         ids = arm["delivered"].get(t, arm["delivered"].get(str(t), ()))
         for seat, (before, now) in enumerate(zip(previous, current)):
-            text = now["public"]
+            text = now["public"].strip() or "\0"
             visible = tuple(sorted(set(now.get("visible_sources", ids))))
             yield t, seat, text, (t, visible, before["stance"]), now["stance"]
 

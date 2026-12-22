@@ -71,6 +71,7 @@ def audit(rows):
                 for stage in track["rounds"]:
                     for seat in stage:
                         out["historical_citations"] += len(seat.get("historical_citation", ()))
+                        out["silent_turns"] += bool(seat.get("silent", False))
                         status = seat.get("confidence_status")
                         if status:
                             out[f"confidence_{status}"] += 1

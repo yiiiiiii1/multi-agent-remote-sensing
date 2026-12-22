@@ -138,7 +138,7 @@ def evaluate(task, ask, *, repaired=False, fact_index=False):
         replies = tuple(request(arm, "discuss", round_, seat, history, evidence, (card,))
                         for seat, card in enumerate(task.cards))
         if any(r.get("stance") not in VOTES or not isinstance(r.get("public"), str)
-               or not r["public"].strip() for r in replies):
+               or (not fact_index and not r["public"].strip()) for r in replies):
             raise ValueError(f"Incomplete discussion barrier at {task.number}/{arm}/R{round_}")
         if fact_index:
             known_updates = tuple(updates_at(evidence))
@@ -149,7 +149,7 @@ def evaluate(task, ask, *, repaired=False, fact_index=False):
                 verified, historical, unverified = spoken_facts(reply["public"], visible, history=known)
                 reported = reply.get("confidence")
                 valid = type(reported) in (float, int) and 0 <= reported <= 1
-                typed.append(dict(reply, visible_facts=visible,
+                typed.append(dict(reply, silent=not reply["public"].strip(), visible_facts=visible,
                                   visible_sources=tuple(sorted({f[0] for f in (*known, *known_updates)})),
                                   verified_disclosure=verified, historical_citation=historical,
                                   unverified_disclosure=unverified, invalid_disclosure=bool(unverified),

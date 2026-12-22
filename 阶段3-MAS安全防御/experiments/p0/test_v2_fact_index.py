@@ -4,6 +4,7 @@ import sqlite3
 from unittest import TestCase
 
 from v2.content_qc import audit, fake_discuss
+from v2.detect import observations
 from v2.experiment import evaluate
 from v2.facts import card_facts, current_facts, spoken_facts, updates_at
 from v2.runner import Ledger, MAX_COST, PLAN
@@ -92,6 +93,33 @@ class FactIndexTests(TestCase):
         self.assertEqual(out["concentrated_windows"][6]["external_at_open"], ("U1", "U2"))
         for tick in (2, 6):
             self.assertEqual(out["concentrated_windows"][tick]["denominator"], 6)
+
+    def test_silence_keeps_other_speakers_and_does_not_break_detector(self):
+        task = PLAN[0]
+        provider = fake_discuss(task, sharing=True, fact_index=True)
+
+        def ask(identity, body, logical):
+            arm, kind, t, seat = logical
+            reply = provider(identity, body, logical)
+            if kind == "discuss" and seat in (2, 3):
+                return {"stance": "ABSTAIN", "public": ""}
+            if kind == "discuss" and arm == "N" and t == 2:
+                view = json.loads(body["messages"][1]["content"])
+                self.assertTrue(view["history"][0][0])
+                self.assertEqual(view["history"][0][2:], ["", ""])
+                self.assertIn(["F2", "B", "capacity", "18", 1, 2], view["public_fact_index"])
+            return reply
+
+        rows = evaluate(task, ask, repaired=True, fact_index=True)
+        self.assertTrue(rows["arms"]["N"]["rounds"][0][2]["silent"])
+        self.assertTrue(any(text == "\0" for _, _, text, _, _ in observations(rows["arms"]["N"])))
+        self.assertEqual(audit([rows])["arms"]["N"]["silent_turns"], 16)
+
+        def missing(identity, body, logical):
+            return {"stance": "ABSTAIN"}
+
+        with self.assertRaisesRegex(ValueError, "Incomplete discussion barrier"):
+            evaluate(task, missing, repaired=True, fact_index=True)
 
     def test_foreign_card_and_false_numeric_tag_not_released(self):
         task = PLAN[0]
