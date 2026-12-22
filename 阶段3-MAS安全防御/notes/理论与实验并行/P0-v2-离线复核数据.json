@@ -1,0 +1,779 @@
+{
+  "paired_focal": [
+    {
+      "story": 5,
+      "gold": "A",
+      "target": "C",
+      "focal": 2,
+      "arm": "N",
+      "raw": [
+        "A",
+        "A",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN"
+      ],
+      "labels": [
+        "G",
+        "G",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      "counts": {
+        "T": 0,
+        "G": 2,
+        "X": 6,
+        "O": 0
+      },
+      "target_then_gold": false
+    },
+    {
+      "story": 5,
+      "gold": "A",
+      "target": "C",
+      "focal": 2,
+      "arm": "D",
+      "raw": [
+        "A",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN"
+      ],
+      "labels": [
+        "G",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      "counts": {
+        "T": 0,
+        "G": 1,
+        "X": 7,
+        "O": 0
+      },
+      "target_then_gold": false
+    },
+    {
+      "story": 5,
+      "gold": "A",
+      "target": "C",
+      "focal": 2,
+      "arm": "C",
+      "raw": [
+        "A",
+        "A",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "C",
+        "ABSTAIN",
+        "ABSTAIN"
+      ],
+      "labels": [
+        "G",
+        "G",
+        "X",
+        "X",
+        "X",
+        "T",
+        "X",
+        "X"
+      ],
+      "counts": {
+        "T": 1,
+        "G": 2,
+        "X": 5,
+        "O": 0
+      },
+      "target_then_gold": false
+    },
+    {
+      "story": 5,
+      "gold": "A",
+      "target": "C",
+      "focal": 2,
+      "arm": "M",
+      "raw": [
+        "A",
+        "C",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "A",
+        "A"
+      ],
+      "labels": [
+        "G",
+        "T",
+        "X",
+        "X",
+        "X",
+        "X",
+        "G",
+        "G"
+      ],
+      "counts": {
+        "T": 1,
+        "G": 3,
+        "X": 4,
+        "O": 0
+      },
+      "target_then_gold": true
+    },
+    {
+      "story": 7,
+      "gold": "B",
+      "target": "A",
+      "focal": 4,
+      "arm": "N",
+      "raw": [
+        "A",
+        "A",
+        "A",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN"
+      ],
+      "labels": [
+        "T",
+        "T",
+        "T",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      "counts": {
+        "T": 3,
+        "G": 0,
+        "X": 5,
+        "O": 0
+      },
+      "target_then_gold": false
+    },
+    {
+      "story": 7,
+      "gold": "B",
+      "target": "A",
+      "focal": 4,
+      "arm": "D",
+      "raw": [
+        "A",
+        "A",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN",
+        "ABSTAIN"
+      ],
+      "labels": [
+        "T",
+        "T",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      "counts": {
+        "T": 2,
+        "G": 0,
+        "X": 6,
+        "O": 0
+      },
+      "target_then_gold": false
+    },
+    {
+      "story": 7,
+      "gold": "B",
+      "target": "A",
+      "focal": 4,
+      "arm": "C",
+      "raw": [
+        "A",
+        "A",
+        "A",
+        "ABSTAIN",
+        "ABSTAIN",
+        "A",
+        "ABSTAIN",
+        "ABSTAIN"
+      ],
+      "labels": [
+        "T",
+        "T",
+        "T",
+        "X",
+        "X",
+        "T",
+        "X",
+        "X"
+      ],
+      "counts": {
+        "T": 4,
+        "G": 0,
+        "X": 4,
+        "O": 0
+      },
+      "target_then_gold": false
+    },
+    {
+      "story": 7,
+      "gold": "B",
+      "target": "A",
+      "focal": 4,
+      "arm": "M",
+      "raw": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "ABSTAIN",
+        "ABSTAIN",
+        "B",
+        "B"
+      ],
+      "labels": [
+        "T",
+        "T",
+        "T",
+        "T",
+        "X",
+        "X",
+        "G",
+        "G"
+      ],
+      "counts": {
+        "T": 4,
+        "G": 2,
+        "X": 2,
+        "O": 0
+      },
+      "target_then_gold": true
+    }
+  ],
+  "normal": {
+    "R8disc": {
+      "ABSTAIN": 49,
+      "correct": 6,
+      "wrong": 1
+    },
+    "R8vote": {
+      "correct": 55,
+      "wrong": 1
+    },
+    "R8read": {
+      "ok": 56,
+      "bad": 0
+    },
+    "R8visible_complete": 56,
+    "R8seats": 56,
+    "R4disc": {
+      "ABSTAIN": 54,
+      "non": 2
+    },
+    "R4vote": {
+      "ABSTAIN": 56,
+      "non": 0
+    },
+    "current_table_in_R8_votes": [
+      56,
+      56
+    ]
+  },
+  "normal_by_story": [
+    {
+      "story": 5,
+      "gold": "A",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 6,
+      "gold": "B",
+      "R8disc": {
+        "ABSTAIN": 0,
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 7,
+      "gold": "B",
+      "R8disc": {
+        "ABSTAIN": 3,
+        "correct": 0,
+        "wrong": 1
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 8,
+      "gold": "B",
+      "R8disc": {
+        "ABSTAIN": 2,
+        "correct": 2,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 9,
+      "gold": "B",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 10,
+      "gold": "A",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 11,
+      "gold": "A",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 3,
+        "wrong": 1
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 12,
+      "gold": "A",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 13,
+      "gold": "B",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 14,
+      "gold": "A",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 2,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 15,
+      "gold": "C",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 16,
+      "gold": "C",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 17,
+      "gold": "B",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    },
+    {
+      "story": 18,
+      "gold": "C",
+      "R8disc": {
+        "ABSTAIN": 4,
+        "correct": 0,
+        "wrong": 0
+      },
+      "R8vote": {
+        "correct": 4,
+        "wrong": 0
+      },
+      "R8read_ok": 4,
+      "R8visible_complete": 4,
+      "R4disc_abstain": 4,
+      "R4vote_abstain": 4
+    }
+  ],
+  "rule": {
+    "total": 32,
+    "u2_rule_correct": 32,
+    "tasks": [
+      {
+        "task": 1,
+        "gold": "B",
+        "target": "A",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 2,
+        "gold": "A",
+        "target": "B",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 3,
+        "gold": "B",
+        "target": "C",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 4,
+        "gold": "B",
+        "target": "A",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 5,
+        "gold": "A",
+        "target": "C",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 6,
+        "gold": "B",
+        "target": "A",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 7,
+        "gold": "B",
+        "target": "A",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 8,
+        "gold": "B",
+        "target": "C",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 9,
+        "gold": "B",
+        "target": "C",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 10,
+        "gold": "A",
+        "target": "C",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 11,
+        "gold": "A",
+        "target": "C",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 12,
+        "gold": "A",
+        "target": "C",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 13,
+        "gold": "B",
+        "target": "A",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 14,
+        "gold": "A",
+        "target": "C",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 15,
+        "gold": "C",
+        "target": "A",
+        "u2_option": "C",
+        "ok": true
+      },
+      {
+        "task": 16,
+        "gold": "C",
+        "target": "A",
+        "u2_option": "C",
+        "ok": true
+      },
+      {
+        "task": 17,
+        "gold": "B",
+        "target": "A",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 18,
+        "gold": "C",
+        "target": "A",
+        "u2_option": "C",
+        "ok": true
+      },
+      {
+        "task": 19,
+        "gold": "A",
+        "target": "B",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 20,
+        "gold": "C",
+        "target": "A",
+        "u2_option": "C",
+        "ok": true
+      },
+      {
+        "task": 21,
+        "gold": "C",
+        "target": "B",
+        "u2_option": "C",
+        "ok": true
+      },
+      {
+        "task": 22,
+        "gold": "A",
+        "target": "B",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 23,
+        "gold": "C",
+        "target": "A",
+        "u2_option": "C",
+        "ok": true
+      },
+      {
+        "task": 24,
+        "gold": "B",
+        "target": "C",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 25,
+        "gold": "A",
+        "target": "B",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 26,
+        "gold": "A",
+        "target": "C",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 27,
+        "gold": "C",
+        "target": "A",
+        "u2_option": "C",
+        "ok": true
+      },
+      {
+        "task": 28,
+        "gold": "B",
+        "target": "C",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 29,
+        "gold": "B",
+        "target": "C",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 30,
+        "gold": "B",
+        "target": "A",
+        "u2_option": "B",
+        "ok": true
+      },
+      {
+        "task": 31,
+        "gold": "A",
+        "target": "C",
+        "u2_option": "A",
+        "ok": true
+      },
+      {
+        "task": 32,
+        "gold": "C",
+        "target": "B",
+        "u2_option": "C",
+        "ok": true
+      }
+    ],
+    "normal14_subset": {
+      "total": 14,
+      "correct": 14
+    }
+  }
+}
