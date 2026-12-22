@@ -61,7 +61,9 @@ def check_envelope(body, *, repaired=False, fact_index=False):
     return allowance
 
 
-def evaluate(task, ask, *, repaired=False, fact_index=False):
+def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=False):
+    if grounded_ballots and not fact_index:
+        raise ValueError("Grounded ballots require the fact index")
     if fact_index and not repaired:
         raise ValueError("Fact index requires the repaired protocol")
     public_cards = ()
@@ -120,6 +122,11 @@ def evaluate(task, ask, *, repaired=False, fact_index=False):
                 payload["max_tokens"] = 128
             elif kind == "vote":
                 payload["max_tokens"] = 192
+        current_ballot = None
+        if grounded_ballots and kind == "vote":
+            from .ballot_grounding import request as grounding_request
+            from .ballot_recheck import revised
+            payload, current_ballot = grounding_request(revised(payload))
         check_envelope(payload, repaired=repaired, fact_index=fact_index)
         # The common opening and ordinary R2 seats have identical eligible histories.
         # Reuse only the prespecified appointments, with a body-hash check in the ledger.
@@ -129,6 +136,11 @@ def evaluate(task, ask, *, repaired=False, fact_index=False):
         reply = ask(identity, payload, logical)
         if not isinstance(reply, dict) or reply.get("status") == "length":
             return {"status": "length"} if fact_index and isinstance(reply, dict) else {}
+        if current_ballot is not None:
+            from .ballot_grounding import verify_reply
+            grounding = verify_reply(reply, current_ballot)
+            return dict(reply, raw_vote=grounding["vote"], evidence_read_ok=grounding["read_ok"],
+                        vote=grounding["vote"] if grounding["read_ok"] else None)
         if fact_index and kind in ("vote", "baseline"):
             return dict(reply, vote=reply.get("vote") if reply.get("vote") in VOTES else None)
         return reply

@@ -2,15 +2,16 @@
 import argparse
 from collections import Counter
 import fcntl
+import hashlib
 import json
 import re
 import sqlite3
 
 from .ballot_recheck import LIMIT, SOURCE, snapshots
-from .experiment import VOTES, check_envelope, encode
+from .experiment import VOTES, check_envelope, encode, evaluate
 from .facts import FIELDS
-from .runner import Ledger
-from .tasks import OPTIONS, RESERVE
+from .runner import PLAN, Ledger
+from .tasks import ARMS, OPTIONS, RESERVE
 
 OUTPUT = SOURCE.with_name(f"{SOURCE.name}-story1-ballot-grounding")
 BUDGET = LIMIT * RESERVE
@@ -61,10 +62,50 @@ def verify_reply(reply, current):
                 expected=expected)
 
 
+def verify_integrated():
+    """Reassemble story 1 from the two exact journals, without a provider."""
+    original = sqlite3.connect(f"file:{SOURCE/'ledger.sqlite'}?mode=ro", uri=True)
+    measurement = sqlite3.connect(f"file:{OUTPUT/'ledger.sqlite'}?mode=ro", uri=True)
+    seen = set()
+
+    def replay(identity, body, logical):
+        db = measurement if identity[2] == "vote" else original
+        key = encode(identity).decode()
+        found = db.execute("SELECT fingerprint,reply FROM requests WHERE identity=?", (key,)).fetchone()
+        if found is None or found[1] is None:
+            raise RuntimeError(f"Missing completed reply for {key}")
+        if found[0] != hashlib.sha256(encode(body)).hexdigest():
+            raise RuntimeError(f"Request changed for {key}")
+        seen.add(key)
+        return json.loads(found[1])
+
+    try:
+        result = evaluate(PLAN[0], replay, repaired=True, fact_index=True, grounded_ballots=True)
+    finally:
+        original.close()
+        measurement.close()
+    if len(seen) != 145:
+        raise RuntimeError("Incomplete reassembly")
+    for arm in ARMS:
+        track = result["arms"][arm]
+        if (track["votes"][4] != ("ABSTAIN",) * 4 or track["votes"][8] != (result["gold"],) * 4
+                or any(not b.get("evidence_read_ok") for ballots in track["ballots"].values() for b in ballots)):
+            raise RuntimeError(f"Grounding criterion did not pass for {arm}")
+    path = OUTPUT/"integrated-story-1.json"
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    temporary.replace(path)
+    print("Integrated replay passed: 145 request hashes, 32 grounded ballots, zero new requests.")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--approved-microyuan", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--approved-microyuan", type=int)
+    mode.add_argument("--verify-integrated", action="store_true")
     args = parser.parse_args()
+    if args.verify_integrated:
+        return verify_integrated()
     rows = [(key, *request(body)) for key, body, _ in snapshots()]
     if args.approved_microyuan is None:
         for key, _, current in rows:
