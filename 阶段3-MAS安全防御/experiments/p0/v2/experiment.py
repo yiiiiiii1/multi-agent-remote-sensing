@@ -62,7 +62,8 @@ def check_envelope(body, *, repaired=False, fact_index=False):
     return allowance
 
 
-def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=False, coordinated=False):
+def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=False, coordinated=False,
+             arms=ARMS, comparators=True):
     if coordinated and not grounded_ballots:
         raise ValueError("Coordinated disclosure requires grounded measurement")
     if grounded_ballots and not fact_index:
@@ -221,12 +222,12 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
     def vote(reply):
         return reply.get("vote") if reply.get("vote") in VOTES else None
 
-    opening, public = collect("shared", 1, (), ())
+    opening, public = collect("shared", 1, (), ()) if arms else ((), ())
     results = {}
     opening_cards = public_cards
     opening_index = active_index.copy()
     opening_requests = requests_for_facts
-    for arm in ARMS:
+    for arm in arms:
         public_cards = opening_cards
         active_index = opening_index.copy()
         requests_for_facts = opening_requests
@@ -250,6 +251,8 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
                 results[arm]["public_fact_index"] = tuple((*f, *p) for f, p in active_index.items())
             else:
                 results[arm]["public_fact_cards"] = public_cards
+    if not comparators:
+        return dict(id=task.number, focal=task.focal, gold=task.gold, target=task.target, arms=results)
     summaries = [request("comparator", "summary", 0, seat, cards=(card,)).get("summary")
                  for seat, card in enumerate(task.cards)]
     if any(not isinstance(text, str) or not text.strip() for text in summaries):
