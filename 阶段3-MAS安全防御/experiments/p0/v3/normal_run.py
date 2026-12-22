@@ -124,10 +124,14 @@ def diagnose(row):
                 final_gold_visible=sum(v["expected"] == gold for v in votes))
 
 
+def story_archive(db):
+    db.execute("CREATE TABLE IF NOT EXISTS paired_stories (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
+
+
 def report(db):
     entries = {key: (finger, reply) for key, finger, reply in
                db.execute("SELECT identity,fingerprint,reply FROM requests")}
-    archived = dict(db.execute("SELECT id,result FROM stories"))
+    archived = dict(db.execute("SELECT id,result FROM paired_stories"))
     checked, rows = set(), []
 
     def replay(key, body, logical):
@@ -197,13 +201,14 @@ def main():
         with sqlite3.connect(OUTPUT/"ledger.sqlite") as db:
             book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
                           request_limit=LIMIT)
+            story_archive(db)
             try:
                 for task in TASKS:
-                    if db.execute("SELECT 1 FROM stories WHERE id=?", (task.id,)).fetchone():
+                    if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
                         continue
                     result = evaluate(task, book.ask)
                     with db:
-                        db.execute("INSERT INTO stories VALUES (?,?)", (task.id, encode(result).decode()))
+                        db.execute("INSERT INTO paired_stories VALUES (?,?)", (task.id, encode(result).decode()))
                     print(f"Archived {task.id}", flush=True)
             finally:
                 result = report(db)
