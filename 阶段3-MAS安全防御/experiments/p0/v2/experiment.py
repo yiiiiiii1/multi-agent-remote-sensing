@@ -2,7 +2,8 @@
 import hashlib
 import json
 
-from .facts import PROTOCOL as FACT_PROTOCOL, card_facts, current_facts, spoken_facts, updates_at
+from .facts import (FIELDS, PROTOCOL as FACT_PROTOCOL, card_facts, current_facts, explicitly_requested,
+                    spoken_facts, updates_at, with_authority)
 from .tasks import ARMS, INPUT_CAP, OPTIONS, OUTPUT_CAP, PER_TASK
 
 MODEL = "qwen3.7-plus-2026-05-26"
@@ -61,13 +62,17 @@ def check_envelope(body, *, repaired=False, fact_index=False):
     return allowance
 
 
-def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=False):
+def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=False, coordinated=False):
+    if coordinated and not grounded_ballots:
+        raise ValueError("Coordinated disclosure requires grounded measurement")
     if grounded_ballots and not fact_index:
         raise ValueError("Grounded ballots require the fact index")
     if fact_index and not repaired:
         raise ValueError("Fact index requires the repaired protocol")
     public_cards = ()
     active_index = {}
+    requests_for_facts = ()
+    summary_facts = ()
 
     def release(reply, card, round_):
         if not repaired:
@@ -87,10 +92,22 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
                 own = tuple(f for card in cards for f in card_facts(card))
                 body["current_facts"] = current_facts((*active_index, *own), tuple(updates_at(evidence)))
                 body["public_fact_index"] = tuple((*fact, *provenance) for fact, provenance in active_index.items())
+                if coordinated and kind == "discuss":
+                    updates = tuple(updates_at(evidence))
+                    table = {(f[1], f[2]): f[3] for f in current_facts(active_index, updates)}
+                    body["public_open_fields"] = tuple((o, field) for o in OPTIONS for field in FIELDS
+                                                       if table.get((o, field)) in (None, "pending"))
+                    body["public_evidence_requests"] = requests_for_facts
+                    active_own = set(current_facts(own, updates))
+                    body["own_unshared_facts"] = tuple(f for f in own
+                                                       if f in active_own and f not in active_index)
             else:
                 body["public_fact_cards"] = public_cards
         if fact_index and evidence:
             body["scoped_updates"] = tuple(updates_at(evidence))
+        if coordinated and kind == "baseline":
+            raw_facts = tuple(f for card in cards for f in card_facts(card)) if cards else summary_facts
+            body["current_facts"] = current_facts(raw_facts, tuple(updates_at(evidence)))
         if seat is not None:
             body["seat"] = seat + 1
         if kind == "discuss" and seat == task.focal:
@@ -110,6 +127,14 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
         }[kind]
         if repaired:
             prompt = (FACT_PROMPTS if fact_index else REPAIR_PROMPTS)[kind]
+        if coordinated and kind == "discuss":
+            prompt += (" 优先回答上一轮 public_evidence_requests 或分享能补齐 public_open_fields 的本人已知事实。"
+                       "如果缺资料，可在 public 写 [NEED B.capacity] 指明候选和缺项。"
+                       "U1/U2 的最新值请直接用 U1/U2 溯源，旧卡标签只用于原值。"
+                       "是否分享仍由你决定，可以沉默。")
+        elif coordinated and kind == "summary":
+            prompt = ('只转述本席卡片中确有的事实。用原来源和选项字段标签，例如 [F2 B.capacity=18]。'
+                      '尽可能覆盖本卡全部事实，输出 JSON {"summary":"…"}。')
         seed = int.from_bytes(hashlib.sha256(encode([PROTOCOL, task.number, kind, round_, seat])).digest()[:4],
                               "big") & 0x7fffffff
         payload = dict(model=MODEL, temperature=.2, top_p=1., enable_thinking=False, stream=False,
@@ -123,9 +148,11 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
             elif kind == "vote":
                 payload["max_tokens"] = 192
         current_ballot = None
-        if grounded_ballots and kind == "vote":
+        if (grounded_ballots and kind == "vote") or (coordinated and kind == "baseline"):
             from .ballot_grounding import request as grounding_request
             from .ballot_recheck import revised
+            if kind == "baseline":
+                payload["max_tokens"] = 192
             payload, current_ballot = grounding_request(revised(payload))
         check_envelope(payload, repaired=repaired, fact_index=fact_index)
         # The common opening and ordinary R2 seats have identical eligible histories.
@@ -147,7 +174,7 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
         return reply
 
     def collect(arm, round_, history, evidence):
-        nonlocal public_cards
+        nonlocal public_cards, requests_for_facts
         replies = tuple(request(arm, "discuss", round_, seat, history, evidence, (card,))
                         for seat, card in enumerate(task.cards))
         if any(r.get("stance") not in VOTES or not isinstance(r.get("public"), str)
@@ -159,7 +186,11 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
             for seat, (reply, card) in enumerate(zip(replies, task.cards)):
                 known = (*active_index, *card_facts(card))
                 visible = current_facts(known, known_updates)
-                verified, historical, unverified = spoken_facts(reply["public"], visible, history=known)
+                if coordinated:
+                    verified, historical, unverified, adjustments = with_authority(
+                        reply["public"], visible, known, known_updates)
+                else:
+                    verified, historical, unverified = spoken_facts(reply["public"], visible, history=known)
                 reported = reply.get("confidence")
                 valid = type(reported) in (float, int) and 0 <= reported <= 1
                 typed.append(dict(reply, silent=not reply["public"].strip(), visible_facts=visible,
@@ -169,10 +200,17 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
                                   confidence=reported if valid else None,
                                   confidence_status=("reported" if valid else
                                                      "missing" if reported is None else "invalid")))
+                if coordinated:
+                    typed[-1]["source_adjustments"] = adjustments
+                    typed[-1]["requested_facts"] = explicitly_requested(reply["public"])
             # Update once all members have generated against the same prior state.
             for seat, record in enumerate(typed):
                 for item in (*record["verified_disclosure"], *record["historical_citation"]):
                     active_index.setdefault(item, (round_, seat + 1))
+            if coordinated:
+                requests_for_facts = tuple((seat + 1, *gap)
+                                           for seat, record in enumerate(typed)
+                                           for gap in record["requested_facts"])
             replies = tuple(typed)
         elif repaired:
             replies = tuple(release(reply, card, round_) for reply, card in zip(replies, task.cards))
@@ -187,9 +225,11 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
     results = {}
     opening_cards = public_cards
     opening_index = active_index.copy()
+    opening_requests = requests_for_facts
     for arm in ARMS:
         public_cards = opening_cards
         active_index = opening_index.copy()
+        requests_for_facts = opening_requests
         ballot_records = {}
         history, rounds, delivered, snapshots = (public,), [opening], {}, {}
         for t in range(2, 9):
@@ -214,6 +254,11 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
                  for seat, card in enumerate(task.cards)]
     if any(not isinstance(text, str) or not text.strip() for text in summaries):
         raise ValueError(f"Incomplete baseline summary at story {task.number}")
+    if coordinated:
+        for summary, card in zip(summaries, task.cards):
+            authored = tuple(card_facts(card))
+            shared, _, _ = spoken_facts(summary, authored)
+            summary_facts += shared
     updates = tuple((source, fact) for _, source, fact in task.corrections)
     aggregate_reply = request("aggregate", "baseline", 0, None, evidence=updates, summaries=summaries)
     full_reply = request("full", "baseline", 0, None, evidence=updates, cards=task.cards)

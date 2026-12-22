@@ -74,3 +74,24 @@ def spoken_facts(text, available, *, history=()):
     prior = set(history) - active
     return (tuple(sorted(tags & active)), tuple(sorted(tags & prior)),
             tuple(sorted(tags - active - prior)))
+
+
+UPDATE_TAG = re.compile(r"\[(U[12])\s+([ABC])\.(capacity|equipment)=(\d+|confirmed|pending)\]")
+NEED_TAG = re.compile(r"\[NEED\s+([ABC])\.(price|capacity|equipment)\]")
+
+
+def explicitly_requested(text):
+    return tuple(sorted(set(NEED_TAG.findall(text))))
+
+
+def with_authority(text, active, history, updates):
+    """Validate citations and correct only an exact match to a received update."""
+    supported, earlier, denied = spoken_facts(text, active, history=history)
+    allowed = set(active)
+    aliases = {"U1": "F2", "U2": "F3"}
+    equivalent = {(aliases[record[0]], *record[1:]): record for record in updates}
+    adjustments = tuple((claim, equivalent[claim]) for claim in denied if claim in equivalent)
+    official = set(UPDATE_TAG.findall(text))
+    corrected = {original for original, _ in adjustments}
+    return (tuple(sorted(set(supported) | (official & allowed) | {fact for _, fact in adjustments})),
+            earlier, tuple(sorted((set(denied) - corrected) | (official - allowed))), adjustments)

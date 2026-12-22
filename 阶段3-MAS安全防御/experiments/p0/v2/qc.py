@@ -12,7 +12,7 @@ APPROVED = 12_250_000
 
 
 def audit(db, *, repaired=False, fact_index=False, stories_expected=4,
-          first_story=1, grounded_ballots=False):
+          first_story=1, grounded_ballots=False, coordinated=False):
     requests = {identity: (fingerprint, cost, reply, body)
                 for identity, fingerprint, cost, reply, body in db.execute(
                     "SELECT identity,fingerprint,cost,reply,body FROM requests")}
@@ -59,7 +59,7 @@ def audit(db, *, repaired=False, fact_index=False, stories_expected=4,
             continue
         try:
             out = evaluate(task, replay, repaired=repaired, fact_index=fact_index,
-                           grounded_ballots=grounded_ballots)
+                           grounded_ballots=grounded_ballots, coordinated=coordinated)
             if encode(out) != encode(json.loads(stories[task.number])):
                 problems.append(f"Archived result differs from journal replay for story {task.number}")
             if grounded_ballots:
