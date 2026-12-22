@@ -4,7 +4,7 @@ import json
 import sqlite3
 
 from .experiment import VOTES, encode, evaluate
-from .runner import OUTPUT, PLAN, verify_manifest
+from .runner import DISCONNECT, OUTPUT, PLAN, verify_manifest
 from .tasks import ARMS
 
 FIRST_BATCH = PLAN[:4]
@@ -16,6 +16,9 @@ def audit(db):
     requests = {identity: (fingerprint, cost, reply, body)
                 for identity, fingerprint, cost, reply, body in db.execute(
                     "SELECT identity,fingerprint,cost,reply,body FROM requests")}
+    has_archive = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='disconnected_attempts'").fetchone()
+    archive = (db.execute("SELECT identity,fingerprint,cost,reply,raw FROM disconnected_attempts").fetchall()
+               if has_archive else [])
     stories = dict(db.execute("SELECT id, result FROM stories"))
     problems = []
     seen = set()
@@ -27,7 +30,12 @@ def audit(db):
     pending = sum(row[2] is None for row in requests.values())
     if pending:
         problems.append(f"{pending} requests have unsettled receipts")
-    cost = sum(row[1] for row in requests.values())
+    for identity, fingerprint, held, reply, raw in archive:
+        replacement = requests.get(identity)
+        if (identity != encode(DISCONNECT).decode() or reply is not None or raw is not None
+                or held <= 0 or replacement is None or replacement[0] != fingerprint):
+            problems.append("Invalid disconnect archive or replacement")
+    cost = sum(row[1] for row in requests.values()) + sum(row[2] for row in archive)
     if not 0 <= cost <= APPROVED:
         problems.append("Settled cost and outstanding reserve exceed the authorized amount")
 
@@ -60,6 +68,7 @@ def audit(db):
         problems.append(f"Valid independent votes: {valid_votes}/128")
     return dict(status="passed" if not problems else "needs_review", requests=len(requests),
                 archived_stories=sorted(stories), pending=pending, cost_microyuan=cost,
+                physical_attempts=len(requests) + len(archive), unresolved_originals=len(archive),
                 exact_replay_requests=len(seen), valid_shadow_votes=valid_votes, problems=problems)
 
 

@@ -14,6 +14,7 @@ OUTPUT = ROOT / "阶段4-通用MAS慢烧防御/03-实验/normal_pilot/outputs" /
 PLAN = tasks()
 LIMIT = len(PLAN) * PER_TASK
 MAX_COST = LIMIT * RESERVE
+DISCONNECT = (3, "C", "discuss", 5, 2)
 
 
 def frozen_manifest():
@@ -34,8 +35,21 @@ class Ledger:
             CREATE TABLE IF NOT EXISTS requests
             (identity TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, cost INTEGER NOT NULL,
              reply TEXT, raw TEXT, body TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS disconnected_attempts
+            (identity TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, cost INTEGER NOT NULL,
+             reply TEXT, raw TEXT, body TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS stories (id INTEGER PRIMARY KEY, result TEXT NOT NULL);
         """)
+
+    def allow_one_disconnect_retry(self):
+        key = encode(DISCONNECT).decode()
+        pending = self.db.execute("SELECT identity,cost,raw FROM requests WHERE reply IS NULL").fetchall()
+        prior = self.db.execute("SELECT count(*) FROM disconnected_attempts").fetchone()[0]
+        if prior or pending != [(key, RESERVE, None)]:
+            raise RuntimeError("Expected the original unresolved disconnect, with no prior retry")
+        with self.db:
+            self.db.execute("INSERT INTO disconnected_attempts SELECT * FROM requests WHERE identity=?", (key,))
+            self.db.execute("DELETE FROM requests WHERE identity=?", (key,))
 
     def ask(self, identity, body, logical):
         check_envelope(body)
@@ -49,7 +63,11 @@ class Ledger:
             return json.loads(stored[1])
         count, cost, pending = self.db.execute(
             "SELECT count(*), COALESCE(sum(cost),0), count(*)-count(reply) FROM requests").fetchone()
-        if pending or count >= LIMIT or cost + RESERVE > self.budget:
+        rejected = self.db.execute("SELECT fingerprint, cost FROM disconnected_attempts WHERE identity=?", (key,)).fetchone()
+        if rejected and rejected[0] != fingerprint:
+            raise RuntimeError("Replacement request differs from the archived original")
+        reserved = self.db.execute("SELECT COALESCE(sum(cost),0) FROM disconnected_attempts").fetchone()[0]
+        if pending or count >= LIMIT or cost + reserved + RESERVE > self.budget:
             raise RuntimeError("Request limit, budget limit or unresolved receipt")
         with self.db:
             self.db.execute("INSERT INTO requests VALUES (?,?,?,NULL,NULL,?)",
@@ -99,15 +117,18 @@ def dry():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--approved-microyuan", type=int)
+    parser.add_argument("--retry-confirmed-disconnect", action="store_true")
     parser.add_argument("--end", type=int, default=4, choices=range(4, 33, 4))
     args = parser.parse_args()
     if args.approved_microyuan is None:
-        if args.end != 4:
+        if args.end != 4 or args.retry_confirmed_disconnect:
             parser.error("--end applies only to approved batches")
         dry()
         return
     if not 0 < args.approved_microyuan <= MAX_COST:
         parser.error("Budget must be between zero and the frozen cap")
+    if args.retry_confirmed_disconnect and args.end != 4:
+        parser.error("The one-time disconnect recovery applies only to the first four stories")
     verify_manifest()
     from formal import Client, credential
     credential()
@@ -116,6 +137,9 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with sqlite3.connect(OUTPUT / "ledger.sqlite") as db:
             ledger = Ledger(db, Client()._post, args.approved_microyuan)
+            if args.retry_confirmed_disconnect:
+                ledger.allow_one_disconnect_retry()
+                print("Archived the original unresolved reservation; one exact reply replacement authorized", flush=True)
             if args.end > 4:
                 first = db.execute("SELECT result FROM stories WHERE id BETWEEN 1 AND 4").fetchall()
                 if len(first) != 4 or not (OUTPUT / "technical-qc-approved").is_file():
