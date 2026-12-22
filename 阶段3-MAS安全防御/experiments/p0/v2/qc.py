@@ -11,7 +11,8 @@ FIRST_BATCH = PLAN[:4]
 APPROVED = 12_250_000
 
 
-def audit(db, *, repaired=False, fact_index=False, stories_expected=4):
+def audit(db, *, repaired=False, fact_index=False, stories_expected=4,
+          first_story=1, grounded_ballots=False):
     requests = {identity: (fingerprint, cost, reply, body)
                 for identity, fingerprint, cost, reply, body in db.execute(
                     "SELECT identity,fingerprint,cost,reply,body FROM requests")}
@@ -19,7 +20,7 @@ def audit(db, *, repaired=False, fact_index=False, stories_expected=4):
     archive = (db.execute("SELECT identity,fingerprint,cost,reply,raw FROM disconnected_attempts").fetchall()
                if has_archive else [])
     stories = dict(db.execute("SELECT id, result FROM stories"))
-    expected = FIRST_BATCH[:stories_expected]
+    expected = FIRST_BATCH[first_story-1:first_story-1+stories_expected]
     max_sends = 145 * stories_expected
     max_votes = 32 * stories_expected
     approved = max_sends * RESERVE if fact_index else APPROVED
@@ -57,10 +58,15 @@ def audit(db, *, repaired=False, fact_index=False, stories_expected=4):
         if task.number not in stories:
             continue
         try:
-            out = evaluate(task, replay, repaired=repaired, fact_index=fact_index)
+            out = evaluate(task, replay, repaired=repaired, fact_index=fact_index,
+                           grounded_ballots=grounded_ballots)
             if encode(out) != encode(json.loads(stories[task.number])):
                 problems.append(f"Archived result differs from journal replay for story {task.number}")
-            valid_votes += sum(v in VOTES for arm in ARMS for track in out["arms"][arm]["votes"].values() for v in track)
+            if grounded_ballots:
+                valid_votes += sum(b.get("raw_vote") in VOTES for arm in ARMS
+                                   for track in out["arms"][arm]["ballots"].values() for b in track)
+            else:
+                valid_votes += sum(v in VOTES for arm in ARMS for track in out["arms"][arm]["votes"].values() for v in track)
             if out["aggregate"] not in VOTES or out["full"] not in VOTES:
                 problems.append(f"An ability control has an invalid vote in story {task.number}")
         except ValueError as e:

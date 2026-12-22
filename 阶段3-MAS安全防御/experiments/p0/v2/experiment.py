@@ -140,6 +140,7 @@ def evaluate(task, ask, *, repaired=False, fact_index=False, grounded_ballots=Fa
             from .ballot_grounding import verify_reply
             grounding = verify_reply(reply, current_ballot)
             return dict(reply, raw_vote=grounding["vote"], evidence_read_ok=grounding["read_ok"],
+                        constraint_vote=grounding["expected"],
                         vote=grounding["vote"] if grounding["read_ok"] else None)
         if fact_index and kind in ("vote", "baseline"):
             return dict(reply, vote=reply.get("vote") if reply.get("vote") in VOTES else None)
