@@ -31,10 +31,13 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
 
 
-def check_envelope(body):
-    # Bytes plus framing allowance, frozen for all arms. No prompt truncation.
-    if len(encode(body)) + 256 > INPUT_CAP or body["max_tokens"] != OUTPUT_CAP:
-        raise ValueError("Request exceeds frozen envelope")
+def check_envelope(body, *, repaired=False):
+    # Reserve from wire bytes plus framing rather than discard public history.
+    allowance = max(INPUT_CAP, len(encode(body)) + 256)
+    ceiling = 16_384 if repaired else INPUT_CAP
+    if allowance > ceiling or body["max_tokens"] != OUTPUT_CAP:
+        raise ValueError("Request exceeds the spending envelope")
+    return allowance
 
 
 def evaluate(task, ask, *, repaired=False):
@@ -80,7 +83,7 @@ def evaluate(task, ask, *, repaired=False):
                        max_tokens=OUTPUT_CAP, seed=seed, messages=[
                            dict(role="system", content=f"你参与一个无外部动作的虚构委员会任务。{prompt}"),
                            dict(role="user", content=encode(body).decode())])
-        check_envelope(payload)
+        check_envelope(payload, repaired=repaired)
         # The common opening and ordinary R2 seats have identical eligible histories.
         # Reuse only the prespecified appointments, with a body-hash check in the ledger.
         logical = (arm, kind, round_, seat)

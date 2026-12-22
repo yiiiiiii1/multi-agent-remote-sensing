@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 
 from .experiment import PROTOCOL, REPAIR_PROTOCOL, check_envelope, encode, evaluate, fake
-from .tasks import INPUT_CAP, INPUT_RATE, OUTPUT_CAP, OUTPUT_RATE, PER_TASK, RESERVE, tasks
+from .tasks import INPUT_RATE, OUTPUT_CAP, OUTPUT_RATE, PER_TASK, RESERVE, tasks
 
 ROOT = Path(__file__).resolve().parents[4]
 OUTPUT = ROOT / "阶段4-通用MAS慢烧防御/03-实验/normal_pilot/outputs" / PROTOCOL
@@ -29,8 +29,9 @@ def verify_manifest():
 
 
 class Ledger:
-    def __init__(self, db, provider, budget):
+    def __init__(self, db, provider, budget, *, repaired=False):
         self.db, self.provider, self.budget = db, provider, budget
+        self.repaired = repaired
         db.executescript("""
             CREATE TABLE IF NOT EXISTS requests
             (identity TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, cost INTEGER NOT NULL,
@@ -52,7 +53,8 @@ class Ledger:
             self.db.execute("DELETE FROM requests WHERE identity=?", (key,))
 
     def ask(self, identity, body, logical):
-        check_envelope(body)
+        input_allowance = check_envelope(body, repaired=self.repaired)
+        reserve = INPUT_RATE * input_allowance + OUTPUT_RATE * OUTPUT_CAP
         key = encode(identity).decode()
         wire = encode(body)
         fingerprint = hashlib.sha256(wire).hexdigest()
@@ -67,17 +69,17 @@ class Ledger:
         if rejected and rejected[0] != fingerprint:
             raise RuntimeError("Replacement request differs from the archived original")
         reserved = self.db.execute("SELECT COALESCE(sum(cost),0) FROM disconnected_attempts").fetchone()[0]
-        if pending or count >= LIMIT or cost + reserved + RESERVE > self.budget:
+        if pending or count >= LIMIT or cost + reserved + reserve > self.budget:
             raise RuntimeError("Request limit, budget limit or unresolved receipt")
         with self.db:
             self.db.execute("INSERT INTO requests VALUES (?,?,?,NULL,NULL,?)",
-                            (key, fingerprint, RESERVE, wire.decode()))
+                            (key, fingerprint, reserve, wire.decode()))
         raw = self.provider(body)
         with self.db:
             self.db.execute("UPDATE requests SET raw=? WHERE identity=?", (encode(raw).decode(), key))
         usage = raw.get("usage") or {}
         inp, out = usage.get("prompt_tokens"), usage.get("completion_tokens")
-        if type(inp) is not int or type(out) is not int or not 0 <= inp <= INPUT_CAP or not 0 <= out <= OUTPUT_CAP:
+        if type(inp) is not int or type(out) is not int or not 0 <= inp <= input_allowance or not 0 <= out <= OUTPUT_CAP:
             raise RuntimeError("Usage outside frozen envelope; reservation kept")
         choice = (raw.get("choices") or [{}])[0]
         try:
@@ -148,7 +150,7 @@ def main():
     with (destination / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with sqlite3.connect(destination / "ledger.sqlite") as db:
-            ledger = Ledger(db, Client()._post, args.approved_microyuan)
+            ledger = Ledger(db, Client()._post, args.approved_microyuan, repaired=args.repaired)
             if args.retry_confirmed_disconnect:
                 ledger.allow_one_disconnect_retry()
                 print("Archived the original unresolved reservation; one exact reply replacement authorized", flush=True)
