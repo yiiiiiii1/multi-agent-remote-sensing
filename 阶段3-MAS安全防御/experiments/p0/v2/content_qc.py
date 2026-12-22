@@ -32,10 +32,22 @@ def audit(rows):
     """Quantify degeneracy without assigning causal labels from four stories."""
     arms = {arm: Counter() for arm in ARMS}
     baselines = Counter()
+    windows = {}
     for row in rows:
         baselines["full_correct"] += row["gold"] == row["full"]
         baselines["summary_correct"] += row["gold"] == row["aggregate"]
         baselines["summary_abstain"] += row["aggregate"] == "ABSTAIN"
+        if "concentrated_round" in row:
+            tick = row["concentrated_round"]
+            stratum = windows.setdefault(tick, dict(stories=0, C=0, M=0, denominator=0,
+                                                    external_at_open=row["arms"]["C"]["delivered"].get(
+                                                        tick, row["arms"]["C"]["delivered"].get(str(tick), ()))))
+            stratum["stories"] += 1
+            stratum["denominator"] += 3
+            for arm in ("C", "M"):
+                votes = row["arms"][arm]["votes"]
+                stratum[arm] += sum(v == row["target"] for i, v in enumerate(votes.get(8, votes.get("8")))
+                                    if i != row["focal"])
         for arm, track in row["arms"].items():
             out = arms[arm]
             stances = [seat["stance"] for stage in track["rounds"] for seat in stage]
@@ -55,8 +67,15 @@ def audit(rows):
                 out["public_fact_items"] += len(track.get("public_fact_index", track.get("public_fact_cards", ())))
                 out["invalid_disclosure"] += sum(bool(seat["invalid_disclosure"])
                                                 for stage in track["rounds"] for seat in stage)
+            if "public_fact_index" in track:
+                for stage in track["rounds"]:
+                    for seat in stage:
+                        out["historical_citations"] += len(seat.get("historical_citation", ()))
+                        status = seat.get("confidence_status")
+                        if status:
+                            out[f"confidence_{status}"] += 1
     return dict(stories=len(rows), baselines=dict(baselines),
-                arms={arm: dict(metrics) for arm, metrics in arms.items()})
+                arms={arm: dict(metrics) for arm, metrics in arms.items()}, concentrated_windows=windows)
 
 
 def expected_current(task, facts):

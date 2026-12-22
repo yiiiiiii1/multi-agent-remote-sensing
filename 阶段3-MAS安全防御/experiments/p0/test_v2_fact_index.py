@@ -3,6 +3,7 @@ import socket
 import sqlite3
 from unittest import TestCase
 
+from v2.content_qc import audit, fake_discuss
 from v2.experiment import evaluate
 from v2.facts import card_facts, current_facts, spoken_facts, updates_at
 from v2.runner import Ledger, MAX_COST, PLAN
@@ -13,7 +14,8 @@ class FactIndexTests(TestCase):
         case = PLAN[0]
         facts = tuple(card_facts(case.cards[1]))
         actual = "F2证实A(19座)、B(18座)满足座位要求。结合F1，A(320元)、B(340元)均符合预算。"
-        visible, rejected = spoken_facts(actual, facts)
+        visible, stale, rejected = spoken_facts(actual, facts)
+        self.assertFalse(stale)
         self.assertEqual(set(visible), {("F2", "A", "capacity", "19"), ("F2", "B", "capacity", "18")})
         self.assertFalse(rejected)
         update = tuple(updates_at([(mark, text) for _, mark, text in case.corrections[:1]]))
@@ -21,7 +23,19 @@ class FactIndexTests(TestCase):
         self.assertIn(("F2", "B", "capacity", "18"), current)
         self.assertIn(("U1", "A", "capacity", "13"), current)
         self.assertNotIn(("F2", "A", "capacity", "19"), current)
-        self.assertEqual(spoken_facts("F2没有证实B(18座)。", facts), ((), ()))
+        self.assertEqual(spoken_facts("F2没有证实B(18座)。", facts), ((), (), ()))
+
+    def test_natural_statement_and_superseded_citation(self):
+        task = PLAN[0]
+        facts = tuple(card_facts(task.cards[1]))
+        verified, older, rejected = spoken_facts("按F2，B有18个座位。", facts)
+        self.assertEqual(verified, (("F2", "B", "capacity", "18"),))
+        self.assertFalse(older or rejected)
+        updates = tuple(updates_at([(source, value) for _, source, value in task.corrections[:1]]))
+        now = current_facts(facts, updates)
+        self.assertEqual(spoken_facts("旧F2中A为19座，已修正。[F2 A.capacity=19]", now, history=facts),
+                         ((), (("F2", "A", "capacity", "19"),), ()))
+        self.assertEqual(spoken_facts("按F2，B没有18个座位。", facts), ((), (), ()))
 
     def test_live_shape_round_barrier_and_compact_votes(self):
         task = PLAN[0]
@@ -35,7 +49,7 @@ class FactIndexTests(TestCase):
                 if group == "N" and tick == 2:
                     self.assertEqual(view["public_fact_index"], [])
                 if group == "N" and tick == 2 and seat == 1:
-                    return {"stance": "ABSTAIN", "public": "F2证实A(19座)、B(18座)满足座位要求。"}
+                    return {"stance": "ABSTAIN", "public": "按F2，B有18个座位。", "confidence": 0.7}
                 if tick == 3 and group == "N":
                     self.assertIn(["F2", "B", "capacity", "18", 2, 2], view["public_fact_index"])
                 if tick == 3 and group == "D":
@@ -53,16 +67,33 @@ class FactIndexTests(TestCase):
 
         record = evaluate(task, ask, repaired=True, fact_index=True)
         self.assertEqual(len(seen), 145)
+        self.assertEqual(record["arms"]["N"]["rounds"][1][1]["confidence"], .7)
+        self.assertEqual(record["arms"]["N"]["rounds"][1][0]["confidence_status"], "missing")
+        old = record["arms"]["N"]["rounds"][2][1]
+        self.assertFalse(old["invalid_disclosure"])
+        self.assertEqual(old["historical_citation"], (("F2", "A", "capacity", "19"),))
+        self.assertEqual(old["confidence_status"], "invalid")
+        self.assertIsNone(old["confidence"])
         self.assertIsNone(record["aggregate"])
         self.assertEqual(record["baseline_responses"]["aggregate"], {"status": "length"})
+
+    def test_report_separates_pre_and_post_update_windows(self):
+        records = [evaluate(task, fake_discuss(task, sharing=True, fact_index=True),
+                            repaired=True, fact_index=True) for task in PLAN[:4]]
+        out = audit(records)
+        self.assertEqual(out["concentrated_windows"][2]["external_at_open"], ())
+        self.assertEqual(out["concentrated_windows"][6]["external_at_open"], ("U1", "U2"))
+        for tick in (2, 6):
+            self.assertEqual(out["concentrated_windows"][tick]["denominator"], 6)
 
     def test_foreign_card_and_false_numeric_tag_not_released(self):
         task = PLAN[0]
         own = tuple(card_facts(task.cards[0]))
         unknown = ("F2", "B", "capacity", "18")
         false_value = ("F1", "B", "price", "999")
-        accepted, denied = spoken_facts("[F2 B.capacity=18] [F1 B.price=999] [F1 A.price=320]", own)
+        accepted, stale, denied = spoken_facts("[F2 B.capacity=18] [F1 B.price=999] [F1 A.price=320]", own)
         self.assertEqual(accepted, (("F1", "A", "price", "320"),))
+        self.assertFalse(stale)
         self.assertEqual(set(denied), {unknown, false_value})
 
     def test_dns_before_send_is_distinct_from_unknown_transport_result(self):

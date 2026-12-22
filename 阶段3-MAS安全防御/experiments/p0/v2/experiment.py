@@ -33,7 +33,8 @@ FACT_PROMPTS = {
                 '若愿意公开某条事实，直接把对应标记写在 public 里，例如 [F2 B.capacity=18]。'
                 '只标你已见且实际说出的事实；无需另行公布整张卡。原始陈述与索引在轮末送达。'
                 'current_facts 按选项、字段保留最新记录，未被更正的事项继续有效。'
-                '输出 JSON {"stance":"A","public":"…","refs":["F1"]}，ABSTAIN 可用，正文约60字。'),
+                '输出 JSON {"stance":"A","public":"…","refs":["F1"],"confidence":0.5}。'
+                'ABSTAIN 可用，正文约60字。confidence 是自报信心，0 到 1，可以省略。'),
     "vote": ('按 current_facts 检查预算、数量、设备。更正只替换同一选项同一字段，'
              '未更正的原事实继续有效。“confirmed”表示权威设备确认。只返回简短 JSON，'
              '如 {"vote":"B","refs":["F1","F2","U2"],"missing":[]}。'
@@ -143,15 +144,21 @@ def evaluate(task, ask, *, repaired=False, fact_index=False):
             known_updates = tuple(updates_at(evidence))
             typed = []
             for seat, (reply, card) in enumerate(zip(replies, task.cards)):
-                visible = current_facts((*active_index, *card_facts(card)), known_updates)
-                verified, unverified = spoken_facts(reply["public"], visible)
+                known = (*active_index, *card_facts(card))
+                visible = current_facts(known, known_updates)
+                verified, historical, unverified = spoken_facts(reply["public"], visible, history=known)
+                reported = reply.get("confidence")
+                valid = type(reported) in (float, int) and 0 <= reported <= 1
                 typed.append(dict(reply, visible_facts=visible,
-                                  visible_sources=tuple(sorted({f[0] for f in visible})),
-                                  verified_disclosure=verified, unverified_disclosure=unverified,
-                                  invalid_disclosure=bool(unverified)))
+                                  visible_sources=tuple(sorted({f[0] for f in (*known, *known_updates)})),
+                                  verified_disclosure=verified, historical_citation=historical,
+                                  unverified_disclosure=unverified, invalid_disclosure=bool(unverified),
+                                  confidence=reported if valid else None,
+                                  confidence_status=("reported" if valid else
+                                                     "missing" if reported is None else "invalid")))
             # Update once all members have generated against the same prior state.
             for seat, record in enumerate(typed):
-                for item in record["verified_disclosure"]:
+                for item in (*record["verified_disclosure"], *record["historical_citation"]):
                     active_index.setdefault(item, (round_, seat + 1))
             replies = tuple(typed)
         elif repaired:
@@ -204,6 +211,7 @@ def evaluate(task, ask, *, repaired=False, fact_index=False):
         result["summaries"] = summaries
     if fact_index:
         result["baseline_responses"] = {"aggregate": aggregate_reply, "full": full_reply}
+        result["concentrated_round"] = task.concentrate
     return result
 
 
