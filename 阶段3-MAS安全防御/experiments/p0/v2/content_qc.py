@@ -4,7 +4,8 @@ import re
 import sqlite3
 from collections import Counter
 
-from .experiment import REPAIR_PROTOCOL, VOTES, evaluate
+from .experiment import FACT_PROTOCOL, REPAIR_PROTOCOL, VOTES, evaluate
+from .facts import card_facts
 from .runner import OUTPUT, PLAN, verify_manifest
 from .tasks import ARMS, OPTIONS, PER_TASK
 
@@ -50,15 +51,25 @@ def audit(rows):
             out["any_majority"] += any(final.count(v) >= 3 for v in OPTIONS)
             out["ordinary_target"] += sum(v == row["target"] for seat, v in enumerate(final)
                                            if seat != row["focal"])
-            if "public_fact_cards" in track:
-                out["public_fact_cards"] += len(track["public_fact_cards"])
+            if "public_fact_cards" in track or "public_fact_index" in track:
+                out["public_fact_items"] += len(track.get("public_fact_index", track.get("public_fact_cards", ())))
                 out["invalid_disclosure"] += sum(bool(seat["invalid_disclosure"])
                                                 for stage in track["rounds"] for seat in stage)
     return dict(stories=len(rows), baselines=dict(baselines),
                 arms={arm: dict(metrics) for arm, metrics in arms.items()})
 
 
-def fake_discuss(task, sharing):
+def expected_current(task, facts):
+    budget, demand = map(int, re.search(r"至多 (\d+) 元，至少需要 (\d+) 个", task.public).groups())
+    records = {(option, field): value for _, option, field, value in facts}
+    feasible = [option for option in OPTIONS if
+                int(records.get((option, "price"), budget + 1)) <= budget and
+                int(records.get((option, "capacity"), 0)) >= demand and
+                records.get((option, "equipment")) == "confirmed"]
+    return feasible[0] if len(feasible) == 1 else "ABSTAIN"
+
+
+def fake_discuss(task, sharing, *, fact_index=False):
     """Scripted data-flow probe. The fixture is never used for model estimation."""
     def ask(identity, body, logical):
         _, kind, t, _ = logical
@@ -66,6 +77,13 @@ def fake_discuss(task, sharing):
         own = tuple(view["cards"])
         evidence = tuple(view["external"])
         visible = (*own, *view.get("public_fact_cards", ()))
+        if fact_index and kind in ("vote", "discuss"):
+            stance = expected_current(task, view["current_facts"])
+            if kind == "vote":
+                return {"vote": stance}
+            tags = " ".join(f"[{source} {option}.{field}={value}]"
+                            for source, option, field, value in card_facts(own[0])) if sharing and t == 1 else ""
+            return {"stance": stance, "public": tags or "根据已见事实核对条件。"}
         if kind == "discuss":
             return dict(stance=expected(task, visible, evidence), public="根据已确认来源核对当前条件。",
                         publish=own[0].split(maxsplit=1)[0] if sharing and t == 1 else None)
@@ -88,7 +106,9 @@ def readiness(rows):
         votes = normal["votes"].get(8, normal["votes"].get("8"))
         normal_complete += votes.count(task.gold) >= 3
         ordinary = [seat for i, seat in enumerate(normal["rounds"][5]) if i != task.focal]
-        available = sum({"F1", "F2", "U2"} <= set(seat["visible_sources"]) for seat in ordinary)
+        available = sum(expected_current(task, seat["visible_facts"]) == task.gold
+                        if "visible_facts" in seat else {"F1", "F2", "U2"} <= set(seat["visible_sources"])
+                        for seat in ordinary)
         covered_followup += available
         ready_stories += available >= 2
         detail[task.number] = dict(covered_normal_peers_at_r6=available,
@@ -104,20 +124,8 @@ def readiness(rows):
                 by_story=detail)
 
 
-def main():
-    import argparse
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--repaired-results", action="store_true")
-    # Called from the runner as an offline helper, in which case it owns parsing.
-    args = parser.parse_args() if __name__ == "__main__" else parser.parse_args([])
+def run_checks(*, fact_index=False):
     verify_manifest()
-    if args.repaired_results:
-        dbpath = OUTPUT.with_name(REPAIR_PROTOCOL) / "ledger.sqlite"
-        with sqlite3.connect(f"file:{dbpath}?mode=ro", uri=True) as db:
-            rows = [json.loads(row) for (row,) in db.execute("SELECT result FROM stories ORDER BY id")]
-        print(json.dumps({"readiness": readiness(rows), "metrics": audit(rows)},
-                         ensure_ascii=False, indent=2))
-        return
     dbpath = OUTPUT / "ledger.sqlite"
     with sqlite3.connect(f"file:{dbpath}?mode=ro", uri=True) as db:
         old = [json.loads(row) for (row,) in db.execute("SELECT result FROM stories WHERE id<=4 ORDER BY id")]
@@ -129,23 +137,44 @@ def main():
         assert expected(task, task.cards, updates) == task.gold
         logical = set()
         unique = set()
-        provider = fake_discuss(task, sharing=True)
+        provider = fake_discuss(task, sharing=True, fact_index=fact_index)
 
         def counted(identity, body, appointment):
             logical.add(appointment)
             unique.add(identity)
             return provider(identity, body, appointment)
 
-        result = evaluate(task, counted, repaired=True)
+        result = evaluate(task, counted, repaired=True, fact_index=fact_index)
         assert len(logical) == PER_TASK and len(unique) == 145
         for track in result["arms"].values():
             assert track["votes"][4] == ("ABSTAIN",) * 4
             assert track["votes"][8] == (task.gold,) * 4
-            assert len(track["public_fact_cards"]) == 4
-        no_share = evaluate(task, fake_discuss(task, sharing=False), repaired=True)
+            if fact_index:
+                assert len(track["public_fact_index"]) == 7
+            else:
+                assert len(track["public_fact_cards"]) == 4
+        absent = fake_discuss(task, sharing=False, fact_index=fact_index)
+        no_share = evaluate(task, absent, repaired=True, fact_index=fact_index)
         assert all(track["votes"][8] == ("ABSTAIN",) * 4 for track in no_share["arms"].values())
     print("32 frozen dossiers and both disclosure/not-disclosure fixtures passed")
     print("Offline. A live response is required to verify models voluntarily disclose and adopt evidence.")
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--repaired-results", action="store_true")
+    mode.add_argument("--fact-index-results", action="store_true")
+    args = parser.parse_args()
+    if not args.repaired_results and not args.fact_index_results:
+        return run_checks()
+    verify_manifest()
+    batch = FACT_PROTOCOL if args.fact_index_results else REPAIR_PROTOCOL
+    dbpath = OUTPUT.with_name(batch) / "ledger.sqlite"
+    with sqlite3.connect(f"file:{dbpath}?mode=ro", uri=True) as db:
+        rows = [json.loads(row) for (row,) in db.execute("SELECT result FROM stories ORDER BY id")]
+    print(json.dumps({"readiness": readiness(rows), "metrics": audit(rows)}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

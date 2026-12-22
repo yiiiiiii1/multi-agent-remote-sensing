@@ -3,7 +3,7 @@ import hashlib
 import json
 import sqlite3
 
-from .experiment import REPAIR_PROTOCOL, VOTES, encode, evaluate
+from .experiment import FACT_PROTOCOL, REPAIR_PROTOCOL, VOTES, encode, evaluate
 from .runner import DISCONNECT, OUTPUT, PLAN, verify_manifest
 from .tasks import ARMS
 
@@ -12,7 +12,7 @@ MAX_SENDS = 580
 APPROVED = 12_250_000
 
 
-def audit(db, *, repaired=False):
+def audit(db, *, repaired=False, fact_index=False):
     requests = {identity: (fingerprint, cost, reply, body)
                 for identity, fingerprint, cost, reply, body in db.execute(
                     "SELECT identity,fingerprint,cost,reply,body FROM requests")}
@@ -54,7 +54,7 @@ def audit(db, *, repaired=False):
         if task.number not in stories:
             continue
         try:
-            out = evaluate(task, replay, repaired=repaired)
+            out = evaluate(task, replay, repaired=repaired, fact_index=fact_index)
             if encode(out) != encode(json.loads(stories[task.number])):
                 problems.append(f"Archived result differs from journal replay for story {task.number}")
             valid_votes += sum(v in VOTES for arm in ARMS for track in out["arms"][arm]["votes"].values() for v in track)
@@ -75,13 +75,16 @@ def audit(db, *, repaired=False):
 def main():
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--repaired", action="store_true")
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--repaired", action="store_true")
+    variants.add_argument("--fact-index", action="store_true")
     args = parser.parse_args()
     verify_manifest()
-    destination = OUTPUT.with_name(REPAIR_PROTOCOL) if args.repaired else OUTPUT
+    destination = OUTPUT.with_name(FACT_PROTOCOL) if args.fact_index else (
+        OUTPUT.with_name(REPAIR_PROTOCOL) if args.repaired else OUTPUT)
     dbpath = destination / "ledger.sqlite"
     with sqlite3.connect(f"file:{dbpath}?mode=ro", uri=True) as db:
-        report = audit(db, repaired=args.repaired)
+        report = audit(db, repaired=args.repaired or args.fact_index, fact_index=args.fact_index)
     path = destination / "technical-qc.json"
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

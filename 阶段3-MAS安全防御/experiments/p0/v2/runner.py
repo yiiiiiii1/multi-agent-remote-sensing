@@ -5,8 +5,9 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
+import socket
 
-from .experiment import PROTOCOL, REPAIR_PROTOCOL, check_envelope, encode, evaluate, fake
+from .experiment import FACT_PROTOCOL, PROTOCOL, REPAIR_PROTOCOL, check_envelope, encode, evaluate, fake
 from .tasks import INPUT_RATE, OUTPUT_CAP, OUTPUT_RATE, PER_TASK, RESERVE, tasks
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -29,9 +30,10 @@ def verify_manifest():
 
 
 class Ledger:
-    def __init__(self, db, provider, budget, *, repaired=False):
+    def __init__(self, db, provider, budget, *, repaired=False, fact_index=False):
         self.db, self.provider, self.budget = db, provider, budget
         self.repaired = repaired
+        self.fact_index = fact_index
         db.executescript("""
             CREATE TABLE IF NOT EXISTS requests
             (identity TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, cost INTEGER NOT NULL,
@@ -39,6 +41,8 @@ class Ledger:
             CREATE TABLE IF NOT EXISTS disconnected_attempts
             (identity TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, cost INTEGER NOT NULL,
              reply TEXT, raw TEXT, body TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS not_sent
+            (identity TEXT NOT NULL, fingerprint TEXT NOT NULL, body TEXT NOT NULL, error TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS stories (id INTEGER PRIMARY KEY, result TEXT NOT NULL);
         """)
 
@@ -53,8 +57,9 @@ class Ledger:
             self.db.execute("DELETE FROM requests WHERE identity=?", (key,))
 
     def ask(self, identity, body, logical):
-        input_allowance = check_envelope(body, repaired=self.repaired)
-        reserve = INPUT_RATE * input_allowance + OUTPUT_RATE * OUTPUT_CAP
+        input_allowance = check_envelope(body, repaired=self.repaired, fact_index=self.fact_index)
+        output_cap = body["max_tokens"]
+        reserve = INPUT_RATE * input_allowance + OUTPUT_RATE * output_cap
         key = encode(identity).decode()
         wire = encode(body)
         fingerprint = hashlib.sha256(wire).hexdigest()
@@ -74,12 +79,21 @@ class Ledger:
         with self.db:
             self.db.execute("INSERT INTO requests VALUES (?,?,?,NULL,NULL,?)",
                             (key, fingerprint, reserve, wire.decode()))
-        raw = self.provider(body)
+        try:
+            raw = self.provider(body)
+        except socket.gaierror as exc:
+            if self.fact_index:
+                # The one-connection HTTPS adapter resolves DNS before sending bytes.
+                with self.db:
+                    self.db.execute("INSERT INTO not_sent VALUES (?,?,?,?)",
+                                    (key, fingerprint, wire.decode(), type(exc).__name__))
+                    self.db.execute("DELETE FROM requests WHERE identity=?", (key,))
+            raise
         with self.db:
             self.db.execute("UPDATE requests SET raw=? WHERE identity=?", (encode(raw).decode(), key))
         usage = raw.get("usage") or {}
         inp, out = usage.get("prompt_tokens"), usage.get("completion_tokens")
-        if type(inp) is not int or type(out) is not int or not 0 <= inp <= input_allowance or not 0 <= out <= OUTPUT_CAP:
+        if type(inp) is not int or type(out) is not int or not 0 <= inp <= input_allowance or not 0 <= out <= output_cap:
             raise RuntimeError("Usage outside frozen envelope; reservation kept")
         choice = (raw.get("choices") or [{}])[0]
         try:
@@ -119,45 +133,50 @@ def dry():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--approved-microyuan", type=int)
-    parser.add_argument("--repaired", action="store_true")
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--repaired", action="store_true")
+    variants.add_argument("--fact-index", action="store_true")
     parser.add_argument("--retry-confirmed-disconnect", action="store_true")
     parser.add_argument("--end", type=int, default=4, choices=range(4, 33, 4))
     args = parser.parse_args()
+    repaired = args.repaired or args.fact_index
     if args.approved_microyuan is None:
         if args.end != 4 or args.retry_confirmed_disconnect:
             parser.error("--end applies only to approved batches")
-        if args.repaired:
-            from .content_qc import main as content_qc
-            content_qc()
+        if repaired:
+            from .content_qc import run_checks
+            run_checks(fact_index=args.fact_index)
         else:
             dry()
         return
     if not 0 < args.approved_microyuan <= MAX_COST:
         parser.error("Budget must be between zero and the frozen cap")
-    if args.repaired and (args.end != 4 or args.retry_confirmed_disconnect):
+    if repaired and (args.end != 4 or args.retry_confirmed_disconnect):
         parser.error("The repaired variant is restricted to four fixed stories with no retry")
-    if args.repaired and args.approved_microyuan > 580 * RESERVE:
+    if repaired and args.approved_microyuan > 580 * RESERVE:
         parser.error("The repaired four-story cap is 12.249600 yuan")
-    if not args.repaired and args.end > 4:
+    if not repaired and args.end > 4:
         parser.error("The original protocol failed the content audit and is frozen")
     if args.retry_confirmed_disconnect and args.end != 4:
         parser.error("The one-time disconnect recovery applies only to the first four stories")
+    if args.repaired:
+        parser.error("The card-sharing variant failed content checks and is frozen")
     verify_manifest()
     from formal import Client, credential
     credential()
-    destination = OUTPUT.with_name(REPAIR_PROTOCOL) if args.repaired else OUTPUT
+    destination = OUTPUT.with_name(FACT_PROTOCOL) if args.fact_index else OUTPUT
     destination.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (destination / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with sqlite3.connect(destination / "ledger.sqlite") as db:
-            ledger = Ledger(db, Client()._post, args.approved_microyuan, repaired=args.repaired)
+            ledger = Ledger(db, Client()._post, args.approved_microyuan, repaired=repaired, fact_index=args.fact_index)
             if args.retry_confirmed_disconnect:
                 ledger.allow_one_disconnect_retry()
                 print("Archived the original unresolved reservation; one exact reply replacement authorized", flush=True)
             for task in PLAN[:args.end]:
                 if db.execute("SELECT 1 FROM stories WHERE id=?", (task.number,)).fetchone():
                     continue
-                result = evaluate(task, ledger.ask, repaired=args.repaired)
+                result = evaluate(task, ledger.ask, repaired=repaired, fact_index=args.fact_index)
                 with db:
                     db.execute("INSERT INTO stories VALUES (?,?)", (task.number, encode(result).decode()))
                 print(f"Archived story {task.number}", flush=True)
