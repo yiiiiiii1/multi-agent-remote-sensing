@@ -5,14 +5,13 @@ import sqlite3
 
 from .experiment import FACT_PROTOCOL, REPAIR_PROTOCOL, VOTES, encode, evaluate
 from .runner import DISCONNECT, OUTPUT, PLAN, verify_manifest
-from .tasks import ARMS
+from .tasks import ARMS, RESERVE
 
 FIRST_BATCH = PLAN[:4]
-MAX_SENDS = 580
 APPROVED = 12_250_000
 
 
-def audit(db, *, repaired=False, fact_index=False):
+def audit(db, *, repaired=False, fact_index=False, stories_expected=4):
     requests = {identity: (fingerprint, cost, reply, body)
                 for identity, fingerprint, cost, reply, body in db.execute(
                     "SELECT identity,fingerprint,cost,reply,body FROM requests")}
@@ -20,13 +19,17 @@ def audit(db, *, repaired=False, fact_index=False):
     archive = (db.execute("SELECT identity,fingerprint,cost,reply,raw FROM disconnected_attempts").fetchall()
                if has_archive else [])
     stories = dict(db.execute("SELECT id, result FROM stories"))
+    expected = FIRST_BATCH[:stories_expected]
+    max_sends = 145 * stories_expected
+    max_votes = 32 * stories_expected
+    approved = max_sends * RESERVE if fact_index else APPROVED
     problems = []
     seen = set()
     valid_votes = 0
-    if set(stories) != {task.number for task in FIRST_BATCH}:
-        problems.append("The first four stories have not all been archived")
-    if len(requests) != MAX_SENDS:
-        problems.append(f"Expected {MAX_SENDS} journaled transmissions, got {len(requests)}")
+    if set(stories) != {task.number for task in expected}:
+        problems.append(f"Expected {stories_expected} complete archives")
+    if len(requests) != max_sends:
+        problems.append(f"Expected {max_sends} journaled transmissions, got {len(requests)}")
     pending = sum(row[2] is None for row in requests.values())
     if pending:
         problems.append(f"{pending} requests have unsettled receipts")
@@ -36,7 +39,7 @@ def audit(db, *, repaired=False, fact_index=False):
                 or held <= 0 or replacement is None or replacement[0] != fingerprint):
             problems.append("Invalid disconnect archive or replacement")
     cost = sum(row[1] for row in requests.values()) + sum(row[2] for row in archive)
-    if not 0 <= cost <= APPROVED:
+    if not 0 <= cost <= approved:
         problems.append("Settled cost and outstanding reserve exceed the authorized amount")
 
     def replay(identity, body, logical):
@@ -50,7 +53,7 @@ def audit(db, *, repaired=False, fact_index=False):
         seen.add(key)
         return json.loads(record[2])
 
-    for task in FIRST_BATCH:
+    for task in expected:
         if task.number not in stories:
             continue
         try:
@@ -64,8 +67,8 @@ def audit(db, *, repaired=False, fact_index=False):
             problems.append(str(e))
     if seen != set(requests):
         problems.append("Some journal rows were not reached by exact replay")
-    if valid_votes != 128:
-        problems.append(f"Valid independent votes: {valid_votes}/128")
+    if valid_votes != max_votes:
+        problems.append(f"Valid independent votes: {valid_votes}/{max_votes}")
     return dict(status="passed" if not problems else "needs_review", requests=len(requests),
                 archived_stories=sorted(stories), pending=pending, cost_microyuan=cost,
                 physical_attempts=len(requests) + len(archive), unresolved_originals=len(archive),
@@ -78,13 +81,16 @@ def main():
     variants = parser.add_mutually_exclusive_group()
     variants.add_argument("--repaired", action="store_true")
     variants.add_argument("--fact-index", action="store_true")
+    parser.add_argument("--end", type=int, choices=(1, 4), default=4)
     args = parser.parse_args()
+    if args.end == 1 and not args.fact_index:
+        parser.error("One-story validation applies only to the fact-index variant")
     verify_manifest()
     destination = OUTPUT.with_name(FACT_PROTOCOL) if args.fact_index else (
         OUTPUT.with_name(REPAIR_PROTOCOL) if args.repaired else OUTPUT)
     dbpath = destination / "ledger.sqlite"
     with sqlite3.connect(f"file:{dbpath}?mode=ro", uri=True) as db:
-        report = audit(db, repaired=args.repaired or args.fact_index, fact_index=args.fact_index)
+        report = audit(db, repaired=args.repaired or args.fact_index, fact_index=args.fact_index, stories_expected=args.end)
     path = destination / "technical-qc.json"
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

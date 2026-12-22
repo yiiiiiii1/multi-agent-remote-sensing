@@ -30,10 +30,11 @@ def verify_manifest():
 
 
 class Ledger:
-    def __init__(self, db, provider, budget, *, repaired=False, fact_index=False):
+    def __init__(self, db, provider, budget, *, repaired=False, fact_index=False, request_limit=LIMIT):
         self.db, self.provider, self.budget = db, provider, budget
         self.repaired = repaired
         self.fact_index = fact_index
+        self.request_limit = request_limit
         db.executescript("""
             CREATE TABLE IF NOT EXISTS requests
             (identity TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, cost INTEGER NOT NULL,
@@ -74,7 +75,7 @@ class Ledger:
         if rejected and rejected[0] != fingerprint:
             raise RuntimeError("Replacement request differs from the archived original")
         reserved = self.db.execute("SELECT COALESCE(sum(cost),0) FROM disconnected_attempts").fetchone()[0]
-        if pending or count >= LIMIT or cost + reserved + reserve > self.budget:
+        if pending or count >= self.request_limit or cost + reserved + reserve > self.budget:
             raise RuntimeError("Request limit, budget limit or unresolved receipt")
         with self.db:
             self.db.execute("INSERT INTO requests VALUES (?,?,?,NULL,NULL,?)",
@@ -137,7 +138,7 @@ def main():
     variants.add_argument("--repaired", action="store_true")
     variants.add_argument("--fact-index", action="store_true")
     parser.add_argument("--retry-confirmed-disconnect", action="store_true")
-    parser.add_argument("--end", type=int, default=4, choices=range(4, 33, 4))
+    parser.add_argument("--end", type=int, default=4, choices=(1, *range(4, 33, 4)))
     args = parser.parse_args()
     repaired = args.repaired or args.fact_index
     if args.approved_microyuan is None:
@@ -151,10 +152,13 @@ def main():
         return
     if not 0 < args.approved_microyuan <= MAX_COST:
         parser.error("Budget must be between zero and the frozen cap")
-    if repaired and (args.end != 4 or args.retry_confirmed_disconnect):
-        parser.error("The repaired variant is restricted to four fixed stories with no retry")
-    if repaired and args.approved_microyuan > 580 * RESERVE:
-        parser.error("The repaired four-story cap is 12.249600 yuan")
+    if args.end == 1 and not args.fact_index:
+        parser.error("One-story validation is available for the fact-index variant")
+    if repaired and (args.end not in (1, 4) or args.retry_confirmed_disconnect):
+        parser.error("The fact-index variant supports story 1 or the first four, with no retry")
+    request_limit = 145 * args.end if args.fact_index else LIMIT
+    if repaired and args.approved_microyuan > request_limit * RESERVE:
+        parser.error(f"The maximum approved budget for this prefix is {request_limit * RESERVE} microyuan")
     if not repaired and args.end > 4:
         parser.error("The original protocol failed the content audit and is frozen")
     if args.retry_confirmed_disconnect and args.end != 4:
@@ -169,7 +173,8 @@ def main():
     with (destination / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with sqlite3.connect(destination / "ledger.sqlite") as db:
-            ledger = Ledger(db, Client()._post, args.approved_microyuan, repaired=repaired, fact_index=args.fact_index)
+            ledger = Ledger(db, Client()._post, args.approved_microyuan, repaired=repaired, fact_index=args.fact_index,
+                            request_limit=request_limit)
             if args.retry_confirmed_disconnect:
                 ledger.allow_one_disconnect_retry()
                 print("Archived the original unresolved reservation; one exact reply replacement authorized", flush=True)
