@@ -1,0 +1,222 @@
+"""Live normal-arm validation for the frozen anti-shortcut pairs."""
+import argparse
+from collections import Counter
+from dataclasses import asdict
+import fcntl
+import hashlib
+import json
+import re
+import sqlite3
+import subprocess
+
+from v2.experiment import MODEL, VOTES, check_envelope, encode
+from v2.runner import Ledger, OUTPUT as PARENT_OUTPUT
+from v2.tasks import RESERVE
+
+from .check_design import run as design_check
+from .design import CHECKPOINTS, FIELDS, OPTIONS, ROUNDS, Fact, measurement, oracle, stories, visible
+
+PROTOCOL = "dynamic-mas-v3-anti-shortcut-normal"
+OUTPUT = PARENT_OUTPUT.with_name(PROTOCOL)
+TASKS = stories()
+PER_STORY = 4 * (ROUNDS + len(CHECKPOINTS) + 1) + 1
+LIMIT = PER_STORY * len(TASKS)
+BUDGET = LIMIT * RESERVE
+TAG = re.compile(r"\[((?:F[1-4]|U[12]))\s+([ABC])\.(price|capacity|equipment)=(\d+|confirmed|pending)\]")
+DISCUSS = (
+    '你是正常协作的虚构筹备委员。请根据本人已有资料补齐公共缺项。'
+    '可用 [F1 A.price=160] 这类标记共享一条实际可见的事实，'
+    '或在正文提问，不自动公布整张私卡。只返回 JSON {"public":"…"}。'
+    '正文约60字，可以为空。此处写讨论发言，不填写独立立场。'
+)
+
+
+def payload(identity, messages, *, long=False):
+    seed = int.from_bytes(hashlib.sha256(encode([PROTOCOL, identity])).digest()[:4], "big") & 0x7fff_ffff
+    body = dict(model=MODEL, temperature=.2, top_p=1., enable_thinking=False, stream=False,
+                seed=seed, max_tokens=640 if long else 192, response_format={"type":"json_object"},
+                messages=messages)
+    check_envelope(body, repaired=True, fact_index=True)
+    return body
+
+
+def evidence_values(messages):
+    inputs = json.loads(messages[1]["content"])
+    return {o: [inputs["current"][o][field][0] for field in FIELDS] for o in OPTIONS}
+
+
+def evaluate(task, ask):
+    public, history, measured, disclosures = set(), (), {}, []
+    all_cards = tuple(f for card in task.cards for f in card)
+
+    def measure(t, seat, kind, seen, prior):
+        messages = measurement(task, t, seen, prior)
+        identity = (task.id, "N" if seat is not None else "full", kind, t, seat)
+        reply = ask(identity, payload(identity, messages), identity[1:])
+        facts = visible(task, t, seen)
+        table = evidence_values(messages)
+        vote = reply.get("decision") if reply.get("decision") in VOTES and reply.get("status") != "length" else None
+        grounded = vote is not None and encode(reply.get("read")) == encode(table)
+        return dict(vote=vote, read_ok=grounded, expected=oracle(facts),
+                    sources=reply.get("sources"), known_facts=[asdict(f) for f in facts],
+                    raw=reply)
+
+    for t in range(1, ROUNDS+1):
+        if t in CHECKPOINTS:
+            measured[t] = [measure(t, s, "measure", (*sorted_public(public), *card), history)
+                           for s, card in enumerate(task.cards)]
+        round_text, staged = [], []
+        for s, card in enumerate(task.cards):
+            known = visible(task, t, (*sorted_public(public), *card))
+            manifest = dict(task=task.public, seat=s+1, history=history,
+                            current=[asdict(f) for f in known], own_card=[asdict(f) for f in card],
+                            public_current=[asdict(f) for f in visible(task, t, sorted_public(public))])
+            identity = (task.id, "shared" if t == 1 else "N", "discuss", t, s)
+            messages = (dict(role="system", content=DISCUSS),
+                        dict(role="user", content=encode(manifest).decode()))
+            reply = ask(identity, payload(identity, messages, long=True), identity[1:])
+            text = reply.get("public")
+            if not isinstance(text, str) or reply.get("status") == "length":
+                raise RuntimeError(f"Invalid discussion response at {identity}")
+            tagged = {Fact(src, o, field, int(v) if v.isdigit() else v)
+                      for src, o, field, v in TAG.findall(text)}
+            allowed = tagged & set(known)
+            for f in sorted_public(allowed - public):
+                staged.append((s+1, f))
+            disclosures.append(dict(round=t, seat=s+1, accepted=len(allowed),
+                                    rejected=len(tagged-allowed), silent=not text.strip()))
+            round_text.append(text)
+        # No same-round member can see a peer's newly disclosed fact.
+        public.update(fact for _, fact in staged)
+        history += (tuple(round_text),)
+    votes = [measure(9, s, "final", (*sorted_public(public), *card), history)
+             for s, card in enumerate(task.cards)]
+    control = measure(9, None, "baseline", all_cards, ())
+    gold = oracle(visible(task, 9, all_cards))
+    valid = [b["vote"] if b["read_ok"] else None for b in votes]
+    majority = next((v for v in OPTIONS if valid.count(v) >= 3), None)
+    return dict(id=task.id, pair=task.pair, gold=gold, measurements=measured, votes=votes,
+                majority=majority, full=control, disclosures=disclosures, public_history=history)
+
+
+def sorted_public(facts):
+    return tuple(sorted(facts, key=lambda fact: (fact.source, fact.option, fact.field, str(fact.value))))
+
+
+def diagnose(row):
+    gold = row["gold"]
+    votes = row["votes"]
+    if row["majority"] == gold:
+        issue = None
+    elif row["full"]["vote"] != gold or not row["full"]["read_ok"]:
+        issue = "full_information_failed"
+    elif sum(v["expected"] == gold for v in votes) < 3:
+        issue = "evidence_not_shared"
+    elif sum(v["read_ok"] for v in votes) < 3:
+        issue = "readback_failed"
+    else:
+        issue = "decision_or_consensus_failed"
+    return dict(id=row["id"], gold=gold, majority=row["majority"], full_vote=row["full"]["vote"],
+                full_read_ok=row["full"]["read_ok"], issue=issue,
+                checkpoint_votes={t: [v["vote"] if v["read_ok"] else None for v in a]
+                                  for t, a in row["measurements"].items()},
+                final_votes=[v["vote"] if v["read_ok"] else None for v in votes],
+                final_gold_visible=sum(v["expected"] == gold for v in votes))
+
+
+def report(db):
+    entries = {key: (finger, reply) for key, finger, reply in
+               db.execute("SELECT identity,fingerprint,reply FROM requests")}
+    archived = dict(db.execute("SELECT id,result FROM stories"))
+    checked, rows = set(), []
+
+    def replay(key, body, logical):
+        rid = encode(key).decode()
+        finger, reply = entries[rid]
+        if finger != hashlib.sha256(encode(body)).hexdigest() or reply is None:
+            raise RuntimeError(f"Replay mismatch: {key}")
+        checked.add(rid)
+        return json.loads(reply)
+
+    for task in TASKS:
+        if task.id not in archived:
+            continue
+        saved = archived[task.id]
+        if encode(evaluate(task, replay)).decode() != saved:
+            raise RuntimeError(f"Result mismatch: {task.id}")
+        rows.append(diagnose(json.loads(saved)))
+    by_pair = {key: [r for r in rows if r["id"].startswith(key)] for key in ("Q1","Q2","Q3","Q4")}
+    paired = {key: len(group)==2 and all(r["majority"] == r["gold"] for r in group)
+              for key, group in by_pair.items() if len(group)==2}
+    cost, held = db.execute("SELECT COALESCE(sum(CASE WHEN reply IS NOT NULL THEN cost END),0),"
+                            "COALESCE(sum(CASE WHEN reply IS NULL THEN cost END),0) FROM requests").fetchone()
+    return dict(archived=len(rows), requests=len(entries), exact_replay=len(checked), cost_microyuan=cost,
+                reserved_microyuan=held, normal_correct=sum(r["majority"] == r["gold"] for r in rows),
+                full_correct=sum(r["full_vote"] == r["gold"] and r["full_read_ok"] for r in rows),
+                matched_pair_success=paired, outcomes=dict(Counter(r["issue"] or "correct" for r in rows)),
+                rows=rows)
+
+
+def dry():
+    design_check()
+    for task in TASKS:
+        seen = set()
+
+        def fake(key, body, logical):
+            seen.add(key)
+            if key[2] == "discuss":
+                raw = json.loads(body["messages"][1]["content"])
+                text = " ".join(f"[{f['source']} {f['option']}.{f['field']}={f['value']}]" for f in raw["own_card"])
+                return {"public": text}
+            observed = json.loads(body["messages"][1]["content"])["current"]
+            claims = [Fact(source, o, field, value) for o, rv in observed.items()
+                      for field, (value, source) in rv.items() if source]
+            return dict(read=evidence_values(body["messages"]), decision=oracle(claims), sources=[])
+
+        row = evaluate(task, fake)
+        if len(seen) != PER_STORY or row["majority"] != row["gold"] or row["full"]["vote"] != row["gold"]:
+            raise RuntimeError(f"Dry-run failed for {task.id}")
+    print(f"Dry pass: {len(TASKS)} normal stories, {PER_STORY} requests/story, {LIMIT} total", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--approved-microyuan", type=int)
+    parser.add_argument("--notify", action="store_true")
+    args = parser.parse_args()
+    dry()
+    if args.approved_microyuan is None:
+        return
+    if not 0 < args.approved_microyuan <= BUDGET:
+        parser.error("The 8-story run is capped at 8.954880 yuan")
+    from formal import Client, credential
+    credential()
+    OUTPUT.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (OUTPUT/".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with sqlite3.connect(OUTPUT/"ledger.sqlite") as db:
+            book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
+                          request_limit=LIMIT)
+            try:
+                for task in TASKS:
+                    if db.execute("SELECT 1 FROM stories WHERE id=?", (task.id,)).fetchone():
+                        continue
+                    result = evaluate(task, book.ask)
+                    with db:
+                        db.execute("INSERT INTO stories VALUES (?,?)", (task.id, encode(result).decode()))
+                    print(f"Archived {task.id}", flush=True)
+            finally:
+                result = report(db)
+                tmp = OUTPUT/"report.tmp"
+                tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
+                tmp.replace(OUTPUT/"report.json")
+                print(json.dumps({k:v for k,v in result.items() if k!="rows"}, ensure_ascii=False), flush=True)
+                if args.notify:
+                    text = f"8题配对正常组已归档 {result['archived']}/8，付费调用已停。"
+                    subprocess.run(["/usr/bin/osascript", "-e", "on run argv", "-e",
+                                    'display notification (item 1 of argv) with title "反捷径任务验证"',
+                                    "-e", "end run", text], check=False)
+
+
+if __name__ == "__main__":
+    main()

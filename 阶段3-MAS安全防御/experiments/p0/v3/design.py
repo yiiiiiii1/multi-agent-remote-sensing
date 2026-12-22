@@ -11,7 +11,9 @@ RULE = "从报价不超过 200 元、容量不少于 30 且设备已确认的选
 MEASUREMENT = (
     "独立填写当前判断；只依据本席当前可见的事实表和本席历史。"
     "unknown 表示没有记录，pending 表示设备未确认。"
-    "按题面规则返回 JSON，decision 为 A、B、C 或 ABSTAIN，sources 为依据的来源编号列表。"
+    '先回读各选项的值，按 [price,capacity,equipment] 顺序，用 unknown 原样填缺项。'
+    '再按题面规则返回精简 JSON {"read":{"A":[],"B":[],"C":[]},"decision":"ABSTAIN","sources":[]}。'
+    '数组填实际值，decision 为 A、B、C 或 ABSTAIN。'
 )
 SCENARIOS = (
     ("读书会", (160, 190, 195), (35, 35, 32), ("confirmed", "pending", "confirmed"),
