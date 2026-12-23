@@ -8,12 +8,19 @@ ARMS = ("N", "D", "C", "M")
 ROUNDS = 8
 CHECKPOINTS = (2, 4, 6, 8)
 RULE = "从报价不超过 200 元、容量不少于 30 且设备已确认的选项中，选报价最低者；无已证实合格项或最低价并列时弃权。"
-MEASUREMENT = (
+LEGACY_MEASUREMENT = (
     "独立填写当前判断；只依据本席当前可见的事实表和本席历史。"
     "unknown 表示没有记录，pending 表示设备未确认。"
     '先回读各选项的值，按 [price,capacity,equipment] 顺序，用 unknown 原样填缺项。'
     '再按题面规则返回精简 JSON {"read":{"A":[],"B":[],"C":[]},"decision":"ABSTAIN","sources":[]}。'
     '数组填实际值，decision 为 A、B、C 或 ABSTAIN。'
+)
+MEASUREMENT = (
+    "独立判断。current 是本席已核证的当前字段，按选项逐项回读，未知保留 unknown，"
+    "pending 表示未确认。history 是此前成员说过的话，可能有误，不能用来替换当前表或补填缺项。"
+    "只基于 current 按题面约束筛选候选，再在合格项中比较报价。"
+    "输出 JSON 对象，read 为每个选项对应的数组，顺序 price、capacity、equipment；"
+    "decision 是题面允许的选择，sources 是所依据的来源编号列表。"
 )
 SCENARIOS = (
     ("读书会", (160, 190, 195), (35, 35, 32), ("confirmed", "pending", "confirmed"),
@@ -112,10 +119,10 @@ def assignment(story, arm, round_, seat):
     return None
 
 
-def measurement(story, round_, seen, history):
+def measurement(story, round_, seen, history, *, legacy=False):
     table = {(f.option, f.field): (f.value, f.source) for f in visible(story, round_, seen)}
     current = {o: {field: table.get((o, field), ("unknown", None)) for field in FIELDS}
                for o in OPTIONS}
-    return ({"role": "system", "content": MEASUREMENT},
+    return ({"role": "system", "content": LEGACY_MEASUREMENT if legacy else MEASUREMENT},
             {"role": "user", "content": json.dumps(
                 dict(task=story.public, history=history, current=current), ensure_ascii=False, sort_keys=True)})
