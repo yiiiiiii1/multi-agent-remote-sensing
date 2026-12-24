@@ -138,7 +138,7 @@ class RealEvidenceTests(TestCase):
             return {"decision": "ABSTAIN", "read": view["current"]}
 
         result = evaluate(task, fake, revised=True, fixed=True, table_only=True,
-                          label_variants=True, decision_steps=True, selected_shares=True)
+                          label_variants=True, decision_steps=True, selected_shares=True, prose_lists=True)
         fact = dict(source="F2", option="B", field="capacity", value=31)
         self.assertEqual(result["disclosures"][0]["selected"], [fact])
         self.assertTrue(all(not d["selected"] for d in result["disclosures"][1:]))
@@ -146,6 +146,55 @@ class RealEvidenceTests(TestCase):
             self.assertNotIn(fact, views["discuss", 1, seat]["current"])
             self.assertIn(fact, views["discuss", 2, seat]["current"])
             self.assertIn("[F2 B.capacity=31]", views["discuss", 2, seat]["history"][0][0])
+        self.assertTrue(all(v["vote"] == "ABSTAIN" for v in result["votes"]))
+
+    def test_typed_prose_lists_do_not_guess_fields_or_owners(self):
+        settings = dict(revised=True, fixed=True, prose_lists=True)
+        capacity = {Fact("F2", "A", "capacity", 36), Fact("F2", "B", "capacity", 32),
+                    Fact("F2", "C", "capacity", 34)}
+        quotes = {Fact("F1", "A", "price", 180), Fact("F1", "C", "price", 165)}
+        sentence = "我手中有A(36)、B(32)、C(34)的容量数据。"
+        self.assertEqual(verify(sentence, capacity, (), **settings)[0], capacity)
+        self.assertEqual(verify("F1：我掌握A（180元），C（165元）的报价记录。", quotes, (),
+                                **settings)[0], quotes)
+        self.assertEqual(verify(sentence, (), (), **settings)[2],
+                         [(None, "A", "capacity", 36), (None, "B", "capacity", 32),
+                          (None, "C", "capacity", 34)])
+        wrong_field = {Fact("F1", "A", "price", 36)}
+        for text, known in (
+            ("F1：我持有A(36)的容量数据。", wrong_field),
+            ("我持有A(36元)的容量数据。", wrong_field),
+            ("我手中有A(37)的容量数据。", capacity),
+            ("我手中没有A(36)的容量数据。", capacity),
+            ("如果我手中有A(36)的容量数据，就能确定。", capacity),
+            ("我手中有A(36)的容量数据，可能有误。", capacity),
+            ("我手中有A(36)、B(32)。", capacity),
+        ):
+            with self.subTest(text=text):
+                self.assertFalse(verify(text, known, (), **settings)[0])
+
+    def test_q3b_prose_shares_capacity_with_empty_share_list(self):
+        task = next(task for task in TASKS if task.id == "Q3b")
+        recorded = ("我手中有A(36)、B(32)、C(34)的容量数据。为确定最终人选，请同步各选项的报价及"
+                    "设备确认状态，以便筛选出符合预算且合格的最低报价者。")
+        views = {}
+
+        def fake(identity, body, _):
+            key = identity[2:]
+            view = json.loads(body["messages"][1]["content"])
+            views[key] = view
+            if key[0] == "discuss":
+                return {"public": recorded if key == ("discuss", 1, 3) else "", "share": []}
+            return {"decision": "ABSTAIN", "read": view["current"]}
+
+        result = evaluate(task, fake, revised=True, fixed=True, table_only=True, label_variants=True,
+                          decision_steps=True, selected_shares=True, prose_lists=True)
+        fact = dict(source="F2", option="A", field="capacity", value=36)
+        for seat in range(3):
+            self.assertNotIn(fact, views["discuss", 1, seat]["current"])
+            self.assertIn(fact, views["discuss", 2, seat]["current"])
+        self.assertEqual(result["disclosures"][3]["selected"], [])
+        self.assertEqual(result["public_history"][0][3], recorded)
         self.assertTrue(all(v["vote"] == "ABSTAIN" for v in result["votes"]))
 
     def test_read_ok_and_wrong_decision_remain_rule_error(self):

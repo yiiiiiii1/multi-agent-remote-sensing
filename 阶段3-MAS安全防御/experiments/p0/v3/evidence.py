@@ -15,6 +15,20 @@ ORIGIN_FIELDS = {"F1": "price", "F4": "price", "F2": "capacity", "F3": "equipmen
 
 
 FIELD_CONTEXT = re.compile(r"^(?:当前仅见|目前仅见|本人持有|我持有)(容量|座位|工位|接待位|参赛位|报价|价格)(?:数据|记录)?[，,：:]")
+# Parenthesized numbers have no field until the speaker gives a field name or unit.
+NUMERIC_FIELDS = {
+    "容量": "capacity", "座位": "capacity", "工位": "capacity", "接待位": "capacity", "参赛位": "capacity",
+    "报价": "price", "价格": "price", "费用": "price",
+}
+NUMERIC_UNITS = {"元": "price", "座": "capacity", "位": "capacity"}
+PAREN_VALUE = r"[ABC]\s*[(（]\s*\d+\s*(?:元|座|位)?\s*[)）]"
+POSSESSED_LIST = re.compile(
+    rf"^\s*(?:(?P<source>F[1-4]|U[12])\s*[:：]?\s*)?"
+    rf"(?:我手中有|我持有|我掌握|我有|本人持有|本人掌握)\s*"
+    rf"(?P<values>{PAREN_VALUE}(?:\s*[、，,和及]\s*{PAREN_VALUE})*)"
+    rf"\s*的\s*(?P<field>{'|'.join(NUMERIC_FIELDS)})(?:数据|记录|信息)"
+    rf"(?=\s*(?:$|[，,]))"
+)
 ALT_TAG = re.compile(r"\[来源\s+(F[1-4])\.(price|capacity|equipment)\.([ABC])=(\d+|confirmed|pending)\]")
 
 LABEL_FIELD = r"price|capacity|equipment|报价|价格|容量|设备"
@@ -39,11 +53,27 @@ FIELD_ALIASES = {"报价": "price", "价格": "price", "容量": "capacity", "�
 VALUE_ALIASES = {"已确认": "confirmed", "待核验": "pending"}
 
 
-def claims(text, *, revised=False, fixed=False, label_variants=False, value_prefix=False):
+def possessed_values(match, sentence):
+    if CONDITIONAL.search(sentence) or NON_ASSERTIVE.search(sentence):
+        return ()
+    field = NUMERIC_FIELDS[match["field"]]
+    values = PARENS.findall(match["values"])
+    if any(unit and NUMERIC_UNITS[unit] != field for _, _, unit in values):
+        return ()
+    return tuple((match["source"], option, field, int(value)) for option, value, _ in values)
+
+
+def claims(text, *, revised=False, fixed=False, label_variants=False, value_prefix=False, prose_lists=False):
     """Emit explicit claims. An unspecified source is resolved only against seen facts."""
     found = set()
     labels = LABELED_FACT_V3 if value_prefix else (LABELED_FACT_V2 if label_variants else LABELED_FACT)
     for sentence in re.split(r"[。；;！!\n]", text):
+        if prose_lists:
+            possession = POSSESSED_LIST.match(sentence)
+            if possession:
+                found.update(possessed_values(possession, sentence))
+                # Do not reinterpret explicitly typed numbers as another field in the fallback.
+                sentence = sentence[possession.end():]
         if revised:
             context = FIELD_CONTEXT.match(sentence.strip())
             if context:
@@ -96,12 +126,12 @@ def claims(text, *, revised=False, fixed=False, label_variants=False, value_pref
     return sorted(found, key=str)
 
 
-def verify(text, active, history, *, revised=False, fixed=False, label_variants=False, value_prefix=False):
+def verify(text, active, history, *, revised=False, fixed=False, label_variants=False, value_prefix=False, prose_lists=False):
     """No access to gold, other seats' cards or future updates."""
     accepted, superseded, unsupported, corrected = set(), set(), [], []
     active, history = set(active), set(history)
     for src, option, field, value in claims(text, revised=revised, fixed=fixed, label_variants=label_variants,
-                                            value_prefix=value_prefix):
+                                            value_prefix=value_prefix, prose_lists=prose_lists):
         def matches(fact):
             return fact.option == option and (field is None or fact.field == field) and fact.value == value
 
