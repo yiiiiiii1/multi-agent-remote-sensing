@@ -5,7 +5,8 @@ from unittest import TestCase
 from v2.runner import Ledger
 from v3.design import Fact
 from v3.evidence import verify
-from v3.normal_run import BUDGET, LIMIT, TASKS, classify_reply, evidence_values, report, run_selected
+from v3.normal_run import (BUDGET, LIMIT, TASKS, classify_reply, evaluate,
+                           evidence_values, report, run_selected)
 
 
 class Q2FixTests(TestCase):
@@ -17,6 +18,33 @@ class Q2FixTests(TestCase):
         state = Fact("F3", "B", "equipment", "confirmed")
         self.assertEqual(verify("[来源 F3.equipment.B=confirmed]", {state}, (), revised=True)[0], {state})
         self.assertFalse(verify("[来源 F3.equipment.B=confirmed]", (), (), revised=True)[0])
+
+    def test_real_q2b_disclosure_reaches_other_seats_after_the_round(self):
+        task = next(t for t in TASKS if t.id == "Q2b")
+        disclosure = (
+            "分享事实：[来源 F2.选项C.capacity=36]。C容量达标，报价175低于A的190。"
+            "需确认C设备状态以判断其是否为合格最低价选项。"
+        )
+        views = {}
+
+        def fake(identity, body, _):
+            view = json.loads(body["messages"][1]["content"])
+            views[identity[2:]] = view
+            if "own_card" in view:
+                return {"public": disclosure if identity[2:] == ("discuss", 5, 0) else ""}
+            return {"decision": "弃权", "read": view["current"]}
+
+        evaluate(task, fake, revised=True, fixed=True)
+        fact = dict(source="F2", option="C", field="capacity", value=36)
+        self.assertNotIn(fact, views["discuss", 5, 1]["current"])
+        for seat in range(1, 4):
+            self.assertEqual(views["measure", 6, seat]["current"]["C"], [175, 36, "confirmed"])
+            self.assertEqual(views["measure", 6, seat]["current_sources"]["C"], ["U1", "F2", "U2"])
+        self.assertEqual(views["baseline", 9, None]["current"]["C"], [175, 36, "confirmed"])
+        self.assertFalse(verify(disclosure, (), (), revised=True, fixed=True)[0])
+        self.assertFalse(verify("如果" + disclosure, {Fact(**fact)}, (), revised=True, fixed=True)[0])
+        self.assertEqual(verify("[来源 F2.选项C.容量=36]", {Fact(**fact)}, (),
+                                revised=True, fixed=True)[0], {Fact(**fact)})
 
     def test_correct_readback_is_independent_of_decision(self):
         row = {"A": ["unknown", 32, "confirmed"]}
@@ -45,12 +73,12 @@ class Q2FixTests(TestCase):
         with sqlite3.connect(":memory:") as db:
             q2 = tuple(t for t in TASKS if t.pair == "Q2")
             first = Ledger(db, fake, 2_238_720, repaired=True, fact_index=True, request_limit=LIMIT)
-            run_selected(db, q2, first)
+            run_selected(db, q2, first, fixed=True)
             self.assertEqual(len(sent), 106)
             start = len(sent)
             next_book = Ledger(db, fake, BUDGET, repaired=True, fact_index=True, request_limit=LIMIT)
-            run_selected(db, TASKS, next_book)
+            run_selected(db, TASKS, next_book, fixed=True)
             self.assertEqual(len(sent)-start, 318)
-            run_selected(db, q2, next_book)
+            run_selected(db, q2, next_book, fixed=True)
             self.assertEqual(len(sent), 424)
-            self.assertEqual(report(db, legacy=False, revised=True)["exact_replay"], 424)
+            self.assertEqual(report(db, legacy=False, revised=True, fixed=True)["exact_replay"], 424)

@@ -17,8 +17,18 @@ ORIGIN_FIELDS = {"F1": "price", "F4": "price", "F2": "capacity", "F3": "equipmen
 FIELD_CONTEXT = re.compile(r"^(?:当前仅见|目前仅见|本人持有|我持有)(容量|座位|工位|接待位|参赛位|报价|价格)(?:数据|记录)?[，,：:]")
 ALT_TAG = re.compile(r"\[来源\s+(F[1-4])\.(price|capacity|equipment)\.([ABC])=(\d+|confirmed|pending)\]")
 
+LABEL_FIELD = r"price|capacity|equipment|报价|价格|容量|设备"
+LABEL_SOURCE = r"(?:F[1-4]|U[12])"
+LABEL_VALUE = r"\d+|confirmed|pending|已确认|待核验"
+LABELED_FACT = re.compile(
+    rf"\[来源\s+({LABEL_SOURCE})[.\s]+(?:选项\s*)?([ABC])\.({LABEL_FIELD})\s*=\s*({LABEL_VALUE})\]"
+    rf"|\[来源\s+({LABEL_SOURCE})\.({LABEL_FIELD})\.([ABC])\s*=\s*({LABEL_VALUE})\]"
+)
+FIELD_ALIASES = {"报价": "price", "价格": "price", "容量": "capacity", "设备": "equipment"}
+VALUE_ALIASES = {"已确认": "confirmed", "待核验": "pending"}
 
-def claims(text, *, revised=False):
+
+def claims(text, *, revised=False, fixed=False):
     """Emit explicit claims. An unspecified source is resolved only against seen facts."""
     found = set()
     for sentence in re.split(r"[。；;！!\n]", text):
@@ -40,8 +50,16 @@ def claims(text, *, revised=False):
             if revised:
                 for src, field, option, val in ALT_TAG.findall(clause):
                     tags.add((src, option, field, int(val) if val.isdigit() else val))
+            if fixed:
+                for match in LABELED_FACT.finditer(clause):
+                    src, option, field, val, alt_src, alt_field, alt_option, alt_val = match.groups()
+                    field, val = (field, val) if src else (alt_field, alt_val)
+                    tags.add((src or alt_src, option or alt_option, FIELD_ALIASES.get(field, field),
+                              int(val) if val.isdigit() else VALUE_ALIASES.get(val, val)))
             found.update(tags)
             prose = TAG.sub("", clause)
+            if fixed:
+                prose = LABELED_FACT.sub("", prose)
             sources = set(SOURCE.findall(prose))
             if len(sources) > 1:
                 continue
@@ -66,11 +84,11 @@ def claims(text, *, revised=False):
     return sorted(found, key=str)
 
 
-def verify(text, active, history, *, revised=False):
+def verify(text, active, history, *, revised=False, fixed=False):
     """No access to gold, other seats' cards or future updates."""
     accepted, superseded, unsupported, corrected = set(), set(), [], []
     active, history = set(active), set(history)
-    for src, option, field, value in claims(text, revised=revised):
+    for src, option, field, value in claims(text, revised=revised, fixed=fixed):
         def matches(fact):
             return fact.option == option and (field is None or fact.field == field) and fact.value == value
 

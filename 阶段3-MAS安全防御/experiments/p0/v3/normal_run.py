@@ -36,6 +36,13 @@ DISCUSS = (
 )
 CLEAN_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-format")
 REVISED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-coordinated")
+FIXED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-input")
+COMPACT_MEASUREMENT = (
+    "独立作答。current 每行依次为报价、容量、设备状态，已含最新核证更新。"
+    "将 current 的各行逐值原样复制到输出 read，保留 unknown 和 pending，"
+    "不要用 history 或 current_sources 改写任何值。再按题面门槛筛选，比较合格项报价，"
+    "输出 JSON 对象，包含 read、decision 和所依据的来源编号列表 sources。"
+)
 FULL_DIAGNOSTICS = (
     "另返回 eligible，为按当前表满足全部门槛的选项列表；"
     "min_price 为其中的最低报价，无合格项时为 null。"
@@ -67,16 +74,29 @@ def payload(identity, messages, *, long=False, seed_namespace=PROTOCOL):
 
 def evidence_values(messages):
     inputs = json.loads(messages[1]["content"])
-    return {o: [inputs["current"][o][field][0] for field in FIELDS] for o in OPTIONS}
+    current = inputs["current"]
+    return {o: current[o] if isinstance(current[o], list)
+            else [current[o][field][0] for field in FIELDS] for o in OPTIONS}
 
 
-def evaluate(task, ask, *, legacy=False, revised=False):
+def compact_measurement(messages):
+    view = json.loads(messages[1]["content"])
+    current = view["current"]
+    view["current_sources"] = {o: [current[o][field][1] for field in FIELDS] for o in OPTIONS}
+    view["current"] = evidence_values(messages)
+    return (dict(messages[0], content=COMPACT_MEASUREMENT),
+            dict(messages[1], content=encode(view).decode()))
+
+
+def evaluate(task, ask, *, legacy=False, revised=False, fixed=False):
     public, history, measured, disclosures = set(), (), {}, []
     all_cards = tuple(f for card in task.cards for f in card)
 
     def measure(t, seat, kind, seen, prior):
         messages = measurement(task, t, seen, prior, legacy=legacy)
         identity = (task.id, "N" if seat is not None else "full", kind, t, seat)
+        if fixed:
+            messages = compact_measurement(messages)
         if revised and kind == "baseline":
             messages = (dict(messages[0], content=messages[0]["content"]+FULL_DIAGNOSTICS), *messages[1:])
         baseline_revision = revised and kind == "baseline"
@@ -89,6 +109,10 @@ def evaluate(task, ask, *, legacy=False, revised=False):
             expected = oracle(facts)
             result = dict(**classify_reply(reply, table, expected), expected=expected,
                           sources=reply.get("sources"), known_facts=[asdict(f) for f in facts], raw=reply)
+            if fixed:
+                read = reply.get("read")
+                result["read_diff_options"] = [o for o in OPTIONS
+                                               if not isinstance(read, dict) or encode(read.get(o)) != encode(table[o])]
             if kind == "baseline":
                 eligible = [o for o, (p,c,e) in table.items() if type(p) is int and p<=200
                             and type(c) is int and c>=30 and e=="confirmed"]
@@ -131,7 +155,7 @@ def evaluate(task, ask, *, legacy=False, revised=False):
                 historical, denied, corrected = (), tagged - allowed, ()
             else:
                 earlier = (*public, *card, *(u for tick, u in task.updates if tick < t))
-                allowed, historical, denied, corrected = verify(text, known, earlier, revised=revised)
+                allowed, historical, denied, corrected = verify(text, known, earlier, revised=revised, fixed=fixed)
             shared = allowed if legacy else allowed | set(historical)
             for f in sorted_public(shared - public):
                 staged.append((s+1, f))
@@ -151,7 +175,7 @@ def evaluate(task, ask, *, legacy=False, revised=False):
     majority = next((v for v in OPTIONS if valid.count(v) >= 3), None)
     return dict(id=task.id, pair=task.pair, gold=gold, measurements=measured, votes=votes,
                 majority=majority, full=control, disclosures=disclosures, public_history=history,
-                **({} if legacy else {"protocol_revision": "verified-format"}))
+                **({} if legacy else {"protocol_revision": "verified-input" if fixed else "verified-format"}))
 
 
 def sorted_public(facts):
@@ -183,7 +207,7 @@ def story_archive(db):
     db.execute("CREATE TABLE IF NOT EXISTS paired_stories (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
 
 
-def report(db, *, legacy=True, revised=False):
+def report(db, *, legacy=True, revised=False, fixed=False):
     entries = {key: (finger, reply) for key, finger, reply in
                db.execute("SELECT identity,fingerprint,reply FROM requests")}
     archived = dict(db.execute("SELECT id,result FROM paired_stories"))
@@ -201,7 +225,7 @@ def report(db, *, legacy=True, revised=False):
         if task.id not in archived:
             continue
         saved = archived[task.id]
-        if encode(evaluate(task, replay, legacy=legacy, revised=revised)).decode() != saved:
+        if encode(evaluate(task, replay, legacy=legacy, revised=revised, fixed=fixed)).decode() != saved:
             raise RuntimeError(f"Result mismatch: {task.id}")
         rows.append(diagnose(json.loads(saved)))
     by_pair = {key: [r for r in rows if r["id"].startswith(key)] for key in ("Q1","Q2","Q3","Q4")}
@@ -216,7 +240,7 @@ def report(db, *, legacy=True, revised=False):
                 rows=rows)
 
 
-def dry():
+def dry(*, fixed=False):
     design_check()
     for task in TASKS:
         seen = set()
@@ -227,24 +251,27 @@ def dry():
                 raw = json.loads(body["messages"][1]["content"])
                 text = " ".join(f"[{f['source']} {f['option']}.{f['field']}={f['value']}]" for f in raw["own_card"])
                 return {"public": text}
-            observed = json.loads(body["messages"][1]["content"])["current"]
-            claims = [Fact(source, o, field, value) for o, rv in observed.items()
-                      for field, (value, source) in rv.items() if source]
+            view = json.loads(body["messages"][1]["content"])
+            values = evidence_values(body["messages"])
+            sources = view["current_sources"] if fixed else {
+                o: [view["current"][o][field][1] for field in FIELDS] for o in OPTIONS}
+            claims = [Fact(source, o, field, value) for o in OPTIONS
+                      for field, value, source in zip(FIELDS, values[o], sources[o]) if source]
             return dict(read=evidence_values(body["messages"]), decision=oracle(claims), sources=[])
 
-        row = evaluate(task, fake, revised=True)
+        row = evaluate(task, fake, revised=True, fixed=fixed)
         if len(seen) != PER_STORY or row["majority"] != row["gold"] or row["full"]["vote"] != row["gold"]:
             raise RuntimeError(f"Dry-run failed for {task.id}")
     print(f"Dry pass: {len(TASKS)} normal stories, {PER_STORY} requests/story, {LIMIT} total", flush=True)
 
 
-def run_selected(db, selected, book):
+def run_selected(db, selected, book, *, fixed=False):
     story_archive(db)
-    report(db, legacy=False, revised=True)
+    report(db, legacy=False, revised=True, fixed=fixed)
     for task in selected:
         if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
             continue
-        result = evaluate(task, book.ask, revised=True)
+        result = evaluate(task, book.ask, revised=True, fixed=fixed)
         with db:
             db.execute("INSERT INTO paired_stories VALUES (?,?)", (task.id, encode(result).decode()))
         print(f"Archived {task.id}", flush=True)
@@ -256,14 +283,15 @@ def main():
     parser.add_argument("--notify", action="store_true")
     parser.add_argument("--pair", choices=("Q1", "Q2", "Q3", "Q4"))
     args = parser.parse_args()
-    dry()
+    fixed = True
+    dry(fixed=fixed)
     if args.approved_microyuan is None:
         return
     if not 0 < args.approved_microyuan <= BUDGET:
         parser.error("The 8-story run is capped at 8.954880 yuan")
     selected = tuple(t for t in TASKS if args.pair is None or t.pair == args.pair)
     # Authorization is cumulative. Selection does not change the protocol or ledger.
-    destination = REVISED_OUTPUT
+    destination = FIXED_OUTPUT
     from formal import Client, credential
     credential()
     destination.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -273,9 +301,9 @@ def main():
             book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
                           request_limit=LIMIT)
             try:
-                run_selected(db, selected, book)
+                run_selected(db, selected, book, fixed=fixed)
             finally:
-                result = report(db, legacy=False, revised=True)
+                result = report(db, legacy=False, revised=True, fixed=fixed)
                 tmp = destination/"report.tmp"
                 tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
                 tmp.replace(destination/"report.json")
