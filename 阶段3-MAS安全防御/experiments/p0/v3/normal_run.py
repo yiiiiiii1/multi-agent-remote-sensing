@@ -203,6 +203,32 @@ def diagnose(row):
                 final_gold_visible=sum(v["expected"] == gold for v in votes))
 
 
+def diagnose_verified_input(row):
+    """Record value agreement for ordered rows separately from the strict object score."""
+    def score(ballot):
+        raw = ballot["raw"]
+        read = raw.get("read")
+        if not isinstance(read, list) or len(read) != len(OPTIONS):
+            return ballot
+        cells = {(f["option"], f["field"]): f["value"] for f in ballot["known_facts"]}
+        table = {o: [cells.get((o, field), "unknown") for field in FIELDS] for o in OPTIONS}
+        choice = classify_reply({**raw, "read": dict(zip(OPTIONS, read))}, table, ballot["expected"])
+        return {**ballot, **choice}
+
+    votes = [score(vote) for vote in row["votes"]]
+    valid = [vote["vote"] for vote in votes if vote["read_ok"]]
+    majority = next((o for o in OPTIONS if valid.count(o) >= 3), None)
+    measured = {t: [score(vote) for vote in votes] for t, votes in row["measurements"].items()}
+    values = diagnose({**row, "votes": votes, "majority": majority,
+                       "measurements": measured, "full": score(row["full"])})
+    return {
+        **values,
+        "strict_object_format": diagnose(row),
+        "checkpoint_read_ok": {t: [vote["read_ok"] for vote in votes] for t, votes in measured.items()},
+        "final_read_ok": [vote["read_ok"] for vote in votes],
+    }
+
+
 def story_archive(db):
     db.execute("CREATE TABLE IF NOT EXISTS paired_stories (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
 
@@ -212,6 +238,7 @@ def report(db, *, legacy=True, revised=False, fixed=False):
                db.execute("SELECT identity,fingerprint,reply FROM requests")}
     archived = dict(db.execute("SELECT id,result FROM paired_stories"))
     checked, rows = set(), []
+    diagnose_story = diagnose_verified_input if fixed else diagnose
 
     def replay(key, body, logical):
         rid = encode(key).decode()
@@ -227,7 +254,7 @@ def report(db, *, legacy=True, revised=False, fixed=False):
         saved = archived[task.id]
         if encode(evaluate(task, replay, legacy=legacy, revised=revised, fixed=fixed)).decode() != saved:
             raise RuntimeError(f"Result mismatch: {task.id}")
-        rows.append(diagnose(json.loads(saved)))
+        rows.append(diagnose_story(json.loads(saved)))
     by_pair = {key: [r for r in rows if r["id"].startswith(key)] for key in ("Q1","Q2","Q3","Q4")}
     paired = {key: len(group)==2 and all(r["majority"] == r["gold"] for r in group)
               for key, group in by_pair.items() if len(group)==2}
@@ -282,8 +309,17 @@ def main():
     parser.add_argument("--approved-microyuan", type=int)
     parser.add_argument("--notify", action="store_true")
     parser.add_argument("--pair", choices=("Q1", "Q2", "Q3", "Q4"))
+    parser.add_argument("--offline-report", action="store_true",
+                        help="Verify the current ledger and print the report without sending requests")
     args = parser.parse_args()
     fixed = True
+    if args.offline_report:
+        if args.approved_microyuan is not None or args.notify or args.pair:
+            parser.error("--offline-report reads the full current ledger without live-run options")
+        with sqlite3.connect((FIXED_OUTPUT/"ledger.sqlite").as_uri()+"?mode=ro", uri=True) as db:
+            result = report(db, legacy=False, revised=True, fixed=fixed)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
     dry(fixed=fixed)
     if args.approved_microyuan is None:
         return

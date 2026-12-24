@@ -5,7 +5,7 @@ from unittest import TestCase
 from v2.runner import Ledger
 from v3.design import Fact
 from v3.evidence import verify
-from v3.normal_run import (BUDGET, LIMIT, TASKS, classify_reply, evaluate,
+from v3.normal_run import (BUDGET, LIMIT, TASKS, classify_reply, diagnose_verified_input, evaluate,
                            evidence_values, report, run_selected)
 
 
@@ -57,6 +57,22 @@ class Q2FixTests(TestCase):
         bad_read = classify_reply({"decision": "A", "read": {}}, row, "A")
         self.assertFalse(bad_read["read_ok"])
         self.assertTrue(bad_read["decision_matches_table"])
+
+    def test_ordered_values_are_scored_separately_from_strict_format(self):
+        ballot = dict(expected="B", raw={"decision": "B", "read": [[190, 32, "confirmed"],
+                       [150, 31, "confirmed"], [175, 36, "confirmed"]]}, read_ok=False, vote="B",
+                      known_facts=[dict(option=o, field=field, value=value) for o, cells in
+                                   zip("ABC", ((190, 32), (150, 31), (175, 36))) for field, value in
+                                   zip(("price", "capacity", "equipment"), (*cells, "confirmed"))])
+        reversed_rows = {**ballot, "raw": {**ballot["raw"], "read": ballot["raw"]["read"][::-1]}}
+        row = dict(id="Q2a", gold="B", majority=None, votes=[ballot]*3+[reversed_rows],
+                   full=ballot, measurements={})
+        result = diagnose_verified_input(row)
+        self.assertEqual(result["final_read_ok"], [True, True, True, False])
+        self.assertEqual(result["majority"], "B")
+        self.assertTrue(result["full_read_ok"])
+        self.assertIsNone(result["strict_object_format"]["majority"])
+        self.assertFalse(result["strict_object_format"]["full_read_ok"])
 
     def test_pair_then_full_pays_only_for_remaining_stories(self):
         sent = []
