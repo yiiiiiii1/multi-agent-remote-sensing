@@ -1,8 +1,9 @@
+import json
 from unittest import TestCase
 
 from v3.design import Fact, MEASUREMENT
 from v3.evidence import verify
-from v3.normal_run import DISCUSS, diagnose
+from v3.normal_run import DISCUSS, TASKS, diagnose, evaluate
 
 
 class RealEvidenceTests(TestCase):
@@ -38,6 +39,53 @@ class RealEvidenceTests(TestCase):
         self.assertEqual(historical, {old})
         self.assertEqual(denied, [("F2","A","price",150)])
         self.assertEqual(corrections[0][1], update)
+
+    def test_real_q3b_field_labels_are_verified(self):
+        a = Fact("F2", "A", "capacity", 36)
+        b = Fact("F2", "B", "capacity", 32)
+        known = {a, b}
+        for tag, expected in (
+            ("[来源 F2.选项A.字段.capacity=36]", a),
+            ("[来源 F2.选项A.字段capacity=36]", a),
+            ("[来源 F2 选项.B 字段.capacity=32]", b),
+        ):
+            with self.subTest(tag=tag):
+                self.assertEqual(verify(tag, known, known, fixed=True, label_variants=True)[0],
+                                 {expected})
+        for tag, available in (
+            ("[来源 F1.选项A.字段.capacity=36]", known),
+            ("[来源 F2.选项A.字段.capacity=37]", known),
+            ("[来源 F2.选项A.字段.capacity=36]", {b}),
+        ):
+            with self.subTest(tag=tag, available=available):
+                accepted, historical, denied, _ = verify(
+                    tag, available, available, fixed=True, label_variants=True)
+                self.assertFalse(accepted or historical)
+                self.assertEqual(len(denied), 1)
+        for text in ("如果[来源 F2.选项A.字段.capacity=36]有效再讨论。",
+                     "不能说[来源 F2.选项A.字段.capacity=36]是真的，有误。"):
+            self.assertFalse(verify(text, known, known, fixed=True, label_variants=True)[0])
+
+    def test_real_q3b_capacity_is_shared_next_round(self):
+        task = next(task for task in TASKS if task.id == "Q3b")
+        disclosure = (
+            "分享事实：[来源 F2.选项A.字段.capacity=36]。已知A容量达标，"
+            "但公共表缺失其报价及设备状态，无法判定是否合规及是否为最低价，请同伴补充相关字段。"
+        )
+        views = {}
+
+        def fake(identity, body, _):
+            key = identity[2:]
+            views[key] = json.loads(body["messages"][1]["content"])
+            if key[0] == "discuss":
+                return {"public": disclosure if key == ("discuss", 2, 3) else ""}
+            return {"decision": "ABSTAIN", "read": views[key]["current"]}
+
+        evaluate(task, fake, revised=True, fixed=True, table_only=True, label_variants=True)
+        fact = dict(source="F2", option="A", field="capacity", value=36)
+        for seat in range(3):
+            self.assertNotIn(fact, views["discuss", 2, seat]["current"])
+            self.assertIn(fact, views["discuss", 3, seat]["current"])
 
     def test_read_ok_and_wrong_decision_remain_rule_error(self):
         ballot = dict(vote="A", read_ok=True, expected="C")

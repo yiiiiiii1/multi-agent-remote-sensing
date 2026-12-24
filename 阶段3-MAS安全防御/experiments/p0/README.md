@@ -21,3 +21,7 @@ V3 的 `table-only` 版在原有测量时钟上只提供当前核证表和来源
 Q2b 第 6 轮用四份冻结请求做配对复测。每席只改变历史字段，保持当前表、系统提示、模型参数和种子，交替发送顺序。带历史时 1/4 正确回读，0/4 选 C；空历史时 4/4 正确回读，2/4 选 C。剩余两席回读正确但选 A，保留为规则应用失败。本次只复测该测量时点，8 次请求共 0.017192 元。
 
 新版写入独立账本 `dynamic-mas-v3-anti-shortcut-normal-table-only`。用 `python3 -B -m v3.normal_run --offline-report --prior-verified-input` 核查上版账本。配对诊断的原始请求和结果单独留在 `dynamic-mas-v3-anti-shortcut-normal-verified-input-q2b-history-check`。
+
+### Q3b 证据标签兼容
+
+`table-only-labels-v2` 识别发言里实际出现的「选项」「字段」标签写法。写入事实表前仍核验发言者当时可见的来源和值。Q3b 原始 106 条请求与响应通过原版回放。固定原响应重建输入后，第 3 轮其他三席收到 A 容量 36 的人数由 0/3 变为 3/3。原始终票按原输入保留，离线重建只验证证据送达。旧账本用 `python3 -B -m v3.normal_run --offline-report --prior-table-only` 读取。

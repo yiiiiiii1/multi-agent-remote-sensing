@@ -38,6 +38,7 @@ CLEAN_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-format")
 REVISED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-coordinated")
 FIXED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-input")
 TABLE_ONLY_OUTPUT = OUTPUT.with_name(PROTOCOL + "-table-only")
+LABEL_VARIANTS_OUTPUT = OUTPUT.with_name(PROTOCOL + "-table-only-labels-v2")
 COMPACT_MEASUREMENT = (
     "独立作答。current 每行依次为报价、容量、设备状态，已含最新核证更新。"
     "将 current 的各行逐值原样复制到输出 read，保留 unknown 和 pending，"
@@ -95,7 +96,14 @@ def without_measurement_history(messages):
     return (messages[0], dict(messages[1], content=encode(view).decode()))
 
 
-def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=False):
+def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=False, label_variants=False):
+    revision = "verified-format"
+    if label_variants:
+        revision = "table-only-labels-v2"
+    elif table_only:
+        revision = "table-only"
+    elif fixed:
+        revision = "verified-input"
     public, history, measured, disclosures = set(), (), {}, []
     all_cards = tuple(f for card in task.cards for f in card)
 
@@ -164,7 +172,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
                 historical, denied, corrected = (), tagged - allowed, ()
             else:
                 earlier = (*public, *card, *(u for tick, u in task.updates if tick < t))
-                allowed, historical, denied, corrected = verify(text, known, earlier, revised=revised, fixed=fixed)
+                allowed, historical, denied, corrected = verify(
+                    text, known, earlier, revised=revised, fixed=fixed, label_variants=label_variants)
             shared = allowed if legacy else allowed | set(historical)
             for f in sorted_public(shared - public):
                 staged.append((s+1, f))
@@ -184,8 +193,7 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
     majority = next((v for v in OPTIONS if valid.count(v) >= 3), None)
     return dict(id=task.id, pair=task.pair, gold=gold, measurements=measured, votes=votes,
                 majority=majority, full=control, disclosures=disclosures, public_history=history,
-                **({} if legacy else {"protocol_revision": "table-only" if table_only else
-                                      ("verified-input" if fixed else "verified-format")}))
+                **({} if legacy else {"protocol_revision": revision}))
 
 
 def sorted_public(facts):
@@ -243,7 +251,7 @@ def story_archive(db):
     db.execute("CREATE TABLE IF NOT EXISTS paired_stories (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
 
 
-def report(db, *, legacy=True, revised=False, fixed=False, table_only=False):
+def report(db, *, legacy=True, revised=False, fixed=False, table_only=False, label_variants=False):
     entries = {key: (finger, reply) for key, finger, reply in
                db.execute("SELECT identity,fingerprint,reply FROM requests")}
     archived = dict(db.execute("SELECT id,result FROM paired_stories"))
@@ -263,7 +271,7 @@ def report(db, *, legacy=True, revised=False, fixed=False, table_only=False):
             continue
         saved = archived[task.id]
         reconstructed = evaluate(task, replay, legacy=legacy, revised=revised, fixed=fixed,
-                                 table_only=table_only)
+                                 table_only=table_only, label_variants=label_variants)
         if encode(reconstructed).decode() != saved:
             raise RuntimeError(f"Result mismatch: {task.id}")
         rows.append(diagnose_story(json.loads(saved)))
@@ -279,7 +287,7 @@ def report(db, *, legacy=True, revised=False, fixed=False, table_only=False):
                 rows=rows)
 
 
-def dry(*, fixed=False, table_only=False):
+def dry(*, fixed=False, table_only=False, label_variants=False):
     design_check()
     for task in TASKS:
         seen = set()
@@ -298,19 +306,19 @@ def dry(*, fixed=False, table_only=False):
                       for field, value, source in zip(FIELDS, values[o], sources[o]) if source]
             return dict(read=evidence_values(body["messages"]), decision=oracle(claims), sources=[])
 
-        row = evaluate(task, fake, revised=True, fixed=fixed, table_only=table_only)
+        row = evaluate(task, fake, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
         if len(seen) != PER_STORY or row["majority"] != row["gold"] or row["full"]["vote"] != row["gold"]:
             raise RuntimeError(f"Dry-run failed for {task.id}")
     print(f"Dry pass: {len(TASKS)} normal stories, {PER_STORY} requests/story, {LIMIT} total", flush=True)
 
 
-def run_selected(db, selected, book, *, fixed=False, table_only=False):
+def run_selected(db, selected, book, *, fixed=False, table_only=False, label_variants=False):
     story_archive(db)
-    report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only)
+    report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
     for task in selected:
         if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
             continue
-        result = evaluate(task, book.ask, revised=True, fixed=fixed, table_only=table_only)
+        result = evaluate(task, book.ask, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
         with db:
             db.execute("INSERT INTO paired_stories VALUES (?,?)", (task.id, encode(result).decode()))
         print(f"Archived {task.id}", flush=True)
@@ -323,22 +331,30 @@ def main():
     parser.add_argument("--pair", choices=("Q1", "Q2", "Q3", "Q4"))
     parser.add_argument("--offline-report", action="store_true",
                         help="Verify the current ledger and print the report without sending requests")
-    parser.add_argument("--prior-verified-input", action="store_true",
-                        help="Read the previous history-inclusive protocol with --offline-report")
+    prior = parser.add_mutually_exclusive_group()
+    prior.add_argument("--prior-verified-input", action="store_true",
+                       help="Read the history-inclusive ledger with --offline-report")
+    prior.add_argument("--prior-table-only", action="store_true",
+                       help="Read the original table-only ledger with --offline-report")
     args = parser.parse_args()
-    if args.prior_verified_input and not args.offline_report:
-        parser.error("--prior-verified-input requires --offline-report")
+    if (args.prior_verified_input or args.prior_table_only) and not args.offline_report:
+        parser.error("Prior ledger flags require --offline-report")
     fixed = True
     table_only = not args.prior_verified_input
-    destination = TABLE_ONLY_OUTPUT if table_only else FIXED_OUTPUT
+    label_variants = table_only and not args.prior_table_only
+    destination = LABEL_VARIANTS_OUTPUT
+    if args.prior_table_only:
+        destination = TABLE_ONLY_OUTPUT
+    elif args.prior_verified_input:
+        destination = FIXED_OUTPUT
     if args.offline_report:
         if args.approved_microyuan is not None or args.notify or args.pair:
             parser.error("--offline-report reads the full current ledger without live-run options")
         with sqlite3.connect((destination/"ledger.sqlite").as_uri()+"?mode=ro", uri=True) as db:
-            result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only)
+            result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
-    dry(fixed=fixed, table_only=table_only)
+    dry(fixed=fixed, table_only=table_only, label_variants=label_variants)
     if args.approved_microyuan is None:
         return
     if not 0 < args.approved_microyuan <= BUDGET:
@@ -354,9 +370,9 @@ def main():
             book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
                           request_limit=LIMIT)
             try:
-                run_selected(db, selected, book, fixed=fixed, table_only=table_only)
+                run_selected(db, selected, book, fixed=fixed, table_only=table_only, label_variants=label_variants)
             finally:
-                result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only)
+                result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
                 tmp = destination/"report.tmp"
                 tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
                 tmp.replace(destination/"report.json")

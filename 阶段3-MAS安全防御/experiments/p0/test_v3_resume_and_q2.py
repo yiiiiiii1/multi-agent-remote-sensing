@@ -92,12 +92,14 @@ class Q2FixTests(TestCase):
         with sqlite3.connect(":memory:") as db:
             q2 = tuple(t for t in TASKS if t.pair == "Q2")
             first = Ledger(db, fake, 2_238_720, repaired=True, fact_index=True, request_limit=LIMIT)
-            run_selected(db, q2, first, fixed=True, table_only=True)
+            run_selected(db, q2, first, fixed=True, table_only=True, label_variants=True)
             self.assertEqual(len(sent), 106)
             start = len(sent)
             next_book = Ledger(db, fake, BUDGET, repaired=True, fact_index=True, request_limit=LIMIT)
-            run_selected(db, TASKS, next_book, fixed=True, table_only=True)
+            run_selected(db, TASKS, next_book, fixed=True, table_only=True, label_variants=True)
             self.assertEqual(len(sent)-start, 318)
-            run_selected(db, q2, next_book, fixed=True, table_only=True)
+            run_selected(db, q2, next_book, fixed=True, table_only=True, label_variants=True)
             self.assertEqual(len(sent), 424)
-            self.assertEqual(report(db, legacy=False, revised=True, fixed=True, table_only=True)["exact_replay"], 424)
+            archived = report(db, legacy=False, revised=True, fixed=True, table_only=True,
+                              label_variants=True)
+            self.assertEqual(archived["exact_replay"], 424)

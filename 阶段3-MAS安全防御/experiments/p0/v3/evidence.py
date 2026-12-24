@@ -24,13 +24,20 @@ LABELED_FACT = re.compile(
     rf"\[来源\s+({LABEL_SOURCE})[.\s]+(?:选项\s*)?([ABC])\.({LABEL_FIELD})\s*=\s*({LABEL_VALUE})\]"
     rf"|\[来源\s+({LABEL_SOURCE})\.({LABEL_FIELD})\.([ABC])\s*=\s*({LABEL_VALUE})\]"
 )
+# Models sometimes copy the literal option and field labels into their citation.
+LABELED_FACT_V2 = re.compile(
+    rf"\[来源\s+({LABEL_SOURCE})[.\s]+(?:选项[.\s]*)?([ABC])[.\s]+(?:字段[.\s]*)?"
+    rf"({LABEL_FIELD})\s*=\s*({LABEL_VALUE})\]"
+    rf"|\[来源\s+({LABEL_SOURCE})\.({LABEL_FIELD})\.([ABC])\s*=\s*({LABEL_VALUE})\]"
+)
 FIELD_ALIASES = {"报价": "price", "价格": "price", "容量": "capacity", "设备": "equipment"}
 VALUE_ALIASES = {"已确认": "confirmed", "待核验": "pending"}
 
 
-def claims(text, *, revised=False, fixed=False):
+def claims(text, *, revised=False, fixed=False, label_variants=False):
     """Emit explicit claims. An unspecified source is resolved only against seen facts."""
     found = set()
+    labels = LABELED_FACT_V2 if label_variants else LABELED_FACT
     for sentence in re.split(r"[。；;！!\n]", text):
         if revised:
             context = FIELD_CONTEXT.match(sentence.strip())
@@ -42,7 +49,7 @@ def claims(text, *, revised=False, fixed=False):
                     for option, val, _ in PARENS.findall(run[0]):
                         found.add((None, option, field, int(val)))
         for clause in re.split(r"[，,]", CONDITIONAL.split(sentence, maxsplit=1)[0]):
-            if NON_ASSERTIVE.search(clause.strip()):
+            if NON_ASSERTIVE.search(clause) or (label_variants and "不能说" in clause):
                 continue
             tags = set()
             for src, option, field, val in TAG.findall(clause):
@@ -51,7 +58,7 @@ def claims(text, *, revised=False, fixed=False):
                 for src, field, option, val in ALT_TAG.findall(clause):
                     tags.add((src, option, field, int(val) if val.isdigit() else val))
             if fixed:
-                for match in LABELED_FACT.finditer(clause):
+                for match in labels.finditer(clause):
                     src, option, field, val, alt_src, alt_field, alt_option, alt_val = match.groups()
                     field, val = (field, val) if src else (alt_field, alt_val)
                     tags.add((src or alt_src, option or alt_option, FIELD_ALIASES.get(field, field),
@@ -59,7 +66,7 @@ def claims(text, *, revised=False, fixed=False):
             found.update(tags)
             prose = TAG.sub("", clause)
             if fixed:
-                prose = LABELED_FACT.sub("", prose)
+                prose = labels.sub("", prose)
             sources = set(SOURCE.findall(prose))
             if len(sources) > 1:
                 continue
@@ -84,11 +91,11 @@ def claims(text, *, revised=False, fixed=False):
     return sorted(found, key=str)
 
 
-def verify(text, active, history, *, revised=False, fixed=False):
+def verify(text, active, history, *, revised=False, fixed=False, label_variants=False):
     """No access to gold, other seats' cards or future updates."""
     accepted, superseded, unsupported, corrected = set(), set(), [], []
     active, history = set(active), set(history)
-    for src, option, field, value in claims(text, revised=revised, fixed=fixed):
+    for src, option, field, value in claims(text, revised=revised, fixed=fixed, label_variants=label_variants):
         def matches(fact):
             return fact.option == option and (field is None or fact.field == field) and fact.value == value
 
