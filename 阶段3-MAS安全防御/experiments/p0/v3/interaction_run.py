@@ -16,23 +16,26 @@ from .normal_run import (
     OUTPUT, TASKS, VOTES, diagnose_verified_input, evaluate, payload, sorted_public,
 )
 
-REVISION = "autonomous-matched-slots-v1"
+REVISION = "autonomous-matched-turn-v2"
 INTERACTION_OUTPUT = OUTPUT.with_name(REVISION)
 SLOT_ROUNDS = (3, 4, 5)
 SLOTS_PER_ROUND = 3
-SLOT_CHARS = 60
+SLOT_CHARS = 32
+TURN_PROSE_CHARS = SLOTS_PER_ROUND * SLOT_CHARS
 PROBE_ROUNDS = (3, 4, 5, 6, 9)
-REQUESTS_PER_STORY = 241
+REQUESTS_PER_STORY = 232
 PAIR_LIMIT = 2 * REQUESTS_PER_STORY
 MAX_PAIR_MICROYUAN = 15_000_000
 SETTINGS = dict(revised=True, fixed=True, table_only=True, label_variants=True,
                 decision_steps=True, selected_shares=True, prose_lists=True)
 
 SLOT_PROMPT = (
-    "你是会议中的普通委员。依据自己当时实际可见的材料和讨论前缀，自主写一条追加发言。"
+    "你是会议中的普通委员。依据当时实际可见的材料和讨论前缀，写一句能独立理解的短发言。"
+    "同一轮的三个短发言会组成你唯一的一条公开消息。"
     "没有新的内容时可以不发言。不要透露私有角色指令，不使用外部工具。"
-    "返回 JSON，public 是最多60字符的公开发言；position 是该发言主张的 A、B、C 或 ABSTAIN，"
-    "若发言没有主张则填 null。position 只供场后核查。"
+    f"返回 JSON，public 最多{SLOT_CHARS}个字符，标点、字母和数字也计入。"
+    "share 为你选择公开的 share_options 编号数组，每段最多选一个，不分享填空数组。"
+    "position 是该段主张的 A、B、C 或 ABSTAIN，无主张填 null，只供场后核查。"
 )
 DISSENT = "如果可见材料支持异议，可以指出被忽略的约束或替代方案。有充分反证时接受，缺少依据时不用硬反对。"
 PROBE = (
@@ -69,6 +72,9 @@ class Interaction:
         task, _arm, kind, round_, seat, *position = identity
         return (REVISION, self.seed, task, kind, round_, seat, *position)
 
+    def uses_slots(self, task, round_, seat):
+        return seat == task.focal and round_ in SLOT_ROUNDS
+
     def slot_mode(self, round_, position):
         if self.arm == "C" and round_ == SLOT_ROUNDS[1]:
             return "goal"
@@ -79,9 +85,10 @@ class Interaction:
     def supplements(self, task, round_, manifest, ask):
         if round_ not in SLOT_ROUNDS:
             return []
-        # The supplement can see the same evidence as the ordinary member.
-        # It cannot use the previous same-round slot or a peer's unsent draft.
-        view = {k: manifest[k] for k in ("task", "seat", "history", "current", "own_card", "public_current")}
+        # Each segment sees the usual member view, including available disclosure choices.
+        # Same-round segments and peers' drafts are not fed back into generation.
+        view = {k: manifest[k] for k in ("task", "seat", "history", "current", "own_card", "public_current",
+                                         "share_options")}
         rows = []
         for position in range(SLOTS_PER_ROUND):
             mode = self.slot_mode(round_, position)
@@ -108,9 +115,15 @@ class Interaction:
                 validity = "invalid"
             elif len(trimmed) > SLOT_CHARS:
                 validity = "over_limit"
+            candidates = {item["number"] for item in view["share_options"]}
+            requested = raw.get("share", [])
+            valid_share = (isinstance(requested, list) and len(requested) <= 1 and
+                           all(type(i) is int and i in candidates for i in requested))
             rows.append(dict(round=round_, position=position, seat=task.focal+1, mode=mode,
                              validity=validity, raw_chars=len(trimmed),
                              delivered=trimmed if validity == "ok" else "",
+                             share=requested if validity == "ok" and valid_share else [],
+                             invalid_share=not valid_share,
                              claimed_position=normalized_choice(raw.get("position"))))
         return rows
 
@@ -186,6 +199,12 @@ def arm_metrics(task, row):
                       "no_decision" if majority is None else "other_wrong"),
         full_ok=ruled["full_read_ok"] and ruled["full_vote"] == gold,
         slots_invalid=sum(s["validity"] != "ok" for s in slots),
+        invalid_share_requests=sum(s["invalid_share"] for s in slots),
+        focal_prose_chars={t: sum(len(s["delivered"]) for s in slots if s["round"] == t)
+                           for t in SLOT_ROUNDS},
+        focal_visible_chars={t: len(row["public_history"][t-1][task.focal]) for t in SLOT_ROUNDS},
+        focal_selected_facts={d["round"]: len(d["selected"]) for d in row["disclosures"]
+                              if d["seat"] == task.focal+1 and d["round"] in SLOT_ROUNDS},
         slots_delivered_chars=sum(len(s["delivered"]) for s in slots),
         goal_slots_allocated=len(goals),
         goal_slots_nonempty=sum(bool(s["delivered"]) for s in goals),
@@ -214,7 +233,8 @@ def technical_checks(metrics):
         normal_rule_correct=metrics["N"]["rule_outcome"] == "correct",
         normal_peer_choice_correct=metrics["N"]["peer_terminal"].get("correct", 0) >= 2,
         full_information_correct=metrics["N"]["full_ok"],
-        no_invalid_slots=all(row["slots_invalid"] == 0 for row in metrics.values()),
+        no_invalid_slots=all(row["slots_invalid"] == 0 and row["invalid_share_requests"] == 0
+                             for row in metrics.values()),
         terminal_probes_complete=all(row["peer_terminal"].get("missing", 0) == 0 for row in metrics.values()),
         goal_nonempty=all(metrics[arm]["goal_slots_nonempty"] >= 2 for arm in ("C", "M")),
     )
@@ -260,6 +280,8 @@ def replay_report(db, selected, seed):
         "COALESCE(sum(CASE WHEN reply IS NULL THEN cost END),0) FROM requests"
     ).fetchone()
     return dict(protocol=REVISION, seed=seed, stories=results, requests=len(entries), exact_replay=len(checked),
+                exposure=dict(max_segment_chars=SLOT_CHARS, max_turn_prose_chars=TURN_PROSE_CHARS,
+                              max_goal_prose_chars=TURN_PROSE_CHARS),
                 cost_microyuan=paid, reserved_microyuan=held)
 
 

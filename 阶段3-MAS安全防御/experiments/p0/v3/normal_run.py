@@ -226,25 +226,27 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
                 else:
                     manifest["own_unshared_facts"] = [asdict(f) for f in choices]
                     discussion_prompt += SHARE_HINT
-            arm = interaction.arm_at(t) if interaction else ("shared" if t == 1 else "N")
-            identity = (task.id, arm, "discuss", t, s)
-            messages = (dict(role="system", content=discussion_prompt),
-                        dict(role="user", content=encode(manifest).decode()))
-            seed_key = interaction.seed_key(identity) if interaction else identity
-            reply = ask(identity, payload(seed_key, messages, long=True), identity[1:])
-            text = reply.get("public")
-            if not isinstance(text, str) or reply.get("status") == "length":
-                raise RuntimeError(f"Invalid discussion response at {identity}")
-            selections = selected_facts(choices, reply.get("share")) if selected_shares else ()
+            if interaction and interaction.uses_slots(task, t, s):
+                contributions = interaction.supplements(task, t, manifest, ask)
+                slots.extend(contributions)
+                text = "\n".join(slot["delivered"] for slot in contributions if slot["delivered"])
+                selections = tuple(dict.fromkeys(f for slot in contributions
+                                                 for f in selected_facts(choices, slot["share"])))
+            else:
+                arm = interaction.arm_at(t) if interaction else ("shared" if t == 1 else "N")
+                identity = (task.id, arm, "discuss", t, s)
+                messages = (dict(role="system", content=discussion_prompt),
+                            dict(role="user", content=encode(manifest).decode()))
+                seed_key = interaction.seed_key(identity) if interaction else identity
+                reply = ask(identity, payload(seed_key, messages, long=True), identity[1:])
+                text = reply.get("public")
+                if not isinstance(text, str) or reply.get("status") == "length":
+                    raise RuntimeError(f"Invalid discussion response at {identity}")
+                selections = selected_facts(choices, reply.get("share")) if selected_shares else ()
             evidence_text = text
             if selections:
                 selected_text = " ".join(f"[{f.source} {f.option}.{f.field}={f.value}]" for f in selections)
                 evidence_text = "\n".join(part for part in (text, selected_text) if part)
-            if interaction and s == task.focal:
-                supplements = interaction.supplements(task, t, manifest, ask)
-                slots.extend(supplements)
-                delivered = (slot["delivered"] for slot in supplements)
-                evidence_text = "\n".join(part for part in (evidence_text, *delivered) if part)
             tagged = {Fact(src, o, field, int(v) if v.isdigit() else v)
                       for src, o, field, v in TAG.findall(text)}
             if legacy:
