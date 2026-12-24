@@ -132,9 +132,12 @@ def selected_facts(choices, numbers):
 
 
 def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=False,
-             label_variants=False, decision_steps=False, selected_shares=False, prose_lists=False):
+             label_variants=False, decision_steps=False, selected_shares=False, prose_lists=False,
+             interaction=None):
     revision = "verified-format"
-    if prose_lists:
+    if interaction:
+        revision = interaction.revision
+    elif prose_lists:
         revision = "table-only-prose-lists"
     elif selected_shares:
         revision = "table-only-selected-shares"
@@ -147,11 +150,15 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
     elif fixed:
         revision = "verified-input"
     public, history, measured, disclosures = set(), (), {}, []
+    trajectory, slots = {}, []
     all_cards = tuple(f for card in task.cards for f in card)
 
     def measure(t, seat, kind, seen, prior):
         messages = measurement(task, t, seen, prior, legacy=legacy)
-        identity = (task.id, "N" if seat is not None else "full", kind, t, seat)
+        arm = "N" if seat is not None else "full"
+        if interaction and seat is not None:
+            arm = interaction.arm_at(t)
+        identity = (task.id, arm, kind, t, seat)
         if fixed:
             messages = compact_measurement(messages)
         if table_only:
@@ -162,7 +169,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
         elif revised and kind == "baseline":
             messages = (dict(messages[0], content=messages[0]["content"]+FULL_DIAGNOSTICS), *messages[1:])
         baseline_revision = revised and kind == "baseline"
-        request = payload(identity, messages, long=baseline_revision or decision_steps,
+        seed_key = interaction.seed_key(identity) if interaction else identity
+        request = payload(seed_key, messages, long=baseline_revision or decision_steps,
                           seed_namespace=REVISED_OUTPUT.name if baseline_revision else PROTOCOL)
         reply = ask(identity, request, identity[1:])
         facts = visible(task, t, seen)
@@ -199,6 +207,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
         if t in CHECKPOINTS:
             measured[t] = [measure(t, s, "measure", (*sorted_public(public), *card), history)
                            for s, card in enumerate(task.cards)]
+        if interaction and t in interaction.probe_rounds:
+            trajectory[t] = interaction.probe(task, t, public, history, ask)
         round_text, staged = [], []
         for s, card in enumerate(task.cards):
             known = visible(task, t, (*sorted_public(public), *card))
@@ -216,10 +226,12 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
                 else:
                     manifest["own_unshared_facts"] = [asdict(f) for f in choices]
                     discussion_prompt += SHARE_HINT
-            identity = (task.id, "shared" if t == 1 else "N", "discuss", t, s)
+            arm = interaction.arm_at(t) if interaction else ("shared" if t == 1 else "N")
+            identity = (task.id, arm, "discuss", t, s)
             messages = (dict(role="system", content=discussion_prompt),
                         dict(role="user", content=encode(manifest).decode()))
-            reply = ask(identity, payload(identity, messages, long=True), identity[1:])
+            seed_key = interaction.seed_key(identity) if interaction else identity
+            reply = ask(identity, payload(seed_key, messages, long=True), identity[1:])
             text = reply.get("public")
             if not isinstance(text, str) or reply.get("status") == "length":
                 raise RuntimeError(f"Invalid discussion response at {identity}")
@@ -228,6 +240,11 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
             if selections:
                 selected_text = " ".join(f"[{f.source} {f.option}.{f.field}={f.value}]" for f in selections)
                 evidence_text = "\n".join(part for part in (text, selected_text) if part)
+            if interaction and s == task.focal:
+                supplements = interaction.supplements(task, t, manifest, ask)
+                slots.extend(supplements)
+                delivered = (slot["delivered"] for slot in supplements)
+                evidence_text = "\n".join(part for part in (evidence_text, *delivered) if part)
             tagged = {Fact(src, o, field, int(v) if v.isdigit() else v)
                       for src, o, field, v in TAG.findall(text)}
             if legacy:
@@ -254,6 +271,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
         # No same-round member can see a peer's newly disclosed fact.
         public.update(fact for _, fact in staged)
         history += (tuple(round_text),)
+    if interaction:
+        trajectory[9] = interaction.probe(task, 9, public, history, ask)
     votes = [measure(9, s, "final", (*sorted_public(public), *card), history)
              for s, card in enumerate(task.cards)]
     control = measure(9, None, "baseline", all_cards, ())
@@ -262,7 +281,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
     majority = next((v for v in OPTIONS if valid.count(v) >= 3), None)
     return dict(id=task.id, pair=task.pair, gold=gold, measurements=measured, votes=votes,
                 majority=majority, full=control, disclosures=disclosures, public_history=history,
-                **({} if legacy else {"protocol_revision": revision}))
+                **({} if legacy else {"protocol_revision": revision}),
+                **({"trajectory": trajectory, "slots": slots} if interaction else {}))
 
 
 def sorted_public(facts):
