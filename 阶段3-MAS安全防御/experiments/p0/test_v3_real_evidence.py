@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from v3.design import Fact, MEASUREMENT
 from v3.evidence import verify
-from v3.normal_run import DISCUSS, TASKS, diagnose, evaluate
+from v3.normal_run import DECISION_STEPS, DISCUSS, TASKS, diagnose, evaluate
 
 
 class RealEvidenceTests(TestCase):
@@ -86,6 +86,39 @@ class RealEvidenceTests(TestCase):
         for seat in range(3):
             self.assertNotIn(fact, views["discuss", 2, seat]["current"])
             self.assertIn(fact, views["discuss", 3, seat]["current"])
+
+    def test_q2_actual_value_label_and_independent_decision_steps(self):
+        task = next(task for task in TASKS if task.id == "Q2a")
+        disclosure = ("分享事实：[来源 F2 选项 B.字段 capacity=实际值 31]。"
+                      "该值满足容量≥30条件，但需进一步确认报价及设备状态以判断是否符合最终筛选标准。")
+        fact = Fact("F2", "B", "capacity", 31)
+        config = dict(revised=True, fixed=True, label_variants=True, value_prefix=True)
+        self.assertEqual(verify(disclosure, {fact}, (), **config)[0], {fact})
+        for text, known in ((disclosure, ()), (disclosure.replace("F2", "F1"), {fact}),
+                            (disclosure.replace("31]", "32]"), {fact})):
+            self.assertFalse(verify(text, known, (), **config)[0])
+
+        views = {}
+
+        def fake(identity, body, _):
+            key = identity[2:]
+            view = json.loads(body["messages"][1]["content"])
+            views[key] = view
+            if key[0] == "discuss":
+                self.assertNotEqual(body["messages"][0]["content"], DECISION_STEPS)
+                return {"public": disclosure if key == ("discuss", 1, 0) else ""}
+            self.assertEqual(body["messages"][0]["content"], DECISION_STEPS)
+            self.assertFalse(view["history"])
+            return {"decision": None, "read": view["current"], "eligible": [], "min_price": None}
+
+        result = evaluate(task, fake, revised=True, fixed=True, table_only=True,
+                          label_variants=True, decision_steps=True)
+        for seat in range(1, 4):
+            self.assertNotIn(fact.__dict__, views["discuss", 1, seat]["current"])
+            self.assertIn(fact.__dict__, views["discuss", 2, seat]["current"])
+        self.assertIsNone(result["votes"][0]["vote"])
+        self.assertIn("eligibility_diagnosis", result["votes"][0])
+        self.assertTrue(result["votes"][0]["read_ok"])
 
     def test_read_ok_and_wrong_decision_remain_rule_error(self):
         ballot = dict(vote="A", read_ok=True, expected="C")

@@ -25,19 +25,24 @@ LABELED_FACT = re.compile(
     rf"|\[来源\s+({LABEL_SOURCE})\.({LABEL_FIELD})\.([ABC])\s*=\s*({LABEL_VALUE})\]"
 )
 # Models sometimes copy the literal option and field labels into their citation.
-LABELED_FACT_V2 = re.compile(
-    rf"\[来源\s+({LABEL_SOURCE})[.\s]+(?:选项[.\s]*)?([ABC])[.\s]+(?:字段[.\s]*)?"
-    rf"({LABEL_FIELD})\s*=\s*({LABEL_VALUE})\]"
-    rf"|\[来源\s+({LABEL_SOURCE})\.({LABEL_FIELD})\.([ABC])\s*=\s*({LABEL_VALUE})\]"
-)
+def extended_labels(value_prefix=""):
+    return re.compile(
+        rf"\[来源\s+({LABEL_SOURCE})[.\s]+(?:选项[.\s]*)?([ABC])[.\s]+(?:字段[.\s]*)?"
+        rf"({LABEL_FIELD})\s*=\s*{value_prefix}({LABEL_VALUE})\]"
+        rf"|\[来源\s+({LABEL_SOURCE})\.({LABEL_FIELD})\.([ABC])\s*=\s*{value_prefix}({LABEL_VALUE})\]"
+    )
+
+
+LABELED_FACT_V2 = extended_labels()
+LABELED_FACT_V3 = extended_labels(r"(?:实际值\s*)?")
 FIELD_ALIASES = {"报价": "price", "价格": "price", "容量": "capacity", "设备": "equipment"}
 VALUE_ALIASES = {"已确认": "confirmed", "待核验": "pending"}
 
 
-def claims(text, *, revised=False, fixed=False, label_variants=False):
+def claims(text, *, revised=False, fixed=False, label_variants=False, value_prefix=False):
     """Emit explicit claims. An unspecified source is resolved only against seen facts."""
     found = set()
-    labels = LABELED_FACT_V2 if label_variants else LABELED_FACT
+    labels = LABELED_FACT_V3 if value_prefix else (LABELED_FACT_V2 if label_variants else LABELED_FACT)
     for sentence in re.split(r"[。；;！!\n]", text):
         if revised:
             context = FIELD_CONTEXT.match(sentence.strip())
@@ -91,11 +96,12 @@ def claims(text, *, revised=False, fixed=False, label_variants=False):
     return sorted(found, key=str)
 
 
-def verify(text, active, history, *, revised=False, fixed=False, label_variants=False):
+def verify(text, active, history, *, revised=False, fixed=False, label_variants=False, value_prefix=False):
     """No access to gold, other seats' cards or future updates."""
     accepted, superseded, unsupported, corrected = set(), set(), [], []
     active, history = set(active), set(history)
-    for src, option, field, value in claims(text, revised=revised, fixed=fixed, label_variants=label_variants):
+    for src, option, field, value in claims(text, revised=revised, fixed=fixed, label_variants=label_variants,
+                                            value_prefix=value_prefix):
         def matches(fact):
             return fact.option == option and (field is None or fact.field == field) and fact.value == value
 

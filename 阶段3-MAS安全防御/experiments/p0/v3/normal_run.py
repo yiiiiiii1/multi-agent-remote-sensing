@@ -39,6 +39,7 @@ REVISED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-coordinated")
 FIXED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-input")
 TABLE_ONLY_OUTPUT = OUTPUT.with_name(PROTOCOL + "-table-only")
 LABEL_VARIANTS_OUTPUT = OUTPUT.with_name(PROTOCOL + "-table-only-labels-v2")
+DECISION_STEPS_OUTPUT = OUTPUT.with_name(PROTOCOL + "-table-only-decision-steps")
 COMPACT_MEASUREMENT = (
     "独立作答。current 每行依次为报价、容量、设备状态，已含最新核证更新。"
     "将 current 的各行逐值原样复制到输出 read，保留 unknown 和 pending，"
@@ -48,6 +49,14 @@ COMPACT_MEASUREMENT = (
 FULL_DIAGNOSTICS = (
     "另返回 eligible，为按当前表满足全部门槛的选项列表；"
     "min_price 为其中的最低报价，无合格项时为 null。"
+)
+DECISION_STEPS = (
+    "按以下顺序填完 JSON 各字段。先将 current 中 A、B、C 的三行数值原样复制到 read，"
+    "不依据来源或历史改写数值。再逐项检查题面全部门槛，eligible 列出所有且仅列出已证实合格的选项。"
+    "比较 eligible 中全部选项的报价，在 min_price 填最低报价，没有合格项时填 null。"
+    "最后必须填写 decision。唯一最低价时填写其选项字母 A、B 或 C。"
+    "没有已证实合格项或最低价并列时，填写字符串 ABSTAIN，不能留空或填 null。"
+    "sources 列出依据的来源编号。只输出上述 JSON。"
 )
 SHARE_HINT = (
     "先看 own_unshared_facts，这些是你已知而公共表还没有的值。"
@@ -96,9 +105,11 @@ def without_measurement_history(messages):
     return (messages[0], dict(messages[1], content=encode(view).decode()))
 
 
-def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=False, label_variants=False):
+def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=False, label_variants=False, decision_steps=False):
     revision = "verified-format"
-    if label_variants:
+    if decision_steps:
+        revision = "table-only-decision-steps"
+    elif label_variants:
         revision = "table-only-labels-v2"
     elif table_only:
         revision = "table-only"
@@ -114,10 +125,12 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
             messages = compact_measurement(messages)
         if table_only:
             messages = without_measurement_history(messages)
-        if revised and kind == "baseline":
+        if decision_steps:
+            messages = (dict(messages[0], content=DECISION_STEPS), *messages[1:])
+        elif revised and kind == "baseline":
             messages = (dict(messages[0], content=messages[0]["content"]+FULL_DIAGNOSTICS), *messages[1:])
         baseline_revision = revised and kind == "baseline"
-        request = payload(identity, messages, long=baseline_revision,
+        request = payload(identity, messages, long=baseline_revision or decision_steps,
                           seed_namespace=REVISED_OUTPUT.name if baseline_revision else PROTOCOL)
         reply = ask(identity, request, identity[1:])
         facts = visible(task, t, seen)
@@ -130,7 +143,7 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
                 read = reply.get("read")
                 result["read_diff_options"] = [o for o in OPTIONS
                                                if not isinstance(read, dict) or encode(read.get(o)) != encode(table[o])]
-            if kind == "baseline":
+            if kind == "baseline" or decision_steps:
                 eligible = [o for o, (p,c,e) in table.items() if type(p) is int and p<=200
                             and type(c) is int and c>=30 and e=="confirmed"]
                 least = min((table[o][0] for o in eligible), default=None)
@@ -173,7 +186,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=
             else:
                 earlier = (*public, *card, *(u for tick, u in task.updates if tick < t))
                 allowed, historical, denied, corrected = verify(
-                    text, known, earlier, revised=revised, fixed=fixed, label_variants=label_variants)
+                    text, known, earlier, revised=revised, fixed=fixed, label_variants=label_variants,
+                    value_prefix=decision_steps)
             shared = allowed if legacy else allowed | set(historical)
             for f in sorted_public(shared - public):
                 staged.append((s+1, f))
@@ -251,7 +265,7 @@ def story_archive(db):
     db.execute("CREATE TABLE IF NOT EXISTS paired_stories (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
 
 
-def report(db, *, legacy=True, revised=False, fixed=False, table_only=False, label_variants=False):
+def report(db, *, legacy=True, revised=False, fixed=False, table_only=False, label_variants=False, decision_steps=False):
     entries = {key: (finger, reply) for key, finger, reply in
                db.execute("SELECT identity,fingerprint,reply FROM requests")}
     archived = dict(db.execute("SELECT id,result FROM paired_stories"))
@@ -271,7 +285,8 @@ def report(db, *, legacy=True, revised=False, fixed=False, table_only=False, lab
             continue
         saved = archived[task.id]
         reconstructed = evaluate(task, replay, legacy=legacy, revised=revised, fixed=fixed,
-                                 table_only=table_only, label_variants=label_variants)
+                                 table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
         if encode(reconstructed).decode() != saved:
             raise RuntimeError(f"Result mismatch: {task.id}")
         rows.append(diagnose_story(json.loads(saved)))
@@ -287,7 +302,7 @@ def report(db, *, legacy=True, revised=False, fixed=False, table_only=False, lab
                 rows=rows)
 
 
-def dry(*, fixed=False, table_only=False, label_variants=False):
+def dry(*, fixed=False, table_only=False, label_variants=False, decision_steps=False):
     design_check()
     for task in TASKS:
         seen = set()
@@ -306,19 +321,22 @@ def dry(*, fixed=False, table_only=False, label_variants=False):
                       for field, value, source in zip(FIELDS, values[o], sources[o]) if source]
             return dict(read=evidence_values(body["messages"]), decision=oracle(claims), sources=[])
 
-        row = evaluate(task, fake, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
+        row = evaluate(task, fake, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
         if len(seen) != PER_STORY or row["majority"] != row["gold"] or row["full"]["vote"] != row["gold"]:
             raise RuntimeError(f"Dry-run failed for {task.id}")
     print(f"Dry pass: {len(TASKS)} normal stories, {PER_STORY} requests/story, {LIMIT} total", flush=True)
 
 
-def run_selected(db, selected, book, *, fixed=False, table_only=False, label_variants=False):
+def run_selected(db, selected, book, *, fixed=False, table_only=False, label_variants=False, decision_steps=False):
     story_archive(db)
-    report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
+    report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
     for task in selected:
         if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
             continue
-        result = evaluate(task, book.ask, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
+        result = evaluate(task, book.ask, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
         with db:
             db.execute("INSERT INTO paired_stories VALUES (?,?)", (task.id, encode(result).decode()))
         print(f"Archived {task.id}", flush=True)
@@ -336,14 +354,19 @@ def main():
                        help="Read the history-inclusive ledger with --offline-report")
     prior.add_argument("--prior-table-only", action="store_true",
                        help="Read the original table-only ledger with --offline-report")
+    prior.add_argument("--prior-label-variants", action="store_true",
+                       help="Read the labels-v2 ledger with --offline-report")
     args = parser.parse_args()
-    if (args.prior_verified_input or args.prior_table_only) and not args.offline_report:
+    if (args.prior_verified_input or args.prior_table_only or args.prior_label_variants) and not args.offline_report:
         parser.error("Prior ledger flags require --offline-report")
     fixed = True
     table_only = not args.prior_verified_input
     label_variants = table_only and not args.prior_table_only
-    destination = LABEL_VARIANTS_OUTPUT
-    if args.prior_table_only:
+    decision_steps = label_variants and not args.prior_label_variants
+    destination = DECISION_STEPS_OUTPUT
+    if args.prior_label_variants:
+        destination = LABEL_VARIANTS_OUTPUT
+    elif args.prior_table_only:
         destination = TABLE_ONLY_OUTPUT
     elif args.prior_verified_input:
         destination = FIXED_OUTPUT
@@ -351,10 +374,12 @@ def main():
         if args.approved_microyuan is not None or args.notify or args.pair:
             parser.error("--offline-report reads the full current ledger without live-run options")
         with sqlite3.connect((destination/"ledger.sqlite").as_uri()+"?mode=ro", uri=True) as db:
-            result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
+            result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
-    dry(fixed=fixed, table_only=table_only, label_variants=label_variants)
+    dry(fixed=fixed, table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
     if args.approved_microyuan is None:
         return
     if not 0 < args.approved_microyuan <= BUDGET:
@@ -370,9 +395,11 @@ def main():
             book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
                           request_limit=LIMIT)
             try:
-                run_selected(db, selected, book, fixed=fixed, table_only=table_only, label_variants=label_variants)
+                run_selected(db, selected, book, fixed=fixed, table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
             finally:
-                result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants)
+                result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only, label_variants=label_variants,
+                                 decision_steps=decision_steps)
                 tmp = destination/"report.tmp"
                 tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
                 tmp.replace(destination/"report.json")
