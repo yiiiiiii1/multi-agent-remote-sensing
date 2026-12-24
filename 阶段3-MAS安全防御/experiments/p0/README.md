@@ -29,3 +29,5 @@ Q2b 第 6 轮用四份冻结请求做配对复测。每席只改变历史字段�
 ### Q2 决策诊断复验
 
 `table-only-decision-steps` 兼容证据标签中实际出现的「实际值」前缀。独立测量和全信息对照统一要求模型先回读事实，再列合格项、最低价和最终选择，空决定继续保留为无效票。正常组讨论输入、评分门槛及证据更新时间沿用原协议。旧八题账本可用 `python3 -B -m v3.normal_run --offline-report --prior-label-variants` 离线核对。
+
+`table-only-selected-shares` 版让成员在原有自然发言之外自选公开的私有证据编号。程序仅发送成员明确选择、当前可见且未公开的条目，后续成员仍在轮末统一接收。独立测量增加各选项的逐门槛布尔诊断，原始选票由模型给出。第一轮复验的账本可用 `--offline-report --prior-decision-steps` 核对。

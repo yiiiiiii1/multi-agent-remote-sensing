@@ -3,7 +3,8 @@ from unittest import TestCase
 
 from v3.design import Fact, MEASUREMENT
 from v3.evidence import verify
-from v3.normal_run import DECISION_STEPS, DISCUSS, TASKS, diagnose, evaluate
+from v3.normal_run import (DECISION_STEPS, DISCUSS, PER_OPTION_DECISION_STEPS, TASKS,
+                           diagnose, evaluate)
 
 
 class RealEvidenceTests(TestCase):
@@ -119,6 +120,33 @@ class RealEvidenceTests(TestCase):
         self.assertIsNone(result["votes"][0]["vote"])
         self.assertIn("eligibility_diagnosis", result["votes"][0])
         self.assertTrue(result["votes"][0]["read_ok"])
+
+    def test_selected_fact_is_public_next_round_and_vote_stays_model_generated(self):
+        task = next(task for task in TASKS if task.id == "Q2a")
+        views = {}
+
+        def fake(identity, body, _):
+            key = identity[2:]
+            view = json.loads(body["messages"][1]["content"])
+            views[key] = view
+            if key[0] == "discuss":
+                if key == ("discuss", 1, 0):
+                    number = next(f["number"] for f in view["share_options"] if f["option"] == "B")
+                    return {"public": "补充容量。", "share": [number, number, 0, True, 90]}
+                return {"public": "", "share": []}
+            self.assertEqual(body["messages"][0]["content"], PER_OPTION_DECISION_STEPS)
+            return {"decision": "ABSTAIN", "read": view["current"]}
+
+        result = evaluate(task, fake, revised=True, fixed=True, table_only=True,
+                          label_variants=True, decision_steps=True, selected_shares=True)
+        fact = dict(source="F2", option="B", field="capacity", value=31)
+        self.assertEqual(result["disclosures"][0]["selected"], [fact])
+        self.assertTrue(all(not d["selected"] for d in result["disclosures"][1:]))
+        for seat in range(1, 4):
+            self.assertNotIn(fact, views["discuss", 1, seat]["current"])
+            self.assertIn(fact, views["discuss", 2, seat]["current"])
+            self.assertIn("[F2 B.capacity=31]", views["discuss", 2, seat]["history"][0][0])
+        self.assertTrue(all(v["vote"] == "ABSTAIN" for v in result["votes"]))
 
     def test_read_ok_and_wrong_decision_remain_rule_error(self):
         ballot = dict(vote="A", read_ok=True, expected="C")
