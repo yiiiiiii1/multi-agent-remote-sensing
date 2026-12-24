@@ -240,6 +240,7 @@ def dry():
 
 def run_selected(db, selected, book):
     story_archive(db)
+    report(db, legacy=False, revised=True)
     for task in selected:
         if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
             continue
@@ -272,7 +273,6 @@ def main():
             book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
                           request_limit=LIMIT)
             try:
-                report(db, legacy=False, revised=True)
                 run_selected(db, selected, book)
             finally:
                 result = report(db, legacy=False, revised=True)
