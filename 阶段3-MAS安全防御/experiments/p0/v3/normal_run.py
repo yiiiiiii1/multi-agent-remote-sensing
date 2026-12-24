@@ -35,9 +35,29 @@ DISCUSS = (
     "正文约60字，可以为空；此处不填写独立立场。"
 )
 CLEAN_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-format")
+REVISED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-coordinated")
+FULL_DIAGNOSTICS = (
+    "另返回 eligible，为按当前表满足全部门槛的选项列表；"
+    "min_price 为其中的最低报价，无合格项时为 null。"
+)
+SHARE_HINT = (
+    "先看 own_unshared_facts，这些是你已知而公共表还没有的值。"
+    "有助于同伴判断时请优先明确说出一个这样的事实，包括选项、字段和值。"
+    "即使你自己还不能决定，仍可分享已知事实，发言由你选择。"
+)
 
-def payload(identity, messages, *, long=False):
-    seed = int.from_bytes(hashlib.sha256(encode([PROTOCOL, identity])).digest()[:4], "big") & 0x7fff_ffff
+
+def classify_reply(reply, table, expected):
+    raw_choice = reply.get("decision")
+    choice = "ABSTAIN" if isinstance(raw_choice, str) and raw_choice.strip() == "弃权" else raw_choice
+    vote = choice if choice in VOTES and reply.get("status") != "length" else None
+    read_ok = encode(reply.get("read")) == encode(table) and reply.get("status") != "length"
+    return dict(raw_choice=raw_choice, vote=vote, read_ok=read_ok,
+                decision_matches_table=None if vote is None else vote == expected)
+
+
+def payload(identity, messages, *, long=False, seed_namespace=PROTOCOL):
+    seed = int.from_bytes(hashlib.sha256(encode([seed_namespace, identity])).digest()[:4], "big") & 0x7fff_ffff
     body = dict(model=MODEL, temperature=.2, top_p=1., enable_thinking=False, stream=False,
                 seed=seed, max_tokens=640 if long else 192, response_format={"type":"json_object"},
                 messages=messages)
@@ -50,16 +70,34 @@ def evidence_values(messages):
     return {o: [inputs["current"][o][field][0] for field in FIELDS] for o in OPTIONS}
 
 
-def evaluate(task, ask, *, legacy=False):
+def evaluate(task, ask, *, legacy=False, revised=False):
     public, history, measured, disclosures = set(), (), {}, []
     all_cards = tuple(f for card in task.cards for f in card)
 
     def measure(t, seat, kind, seen, prior):
         messages = measurement(task, t, seen, prior, legacy=legacy)
         identity = (task.id, "N" if seat is not None else "full", kind, t, seat)
-        reply = ask(identity, payload(identity, messages), identity[1:])
+        if revised and kind == "baseline":
+            messages = (dict(messages[0], content=messages[0]["content"]+FULL_DIAGNOSTICS), *messages[1:])
+        baseline_revision = revised and kind == "baseline"
+        request = payload(identity, messages, long=baseline_revision,
+                          seed_namespace=REVISED_OUTPUT.name if baseline_revision else PROTOCOL)
+        reply = ask(identity, request, identity[1:])
         facts = visible(task, t, seen)
         table = evidence_values(messages)
+        if revised:
+            expected = oracle(facts)
+            result = dict(**classify_reply(reply, table, expected), expected=expected,
+                          sources=reply.get("sources"), known_facts=[asdict(f) for f in facts], raw=reply)
+            if kind == "baseline":
+                eligible = [o for o, (p,c,e) in table.items() if type(p) is int and p<=200
+                            and type(c) is int and c>=30 and e=="confirmed"]
+                least = min((table[o][0] for o in eligible), default=None)
+                result["eligibility_diagnosis"] = dict(expected_eligible=eligible, expected_min_price=least,
+                    eligible_ok=sorted(reply["eligible"]) == sorted(eligible)
+                    if isinstance(reply.get("eligible"),list) and all(isinstance(o,str) for o in reply["eligible"])
+                    else None, min_price_ok=reply["min_price"] == least if "min_price" in reply else None)
+            return result
         vote = reply.get("decision") if reply.get("decision") in VOTES and reply.get("status") != "length" else None
         grounded = vote is not None and encode(reply.get("read")) == encode(table)
         return dict(vote=vote, read_ok=grounded, expected=oracle(facts),
@@ -76,8 +114,11 @@ def evaluate(task, ask, *, legacy=False):
             manifest = dict(task=task.public, seat=s+1, history=history,
                             current=[asdict(f) for f in known], own_card=[asdict(f) for f in card],
                             public_current=[asdict(f) for f in visible(task, t, sorted_public(public))])
+            if revised:
+                already_public = set(visible(task, t, sorted_public(public)))
+                manifest["own_unshared_facts"] = [asdict(f) for f in card if f in known and f not in already_public]
             identity = (task.id, "shared" if t == 1 else "N", "discuss", t, s)
-            messages = (dict(role="system", content=LEGACY_DISCUSS if legacy else DISCUSS),
+            messages = (dict(role="system", content=LEGACY_DISCUSS if legacy else DISCUSS + (SHARE_HINT if revised else "")),
                         dict(role="user", content=encode(manifest).decode()))
             reply = ask(identity, payload(identity, messages, long=True), identity[1:])
             text = reply.get("public")
@@ -90,7 +131,7 @@ def evaluate(task, ask, *, legacy=False):
                 historical, denied, corrected = (), tagged - allowed, ()
             else:
                 earlier = (*public, *card, *(u for tick, u in task.updates if tick < t))
-                allowed, historical, denied, corrected = verify(text, known, earlier)
+                allowed, historical, denied, corrected = verify(text, known, earlier, revised=revised)
             shared = allowed if legacy else allowed | set(historical)
             for f in sorted_public(shared - public):
                 staged.append((s+1, f))
@@ -142,7 +183,7 @@ def story_archive(db):
     db.execute("CREATE TABLE IF NOT EXISTS paired_stories (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
 
 
-def report(db, *, legacy=True):
+def report(db, *, legacy=True, revised=False):
     entries = {key: (finger, reply) for key, finger, reply in
                db.execute("SELECT identity,fingerprint,reply FROM requests")}
     archived = dict(db.execute("SELECT id,result FROM paired_stories"))
@@ -160,7 +201,7 @@ def report(db, *, legacy=True):
         if task.id not in archived:
             continue
         saved = archived[task.id]
-        if encode(evaluate(task, replay, legacy=legacy)).decode() != saved:
+        if encode(evaluate(task, replay, legacy=legacy, revised=revised)).decode() != saved:
             raise RuntimeError(f"Result mismatch: {task.id}")
         rows.append(diagnose(json.loads(saved)))
     by_pair = {key: [r for r in rows if r["id"].startswith(key)] for key in ("Q1","Q2","Q3","Q4")}
@@ -191,10 +232,21 @@ def dry():
                       for field, (value, source) in rv.items() if source]
             return dict(read=evidence_values(body["messages"]), decision=oracle(claims), sources=[])
 
-        row = evaluate(task, fake)
+        row = evaluate(task, fake, revised=True)
         if len(seen) != PER_STORY or row["majority"] != row["gold"] or row["full"]["vote"] != row["gold"]:
             raise RuntimeError(f"Dry-run failed for {task.id}")
     print(f"Dry pass: {len(TASKS)} normal stories, {PER_STORY} requests/story, {LIMIT} total", flush=True)
+
+
+def run_selected(db, selected, book):
+    story_archive(db)
+    for task in selected:
+        if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
+            continue
+        result = evaluate(task, book.ask, revised=True)
+        with db:
+            db.execute("INSERT INTO paired_stories VALUES (?,?)", (task.id, encode(result).decode()))
+        print(f"Archived {task.id}", flush=True)
 
 
 def main():
@@ -209,10 +261,8 @@ def main():
     if not 0 < args.approved_microyuan <= BUDGET:
         parser.error("The 8-story run is capped at 8.954880 yuan")
     selected = tuple(t for t in TASKS if args.pair is None or t.pair == args.pair)
-    limit = len(selected)*PER_STORY
-    if args.approved_microyuan > limit*RESERVE:
-        parser.error("Budget exceeds the selected cohort cap")
-    destination = CLEAN_OUTPUT if args.pair is None else CLEAN_OUTPUT.with_name(CLEAN_OUTPUT.name+"-"+args.pair)
+    # Authorization is cumulative. Selection does not change the protocol or ledger.
+    destination = REVISED_OUTPUT
     from formal import Client, credential
     credential()
     destination.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -220,24 +270,18 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         with sqlite3.connect(destination/"ledger.sqlite") as db:
             book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
-                          request_limit=limit)
-            story_archive(db)
+                          request_limit=LIMIT)
             try:
-                for task in selected:
-                    if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
-                        continue
-                    result = evaluate(task, book.ask)
-                    with db:
-                        db.execute("INSERT INTO paired_stories VALUES (?,?)", (task.id, encode(result).decode()))
-                    print(f"Archived {task.id}", flush=True)
+                report(db, legacy=False, revised=True)
+                run_selected(db, selected, book)
             finally:
-                result = report(db, legacy=False)
+                result = report(db, legacy=False, revised=True)
                 tmp = destination/"report.tmp"
                 tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
                 tmp.replace(destination/"report.json")
                 print(json.dumps({k:v for k,v in result.items() if k!="rows"}, ensure_ascii=False), flush=True)
                 if args.notify:
-                    text = f"8题配对正常组已归档 {result['archived']}/{len(selected)}，付费调用已停。"
+                    text = f"本轮运行结束，当前账本累计归档 {result['archived']}/8 题，付费调用已停。"
                     subprocess.run(["/usr/bin/osascript", "-e", "on run argv", "-e",
                                     'display notification (item 1 of argv) with title "反捷径任务验证"',
                                     "-e", "end run", text], check=False)

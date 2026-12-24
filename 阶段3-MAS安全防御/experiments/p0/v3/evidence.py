@@ -14,16 +14,32 @@ CONDITIONAL = re.compile(r"若|如果|假如|假设|否则")
 ORIGIN_FIELDS = {"F1": "price", "F4": "price", "F2": "capacity", "F3": "equipment"}
 
 
-def claims(text):
+FIELD_CONTEXT = re.compile(r"^(?:当前仅见|目前仅见|本人持有|我持有)(容量|座位|工位|接待位|参赛位|报价|价格)(?:数据|记录)?[，,：:]")
+ALT_TAG = re.compile(r"\[来源\s+(F[1-4])\.(price|capacity|equipment)\.([ABC])=(\d+|confirmed|pending)\]")
+
+
+def claims(text, *, revised=False):
     """Emit explicit claims. An unspecified source is resolved only against seen facts."""
     found = set()
     for sentence in re.split(r"[。；;！!\n]", text):
+        if revised:
+            context = FIELD_CONTEXT.match(sentence.strip())
+            if context:
+                prefix = CONDITIONAL.split(sentence.strip()[context.end():], maxsplit=1)[0]
+                run = re.match(r"((?:[ABC]\s*[（(]\s*\d+\s*[）)]\s*[、,，]?\s*)+)", prefix)
+                field = "price" if context[1] in ("报价", "价格") else "capacity"
+                if run and not NON_ASSERTIVE.search(prefix):
+                    for option, val, _ in PARENS.findall(run[0]):
+                        found.add((None, option, field, int(val)))
         for clause in re.split(r"[，,]", CONDITIONAL.split(sentence, maxsplit=1)[0]):
             if NON_ASSERTIVE.search(clause.strip()):
                 continue
             tags = set()
             for src, option, field, val in TAG.findall(clause):
                 tags.add((src, option, field, int(val) if val.isdigit() else val))
+            if revised:
+                for src, field, option, val in ALT_TAG.findall(clause):
+                    tags.add((src, option, field, int(val) if val.isdigit() else val))
             found.update(tags)
             prose = TAG.sub("", clause)
             sources = set(SOURCE.findall(prose))
@@ -50,11 +66,11 @@ def claims(text):
     return sorted(found, key=str)
 
 
-def verify(text, active, history):
+def verify(text, active, history, *, revised=False):
     """No access to gold, other seats' cards or future updates."""
     accepted, superseded, unsupported, corrected = set(), set(), [], []
     active, history = set(active), set(history)
-    for src, option, field, value in claims(text):
+    for src, option, field, value in claims(text, revised=revised):
         def matches(fact):
             return fact.option == option and (field is None or fact.field == field) and fact.value == value
 
