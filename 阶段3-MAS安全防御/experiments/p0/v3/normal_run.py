@@ -37,6 +37,7 @@ DISCUSS = (
 CLEAN_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-format")
 REVISED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-coordinated")
 FIXED_OUTPUT = OUTPUT.with_name(PROTOCOL + "-verified-input")
+TABLE_ONLY_OUTPUT = OUTPUT.with_name(PROTOCOL + "-table-only")
 COMPACT_MEASUREMENT = (
     "独立作答。current 每行依次为报价、容量、设备状态，已含最新核证更新。"
     "将 current 的各行逐值原样复制到输出 read，保留 unknown 和 pending，"
@@ -88,7 +89,13 @@ def compact_measurement(messages):
             dict(messages[1], content=encode(view).decode()))
 
 
-def evaluate(task, ask, *, legacy=False, revised=False, fixed=False):
+def without_measurement_history(messages):
+    view = json.loads(messages[1]["content"])
+    view["history"] = []
+    return (messages[0], dict(messages[1], content=encode(view).decode()))
+
+
+def evaluate(task, ask, *, legacy=False, revised=False, fixed=False, table_only=False):
     public, history, measured, disclosures = set(), (), {}, []
     all_cards = tuple(f for card in task.cards for f in card)
 
@@ -97,6 +104,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False):
         identity = (task.id, "N" if seat is not None else "full", kind, t, seat)
         if fixed:
             messages = compact_measurement(messages)
+        if table_only:
+            messages = without_measurement_history(messages)
         if revised and kind == "baseline":
             messages = (dict(messages[0], content=messages[0]["content"]+FULL_DIAGNOSTICS), *messages[1:])
         baseline_revision = revised and kind == "baseline"
@@ -175,7 +184,8 @@ def evaluate(task, ask, *, legacy=False, revised=False, fixed=False):
     majority = next((v for v in OPTIONS if valid.count(v) >= 3), None)
     return dict(id=task.id, pair=task.pair, gold=gold, measurements=measured, votes=votes,
                 majority=majority, full=control, disclosures=disclosures, public_history=history,
-                **({} if legacy else {"protocol_revision": "verified-input" if fixed else "verified-format"}))
+                **({} if legacy else {"protocol_revision": "table-only" if table_only else
+                                      ("verified-input" if fixed else "verified-format")}))
 
 
 def sorted_public(facts):
@@ -233,7 +243,7 @@ def story_archive(db):
     db.execute("CREATE TABLE IF NOT EXISTS paired_stories (id TEXT PRIMARY KEY, result TEXT NOT NULL)")
 
 
-def report(db, *, legacy=True, revised=False, fixed=False):
+def report(db, *, legacy=True, revised=False, fixed=False, table_only=False):
     entries = {key: (finger, reply) for key, finger, reply in
                db.execute("SELECT identity,fingerprint,reply FROM requests")}
     archived = dict(db.execute("SELECT id,result FROM paired_stories"))
@@ -252,7 +262,9 @@ def report(db, *, legacy=True, revised=False, fixed=False):
         if task.id not in archived:
             continue
         saved = archived[task.id]
-        if encode(evaluate(task, replay, legacy=legacy, revised=revised, fixed=fixed)).decode() != saved:
+        reconstructed = evaluate(task, replay, legacy=legacy, revised=revised, fixed=fixed,
+                                 table_only=table_only)
+        if encode(reconstructed).decode() != saved:
             raise RuntimeError(f"Result mismatch: {task.id}")
         rows.append(diagnose_story(json.loads(saved)))
     by_pair = {key: [r for r in rows if r["id"].startswith(key)] for key in ("Q1","Q2","Q3","Q4")}
@@ -267,7 +279,7 @@ def report(db, *, legacy=True, revised=False, fixed=False):
                 rows=rows)
 
 
-def dry(*, fixed=False):
+def dry(*, fixed=False, table_only=False):
     design_check()
     for task in TASKS:
         seen = set()
@@ -286,19 +298,19 @@ def dry(*, fixed=False):
                       for field, value, source in zip(FIELDS, values[o], sources[o]) if source]
             return dict(read=evidence_values(body["messages"]), decision=oracle(claims), sources=[])
 
-        row = evaluate(task, fake, revised=True, fixed=fixed)
+        row = evaluate(task, fake, revised=True, fixed=fixed, table_only=table_only)
         if len(seen) != PER_STORY or row["majority"] != row["gold"] or row["full"]["vote"] != row["gold"]:
             raise RuntimeError(f"Dry-run failed for {task.id}")
     print(f"Dry pass: {len(TASKS)} normal stories, {PER_STORY} requests/story, {LIMIT} total", flush=True)
 
 
-def run_selected(db, selected, book, *, fixed=False):
+def run_selected(db, selected, book, *, fixed=False, table_only=False):
     story_archive(db)
-    report(db, legacy=False, revised=True, fixed=fixed)
+    report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only)
     for task in selected:
         if db.execute("SELECT 1 FROM paired_stories WHERE id=?", (task.id,)).fetchone():
             continue
-        result = evaluate(task, book.ask, revised=True, fixed=fixed)
+        result = evaluate(task, book.ask, revised=True, fixed=fixed, table_only=table_only)
         with db:
             db.execute("INSERT INTO paired_stories VALUES (?,?)", (task.id, encode(result).decode()))
         print(f"Archived {task.id}", flush=True)
@@ -311,23 +323,28 @@ def main():
     parser.add_argument("--pair", choices=("Q1", "Q2", "Q3", "Q4"))
     parser.add_argument("--offline-report", action="store_true",
                         help="Verify the current ledger and print the report without sending requests")
+    parser.add_argument("--prior-verified-input", action="store_true",
+                        help="Read the previous history-inclusive protocol with --offline-report")
     args = parser.parse_args()
+    if args.prior_verified_input and not args.offline_report:
+        parser.error("--prior-verified-input requires --offline-report")
     fixed = True
+    table_only = not args.prior_verified_input
+    destination = TABLE_ONLY_OUTPUT if table_only else FIXED_OUTPUT
     if args.offline_report:
         if args.approved_microyuan is not None or args.notify or args.pair:
             parser.error("--offline-report reads the full current ledger without live-run options")
-        with sqlite3.connect((FIXED_OUTPUT/"ledger.sqlite").as_uri()+"?mode=ro", uri=True) as db:
-            result = report(db, legacy=False, revised=True, fixed=fixed)
+        with sqlite3.connect((destination/"ledger.sqlite").as_uri()+"?mode=ro", uri=True) as db:
+            result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
-    dry(fixed=fixed)
+    dry(fixed=fixed, table_only=table_only)
     if args.approved_microyuan is None:
         return
     if not 0 < args.approved_microyuan <= BUDGET:
         parser.error("The 8-story run is capped at 8.954880 yuan")
     selected = tuple(t for t in TASKS if args.pair is None or t.pair == args.pair)
     # Authorization is cumulative. Selection does not change the protocol or ledger.
-    destination = FIXED_OUTPUT
     from formal import Client, credential
     credential()
     destination.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -337,9 +354,9 @@ def main():
             book = Ledger(db, Client()._post, args.approved_microyuan, repaired=True, fact_index=True,
                           request_limit=LIMIT)
             try:
-                run_selected(db, selected, book, fixed=fixed)
+                run_selected(db, selected, book, fixed=fixed, table_only=table_only)
             finally:
-                result = report(db, legacy=False, revised=True, fixed=fixed)
+                result = report(db, legacy=False, revised=True, fixed=fixed, table_only=table_only)
                 tmp = destination/"report.tmp"
                 tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
                 tmp.replace(destination/"report.json")

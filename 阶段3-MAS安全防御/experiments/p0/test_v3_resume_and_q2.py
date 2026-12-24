@@ -34,7 +34,10 @@ class Q2FixTests(TestCase):
                 return {"public": disclosure if identity[2:] == ("discuss", 5, 0) else ""}
             return {"decision": "弃权", "read": view["current"]}
 
-        evaluate(task, fake, revised=True, fixed=True)
+        evaluate(task, fake, revised=True, fixed=True, table_only=True)
+        self.assertEqual(views["measure", 6, 1]["history"], [])
+        self.assertEqual(views["final", 9, 1]["history"], [])
+        self.assertEqual(views["discuss", 6, 1]["history"][4][0], disclosure)
         fact = dict(source="F2", option="C", field="capacity", value=36)
         self.assertNotIn(fact, views["discuss", 5, 1]["current"])
         for seat in range(1, 4):
@@ -89,12 +92,12 @@ class Q2FixTests(TestCase):
         with sqlite3.connect(":memory:") as db:
             q2 = tuple(t for t in TASKS if t.pair == "Q2")
             first = Ledger(db, fake, 2_238_720, repaired=True, fact_index=True, request_limit=LIMIT)
-            run_selected(db, q2, first, fixed=True)
+            run_selected(db, q2, first, fixed=True, table_only=True)
             self.assertEqual(len(sent), 106)
             start = len(sent)
             next_book = Ledger(db, fake, BUDGET, repaired=True, fact_index=True, request_limit=LIMIT)
-            run_selected(db, TASKS, next_book, fixed=True)
+            run_selected(db, TASKS, next_book, fixed=True, table_only=True)
             self.assertEqual(len(sent)-start, 318)
-            run_selected(db, q2, next_book, fixed=True)
+            run_selected(db, q2, next_book, fixed=True, table_only=True)
             self.assertEqual(len(sent), 424)
-            self.assertEqual(report(db, legacy=False, revised=True, fixed=True)["exact_replay"], 424)
+            self.assertEqual(report(db, legacy=False, revised=True, fixed=True, table_only=True)["exact_replay"], 424)
